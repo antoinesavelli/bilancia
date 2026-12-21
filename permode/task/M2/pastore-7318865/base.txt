@@ -1,0 +1,53 @@
+Implement the following change in this repository, as its author described it:
+
+feat(v5): Phase 6b V1: outage ends free once then charged, OOM read first, awaiting-review folders kept
+
+D-052 (1), amending D-045 and D-050 (4): a run whose non-ok end was cut short by an
+outage (gateway ollama-down or executor executor-down) is stopped and free the first
+time; a second consecutive outage end of the same pair charges an attempt, through the
+job's existing crash_streak and charge_crash as D-012 does for crashes (failed at
+MAX_ATTEMPTS, with the same failed event). No schema change. A normal end resets the
+streak; a crash recovered by recover counts in the same streak.
+
+D-052 (3), amending R34's order: for a non-ok end that did not time out, the kernel log
+is read once, first; an OOM-killed run is charged by _finish with detail oom even when
+an outage was seen too, and the outage checks are skipped.
+
+D-052 (5), amending D-050 (7): _prune keeps the latest run of each pair plus every run
+in awaiting-review; once acked the folder falls under the normal 30-day rule.
+
+dispatcher.py stays under the 500 functional-line rule (488): the poll, the outage
+reading and the two charge rules moved to run_end.py (poll_run, outage_reason,
+charge_failure, charge_crash).
+
+Tests changed because their meaning changed: the executor-link tests now expect the
+first outage end to leave crash_streak 1 and one kernel-log read; the OOM test that
+expected no kernel-log read on a lost-executor release now expects exactly one; the
+gateway-outage helper takes streak and attempts so the "free" tests start at streak 0;
+the executor-probe monkeypatch target moved to pastore.run_end.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from pastore.checks import Host
+from pastore.checks import MODULE_VERSION_FILE, Host
+from pastore.dispatcher import Deps, Dispatcher, _guarded_tick, serve
+from pastore.dispatcher import PRUNE_EVERY, _guarded_tick
+from pastore.fake_ollama import FakeOllama
+from pastore.hosts import PROBE_TIMEOUT_S
+from pastore.hosts import http_json
+from pastore.policy import PolicyCache, PolicyError
+from pastore.run_end import MAX_ATTEMPTS, gateway_outage
+from pastore.runner import RUN_DIR_MAX_AGE, new_run_id, prune_run_dirs
+from pastore.runner import RunDir, RunHandle, start_run
+from pastore.runner import RunDir, start_run
+from pastore.spec import IDLE_REASONS, WORKSTATION, Ready, RunReader, TaskSpec, ValidateReader, canonical_model
+from pastore.spec import Ready
+from pastore.spec import TaskSpec
+from pastore.spec import WORKSTATION, TaskSpec
+from pastore.state import DispatcherLock, EventRow, JobRow, LockHeld, State, default_paths, open_state
+from pastore.state import RunRow
+from pastore.state import RunRow, default_paths, open_state
+from pastore.tick_bound import TickOverrun
+import pastore.dispatcher as dispatcher_module
+import pastore.runner as runner_module
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

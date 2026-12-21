@@ -1,0 +1,66 @@
+{
+ "task": "torra-5237e6e",
+ "t": "2026-12-18T11:42:30-0500",
+ "hidden_files": [
+  "tests/test_tui.py"
+ ],
+ "reference": [
+  {
+   "passed": 81,
+   "failing": [],
+   "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+   "seconds": 81.1,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 11.07,
+   "load": [
+    74.23,
+    63.74,
+    49.19
+   ]
+  },
+  {
+   "passed": 81,
+   "failing": [],
+   "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+   "seconds": 80.1,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 12.16,
+   "load": [
+    77.73,
+    67.49,
+    51.79
+   ]
+  },
+  {
+   "passed": 81,
+   "failing": [],
+   "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+   "seconds": 80.2,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 11.39,
+   "load": [
+    82.96,
+    71.84,
+    54.7
+   ]
+  }
+ ],
+ "full_suite": {
+  "seconds": 85.7,
+  "passed": 692,
+  "failing": [],
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+ },
+ "parent": {
+  "passed": 75,
+  "of": 81,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+ },
+ "checks": {
+  "reference_passes_3x": true,
+  "one_rep_under_other_workload_load": true,
+  "parent_fails_one": true,
+  "full_suite_under_5_min": true
+ },
+ "valid": true
+}

@@ -1,0 +1,49 @@
+{
+ "hidden": {
+  "passed": 75,
+  "total": 81,
+  "rate": 0.9259,
+  "all_pass": false,
+  "failing": [
+   "tests.test_tui::test_selecting_a_model_in_the_sidebar_tab_sets_the_override",
+   "tests.test_tui::test_selecting_a_session_in_the_sidebar_tab_switches_to_it",
+   "tests.test_tui::test_selecting_automatic_routing_in_the_sidebar_model_tab_clears_the_override",
+   "tests.test_tui::test_sidebar_tabs_are_in_the_requested_order_with_actions_relabeled",
+   "tests.test_tui::test_the_sidebar_model_tab_renders_models_on_activation",
+   "tests.test_tui::test_the_sidebar_session_tab_renders_saved_sessions_on_activation"
+  ],
+  "regressions": [],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 79.3,
+  "load": [
+   15.84,
+   16.3,
+   17.44
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 202.7,
+ "rc": 1,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 0,
+  "run_h": 0.0,
+  "wait_h": 0.0,
+  "by_model": {},
+  "levels": [],
+  "hosts": [],
+  "pids": [],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 12
+ },
+ "pruvera_overlap": []
+}

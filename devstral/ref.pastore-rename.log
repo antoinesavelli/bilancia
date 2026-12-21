@@ -1,0 +1,1 @@
+{"task": "pastore-rename", "checks_parent": [false, false], "checks_ref": [true, true], "ref_match": [26, 26], "hidden": "1 failed, 183 passed in 20.32s", "full": "1 failed, 183 passed in 20.11s", "failing": ["tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"]}

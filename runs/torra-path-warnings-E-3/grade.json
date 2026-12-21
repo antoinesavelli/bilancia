@@ -1,0 +1,49 @@
+{
+ "hidden": {
+  "passed": 31,
+  "failed": 11,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning"
+  ],
+  "tail": "11 failed, 31 passed in 1.25s"
+ },
+ "full": {
+  "passed": 1589,
+  "failed": 11,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning"
+  ],
+  "tail": "11 failed, 1589 passed in 129.17s (0:02:09)",
+  "regressions": []
+ },
+ "src_files": 8,
+ "src_lines": 1223,
+ "cost_usd": 2.8390442999999994,
+ "wall_s": 897.3,
+ "turns": 54,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 2.839
+ }
+}

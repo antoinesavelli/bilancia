@@ -1,0 +1,29 @@
+{
+ "run": "M2-torra-8f9ddc9-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode agents other than tested-edit: ['compaction']",
+  "masked path referenced 2 times"
+ ],
+ "review": [],
+ "sessions": {
+  "ses_d678857f5ffevuySSOVKBjI6xO": [
+   "compaction",
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [
+  "{\"command\": \"ls <repos>/bilancia/cascade/runs/ 2>/dev/null | head -50; ls <repos>/",
+  "ascade/runs/ 2>/dev/null | head -50; ls <repos>/bilancia/cascade/ 2>/dev/null\"}"
+ ],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

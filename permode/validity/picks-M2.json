@@ -1,0 +1,132 @@
+[
+ {
+  "task": "torra-f974a03",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-7318865",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-7beeb9b",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-898b069",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "torra-9a1cb6b",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-584a26d",
+  "valid": false,
+  "checks": {
+   "reference_passes_3x": false,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": false,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-00fae8f",
+  "skip": "within 3 commits of picked pastore-7beeb9b"
+ },
+ {
+  "task": "pastore-67ac8c4",
+  "skip": "within 3 commits of picked pastore-7318865"
+ },
+ {
+  "task": "torra-bd440b3",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "pastore-e2b8702",
+  "valid": false,
+  "checks": {
+   "reference_passes_3x": false,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "torra-5237e6e",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ },
+ {
+  "task": "torra-4958cf0",
+  "skip": "within 3 commits of picked torra-5237e6e"
+ },
+ {
+  "task": "torra-728f16b",
+  "skip": "within 3 commits of picked torra-bd440b3"
+ },
+ {
+  "task": "torra-cec5cf8",
+  "skip": "within 3 commits of picked torra-bd440b3"
+ },
+ {
+  "task": "torra-8f9ddc9",
+  "valid": true,
+  "checks": {
+   "reference_passes_3x": true,
+   "one_rep_under_other_workload_load": true,
+   "parent_fails_one": true,
+   "full_suite_under_5_min": true
+  },
+  "error": null
+ }
+]

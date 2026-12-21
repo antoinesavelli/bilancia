@@ -1,0 +1,127 @@
+{
+ "hidden": {
+  "passed": 0,
+  "total": 65,
+  "rate": 0.0,
+  "all_pass": false,
+  "failing": [
+   "tests.test_tui::test_a_completed_plan_request_leaves_no_reasoning_line_behind",
+   "tests.test_tui::test_a_failed_precondition_blocks_the_plan",
+   "tests.test_tui::test_a_failing_step_is_reported_as_failed",
+   "tests.test_tui::test_a_new_tab_inherits_the_apps_registered_backends",
+   "tests.test_tui::test_a_plan_renders_with_verdicts_and_a_checkbox",
+   "tests.test_tui::test_a_refusal_is_shown_in_the_status_line",
+   "tests.test_tui::test_a_rerun_starts_a_fresh_output_line_not_a_continuation",
+   "tests.test_tui::test_a_rollback_report_is_summarised_with_every_entry",
+   "tests.test_tui::test_a_safe_plan_gets_no_checkbox",
+   "tests.test_tui::test_a_step_id_with_a_space_does_not_crash_the_plan_pane",
+   "tests.test_tui::test_a_turn_is_persisted_to_the_session_transcript",
+   "tests.test_tui::test_an_unconfigured_openrouter_override_fails_clearly_not_silently",
+   "tests.test_tui::test_an_unparseable_model_reply_fails_the_plan",
+   "tests.test_tui::test_append_thinking_mounts_and_grows_a_live_reasoning_line",
+   "tests.test_tui::test_backend_down_during_planning_shows_recovery_options",
+   "tests.test_tui::test_bare_model_command_clears_the_override",
+   "tests.test_tui::test_blank_and_busy_submissions_are_ignored",
+   "tests.test_tui::test_bracket_text_does_not_crash_the_chat_pane",
+   "tests.test_tui::test_bracket_text_in_a_step_does_not_crash_the_plan_pane",
+   "tests.test_tui::test_choosing_automatic_routing_clears_an_existing_override",
+   "tests.test_tui::test_clear_chat_persists_a_marker_not_a_gap",
+   "tests.test_tui::test_clear_thinking_removes_the_live_reasoning_line",
+   "tests.test_tui::test_click_inside_the_sidebars_plan_tab_resolves_the_right_session",
+   "tests.test_tui::test_close_tab_refuses_a_busy_tab",
+   "tests.test_tui::test_close_tab_refuses_to_close_the_last_tab",
+   "tests.test_tui::test_close_tab_removes_the_active_tab_and_falls_back_to_another",
+   "tests.test_tui::test_ctrl_c_copies_rather_than_quitting",
+   "tests.test_tui::test_ctrl_d_during_a_real_run_does_not_start_a_second_execution",
+   "tests.test_tui::test_ctrl_d_runs_a_dry_run_when_idle",
+   "tests.test_tui::test_ctrl_d_with_no_plan_says_so",
+   "tests.test_tui::test_ctrl_l_clears_the_chat",
+   "tests.test_tui::test_ctrl_m_lists_chat_capable_models_and_selecting_one_sets_the_override",
+   "tests.test_tui::test_ctrl_o_lists_saved_sessions_and_reopening_one_dismisses_the_picker",
+   "tests.test_tui::test_ctrl_r_reruns_the_last_request",
+   "tests.test_tui::test_ctrl_t_opens_an_independent_second_tab",
+   "tests.test_tui::test_ctrl_tab_with_two_open_tabs_switches_the_session_tab",
+   "tests.test_tui::test_escape_dismisses_the_model_picker_without_changing_the_override",
+   "tests.test_tui::test_escape_dismisses_the_picker_without_opening_anything",
+   "tests.test_tui::test_execute_plan_ignores_a_second_call_while_busy",
+   "tests.test_tui::test_execute_plan_reports_an_unexpected_exception",
+   "tests.test_tui::test_execute_plan_sets_busy_synchronously_before_the_worker_starts",
+   "tests.test_tui::test_handle_exception_records_a_crash_and_still_calls_super",
+   "tests.test_tui::test_handle_exception_still_calls_super_if_the_reporter_itself_raises",
+   "tests.test_tui::test_model_command_sets_the_override",
+   "tests.test_tui::test_model_override_reaches_the_plan_call",
+   "tests.test_tui::test_on_mount_reports_an_unreachable_backend_with_recovery_options",
+   "tests.test_tui::test_outcome_plan_ready_is_a_no_op_with_no_plan",
+   "tests.test_tui::test_plan_request_reports_an_unexpected_exception",
+   "tests.test_tui::test_plan_request_runs_in_a_per_session_worker_group",
+   "tests.test_tui::test_plan_request_sets_busy_synchronously_before_the_worker_starts",
+   "tests.test_tui::test_pressed_dry_button_runs_a_dry_run",
+   "tests.test_tui::test_questions_are_shown_not_guessed",
+   "tests.test_tui::test_reject_after_a_real_run_does_not_lie_about_it",
+   "tests.test_tui::test_reject_records_the_decision",
+   "tests.test_tui::test_reopening_a_past_session_after_a_restart_replays_its_history",
+   "tests.test_tui::test_reopening_a_session_that_no_longer_exists_shows_an_error",
+   "tests.test_tui::test_reopening_an_already_open_session_switches_tabs_without_duplicating",
+   "tests.test_tui::test_run_tui_builds_and_runs_the_app",
+   "tests.test_tui::test_run_without_ticking_the_box_is_rejected",
+   "tests.test_tui::test_set_busy_false_with_a_message_updates_the_status_line",
+   "tests.test_tui::test_step_output_streams_live_and_survives_after_completion",
+   "tests.test_tui::test_the_app_starts_and_reports_the_backend",
+   "tests.test_tui::test_the_first_request_names_the_session",
+   "tests.test_tui::test_the_sidebar_evidence_tab_renders_real_content_on_activation",
+   "tests.test_tui::test_the_status_line_shows_a_live_spinner_while_busy"
+  ],
+  "regressions": [
+   "::tests.test_tui"
+  ],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 5.5,
+  "load": [
+   16.17,
+   16.86,
+   18.43
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 142.7,
+ "rc": 1,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 11,
+  "run_h": 0.02,
+  "wait_h": 0.004,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 16.43,
+    "wait_s": 0.004
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 10,
+    "run_s": 56.455,
+    "wait_s": 15.744000000000005
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "4184238"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

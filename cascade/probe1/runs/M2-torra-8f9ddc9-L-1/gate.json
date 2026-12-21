@@ -1,0 +1,87 @@
+{
+ "task": "torra-8f9ddc9",
+ "pass": false,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 1660,
+    "failing": [],
+    "flaky": [],
+    "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+    "parent_failures_ignored": 0,
+    "seconds": 109.8
+   }
+  },
+  "2_lint": {
+   "ok": true,
+   "detail": {
+    "rejects": {},
+    "rc": {
+     "ruff_check": 0,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [],
+    "format_rc": null,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": false,
+   "detail": {
+    "added": [],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 24,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": true,
+   "detail": {
+    "suppressions": [],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": false,
+   "detail": {
+    "files": 0,
+    "non_test_source": [],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 0,
+  "files": [],
+  "rc": null,
+  "ast_differs": [],
+  "raw_suite": {
+   "ran": false
+  }
+ },
+ "changed": [],
+ "tools": {
+  "ruff": "ruff 0.17.7",
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pytest": "pytest 9.2.0"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 112.9,
+ "text": "G (gate) FAIL\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 0, \"passed\": 1660, \"seconds\": 109.8, \"tail\": \"  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\"}\nPASS 2 lint: {\"format_ast_equal\": true, \"format_rc\": null, \"formatted_by_g\": [], \"rc\": {\"mypy\": 0, \"ruff_check\": 0, \"ruff_format\": 1}, \"rejects\": {}, \"still_unformatted_new\": []}\nFAIL 3 new_test: {\"added\": [], \"not_passing\": [], \"syntax_errors\": []}\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 24, \"removed\": [], \"syntax_errors\": []}\nPASS 5 no_suppression: {\"config_files\": [], \"suppressions\": [], \"tool_sections\": []}\nFAIL 6 scope: {\"files\": 0, \"non_test_source\": [], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: "
+}

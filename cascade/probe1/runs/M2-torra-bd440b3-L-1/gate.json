@@ -1,0 +1,140 @@
+{
+ "task": "torra-bd440b3",
+ "pass": false,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 514,
+    "failing": [],
+    "flaky": [],
+    "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+    "parent_failures_ignored": 0,
+    "seconds": 25.1
+   }
+  },
+  "2_lint": {
+   "ok": true,
+   "detail": {
+    "rejects": {},
+    "rc": {
+     "ruff_check": 0,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [
+     "harness/core/__init__.py"
+    ],
+    "format_rc": 0,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": true,
+   "detail": {
+    "added": [
+     "tests/test_session.py::test_a_bare_string_defaults_to_a_user_message",
+     "tests/test_session.py::test_a_corrupt_meta_file_raises_rather_than_returning_garbage",
+     "tests/test_session.py::test_a_read_failure_is_reported_not_raised",
+     "tests/test_session.py::test_a_torn_transcript_line_loses_only_that_line",
+     "tests/test_session.py::test_append_accepts_the_full_coercion_surface",
+     "tests/test_session.py::test_append_and_load_round_trip_a_context_step",
+     "tests/test_session.py::test_append_creates_the_session_when_none_exists",
+     "tests/test_session.py::test_append_refreshes_updated_at_on_each_entry",
+     "tests/test_session.py::test_append_rejects_an_entry_without_a_role_or_content",
+     "tests/test_session.py::test_append_reports_failure_instead_of_raising",
+     "tests/test_session.py::test_append_stays_true_when_the_meta_refresh_fails",
+     "tests/test_session.py::test_blank_lines_in_a_transcript_are_skipped_silently",
+     "tests/test_session.py::test_create_makes_dirs_and_meta_and_is_idempotent",
+     "tests/test_session.py::test_list_sessions_of_an_absent_root_is_empty",
+     "tests/test_session.py::test_list_sessions_of_root_with_no_sessions_is_empty",
+     "tests/test_session.py::test_list_sessions_records_non_harness_faults_without_raising",
+     "tests/test_session.py::test_list_sessions_skips_a_corrupt_one_instead_of_failing",
+     "tests/test_session.py::test_load_meta_raises_when_the_session_is_corrupt",
+     "tests/test_session.py::test_load_meta_raises_when_the_session_is_missing",
+     "tests/test_session.py::test_load_transcript_of_an_empty_session_is_empty",
+     "tests/test_session.py::test_loaded_transcript_re_feeds_a_compressor",
+     "tests/test_session.py::test_meta_load_of_an_absent_file_returns_none",
+     "tests/test_session.py::test_meta_round_trips_and_stamps_a_real_timestamp",
+     "tests/test_session.py::test_meta_save_cleanup_failure_does_not_mask_the_original_error",
+     "tests/test_session.py::test_meta_save_is_atomic_and_leaves_no_stray_tmp",
+     "tests/test_session.py::test_meta_save_preserves_an_explicitly_set_updated_at",
+     "tests/test_session.py::test_record_from_dict_filters_unknown_fields",
+     "tests/test_session.py::test_record_from_step_and_back_round_trips",
+     "tests/test_session.py::test_store_construction_degrades_on_an_unusible_root",
+     "tests/test_session.py::test_transcript_accepts_plain_records_and_dicts"
+    ],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 10,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": false,
+   "detail": {
+    "suppressions": [
+     "tests/test_session.py: {'# type: ignore': 1} ['def flaky_load(cls, path) -> SessionMeta | None:  # type: ignore[no-untyped-def]']"
+    ],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": true,
+   "detail": {
+    "files": 3,
+    "non_test_source": [
+     "harness/core/__init__.py",
+     "harness/core/session.py"
+    ],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 3,
+  "files": [
+   "harness/core/__init__.py"
+  ],
+  "rc": 0,
+  "ast_differs": [],
+  "tail": [
+   "1 file reformatted, 2 files left unchanged"
+  ],
+  "ast_equal": true,
+  "raw_suite": {
+   "ran": true,
+   "same": true,
+   "fail_only_raw": [],
+   "fail_only_formatted": [],
+   "passed_raw": 514,
+   "passed_formatted": 514
+  }
+ },
+ "changed": [
+  "M harness/core/__init__.py",
+  "A harness/core/session.py",
+  "A tests/test_session.py"
+ ],
+ "tools": {
+  "ruff": "ruff 0.17.7",
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pytest": "pytest 9.2.0"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 53.0,
+ "text": "G (gate) FAIL\nG applied ruff format to 1 changed file(s) before checking: harness/core/__init__.py\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 0, \"passed\": 514, \"seconds\": 25.1, \"tail\": \"  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\"}\nPASS 2 lint: {\"format_ast_equal\": true, \"format_rc\": 0, \"formatted_by_g\": [\"harness/core/__init__.py\"], \"rc\": {\"mypy\": 0, \"ruff_check\": 0, \"ruff_format\": 1}, \"rejects\": {}, \"still_unformatted_new\": []}\nPASS 3 new_test: {\"added\": [\"tests/test_session.py::test_a_bare_string_defaults_to_a_user_message\", \"tests/test_session.py::test_a_corrupt_meta_file_raises_rather_than_returning_garbage\", \"tests/test_session.py::test_a_read_failure_is_reported_not_raised\", \"tests/test_session.py::test_a_torn_transcript_line_loses_only_that_line\", \"tests/test_session.py::test_append_accepts_the_full_coercion_surface\", \"tests/test_session.py::test_append_and_load_round_trip_a_context_step\", \"tests/test_session.py::test_append_creates_the_session_when_none_exists\", \"tests/test_session.py::test_append_refreshes_updated_at_on_each_entry\", \"tests/test_session.py::test_append_rejects_an_entry_without_a_role_or_content\", \"tests/test_session.py::test_append_reports_failure_instead_of_raising\", \"tests/test_session.py::test_append_stays_true_when_the_meta_refresh_fails\", \"tests/test_session.py::test_blank_lines_in_a_transcript_are_skipped_silently\", \"tests/test_session.py::test_create_makes_dirs_and_meta_and_is_idempotent\", \"tests/test_session.py::test_list_sessions_of_an_absent_root_is_empty\", \"tests/test_session.py::test_list_sessions_of_root_with_no_sessions_is_empty\", \"tests/test_session.py::test_list_sessions_records_non_harness_faults_without_raising\", \"tests/test_session.py::test_list_sessions_skips_a_corrupt_one_instead_of_failing\", \"tests/test_session.py::test_load_meta_raises_when_the_session_is_corrupt\", \"tests/test_session.py::test_load_meta_raises_when_the_session_is_missing\", \"tests/test_session.py::test_l\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 10, \"removed\": [], \"syntax_errors\": []}\nFAIL 5 no_suppression: {\"config_files\": [], \"suppressions\": [\"tests/test_session.py: {'# type: ignore': 1} ['def flaky_load(cls, path) -> SessionMeta | None:  # type: ignore[no-untyped-def]']\"], \"tool_sections\": []}\nPASS 6 scope: {\"files\": 3, \"non_test_source\": [\"harness/core/__init__.py\", \"harness/core/session.py\"], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: M harness/core/__init__.py, A harness/core/session.py, A tests/test_session.py"
+}

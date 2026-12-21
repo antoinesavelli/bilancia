@@ -1,0 +1,115 @@
+{
+ "hidden": {
+  "passed": 100,
+  "total": 100,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "tail": "100 passed in 1.82s",
+  "seconds": 1.9,
+  "load": [
+   4.85,
+   6.79,
+   8.86
+  ]
+ },
+ "own_suite": {
+  "pytest": {
+   "rc": 0,
+   "tail": "352 passed in 1.80s"
+  },
+  "ruff": {
+   "rc": 0,
+   "tail": "All checks passed!"
+  }
+ },
+ "status": [],
+ "commits": [
+  "a919655996adf96c816a7315f8e4d9b4b70375d2\tlogq developer\tAdd the command line interface",
+  "b04bbd2a5afc7700bd72c7f3d6ea12e0f5c90c26\tlogq developer\tAdd settings from flags, environment and config file",
+  "4281fe3f72ee6831379be7af864d3c4fe876c6d5\tlogq developer\tAdd table, CSV and JSON rendering",
+  "156cbf3d2b4fa601d1670ca7a200dbf7e25efd26\tlogq developer\tAdd aggregates and grouping",
+  "2a31cfce60fa94ee5e5a4fa5ce55b3b3b1145d2f\tlogq developer\tAdd JSON lines and common log format input",
+  "e0cb362ee4039e4b2cb98cc242109ab11a226a5b\tlogq developer\tAdd the --where expression compiler",
+  "d08f04fb58e33d246fffe841ac4eea24cad45084\tlogq developer\tAdd package skeleton, error types and value helpers"
+ ],
+ "cost_usd": 3.0334217999999997,
+ "wall_s": 4889.5,
+ "turns": 5,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "8ac0f002-3ef9-48b6-987e-45b715d1a5ec",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4358,
+   "outputTokens": 54504,
+   "cacheReadInputTokens": 3764509,
+   "cacheCreationInputTokens": 146626,
+   "webSearchRequests": 0,
+   "costUSD": 3.0334217999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9982,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 146626,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 185,
+  "run_h": 1.115,
+  "wait_h": 0.032,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 20,
+    "run_s": 122.67399999999999,
+    "wait_s": 0.04100000000000002
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 121,
+    "run_s": 3693.362,
+    "wait_s": 45.321999999999946
+   },
+   "gemma4:12b": {
+    "requests": 36,
+    "run_s": 170.32199999999997,
+    "wait_s": 56.54099999999998
+   },
+   "granite4.1:8b": {
+    "requests": 8,
+    "run_s": 27.904,
+    "wait_s": 14.238999999999997
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "3188759",
+   "3236826",
+   "3247466",
+   "3313712",
+   "3315449",
+   "3318222",
+   "3358491",
+   "3360769",
+   "3406776",
+   "3411098",
+   "3446059",
+   "3448325",
+   "3484346",
+   "3485924",
+   "3488528",
+   "3545660",
+   "3548274",
+   "3563324",
+   "3564797",
+   "3567293"
+  ]
+ }
+}

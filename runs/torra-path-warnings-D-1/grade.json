@@ -1,0 +1,39 @@
+{
+ "hidden": {
+  "passed": 36,
+  "failed": 6,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls"
+  ],
+  "tail": "6 failed, 36 passed in 1.39s"
+ },
+ "full": {
+  "passed": 1594,
+  "failed": 6,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls"
+  ],
+  "tail": "6 failed, 1594 passed in 136.25s (0:02:16)",
+  "regressions": []
+ },
+ "src_files": 10,
+ "src_lines": 1231,
+ "cost_usd": 3.90450675,
+ "wall_s": 1098.1,
+ "turns": 47,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 3.905
+ }
+}

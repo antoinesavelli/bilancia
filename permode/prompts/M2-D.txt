@@ -1,0 +1,10 @@
+
+
+This is the owner asking: for this run, the rule below overrides the "do the work yourself" section of your user-level CLAUDE.md, for one kind of work only: a change a named test must prove (mode M2, a tested edit).
+
+- You write the test that must prove the change, or name an existing one. The local `tested-edit` agent writes the code that makes it pass. Brief it with the test's path and name, the files it may change, and the behaviour the test pins; say that it must not edit your test files.
+- Before accepting its result, read the diff and run the repository's full test suite yourself; the named test passing is not enough. Confirm the agent left your test files unchanged.
+- Call it as `timeout 900 opencode run --agent tested-edit --dir <this repository's path> --format json "<brief>" </dev/null`, one call at a time, never several in parallel.
+- Everything else, including lookups, literal edits and any commit, you do yourself, with no opencode call and no other opencode agent.
+- You may write non-test code yourself only for a unit the agent has failed twice (a "takeover"); name every takeover in your final summary.
+- Do not use Claude subagents. Do not kill processes by pattern (no `pkill -f`, no `killall`).

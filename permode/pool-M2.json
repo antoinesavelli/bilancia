@@ -1,0 +1,2004 @@
+[
+ {
+  "repo": "torra",
+  "commit": "f974a03e1fbc444c1193bec4841e05a2722979da",
+  "date": "2026-10-09T00:41:34-04:00",
+  "subject": "feat(cli): torra ask asks once before anything runs, and a no goes through reject()",
+  "files": 7,
+  "added_source_lines": 92,
+  "new_test_functions": [
+   "test_a_declined_round_goes_through_reject_and_stops",
+   "test_ask_interactive_asks_once_and_a_no_rejects_the_plan",
+   "test_ask_interactive_dry_run_asks_no_plan_question",
+   "test_ask_interactive_eof_at_the_plan_question_runs_nothing",
+   "test_ask_interactive_runs_the_plan_on_a_yes",
+   "test_ask_verify_declining_a_fix_round_rejects_it_and_stops",
+   "test_ask_verify_shows_every_round_and_a_fix_round_asks_even_with_yes",
+   "test_ask_verify_without_yes_asks_before_every_round",
+   "test_ask_yes_skips_the_plan_question_but_never_ticks_a_dangerous_step"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "73188652225cdda1de97599522ac1c8e9ce6b9c9",
+  "date": "2026-10-31T13:45:56-04:00",
+  "subject": "feat(v5): Phase 6b V1: outage ends free once then charged, OOM read first, awaiting-review folders kept",
+  "files": 7,
+  "added_source_lines": 74,
+  "new_test_functions": [
+   "test_a_normal_end_between_two_outage_ends_makes_the_second_free_again",
+   "test_a_second_consecutive_outage_end_charges_an_attempt",
+   "test_a_second_outage_end_at_the_last_attempt_fails_the_pair",
+   "test_a_second_tick_inside_24_hours_does_not_prune_and_one_24_hours_later_does",
+   "test_an_awaiting_review_folder_is_never_pruned",
+   "test_an_oom_kill_is_charged_even_during_an_outage",
+   "test_r34_a_release_for_a_lost_executor_reads_the_kernel_log_once_and_finds_no_kill",
+   "test_the_status_page_is_read_by_one_get_with_the_probe_timeout"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "7beeb9bc0099ffa8f350ed625809a6b6efbdab80",
+  "date": "2026-10-31T11:46:45-04:00",
+  "subject": "feat(v5): Phase 6b U6: a gateway outage is not charged (D-050 (4)); a tick is bounded at 60 s (D-050 (6))",
+  "files": 5,
+  "added_source_lines": 195,
+  "new_test_functions": [
+   "test_a_clean_end_never_reads_the_status_page",
+   "test_a_direct_tick_arms_no_timer",
+   "test_a_pending_overrun_is_dropped_when_the_next_tick_starts",
+   "test_a_ready_check_that_blocks_past_the_bound_ends_the_tick_and_the_next_one_runs",
+   "test_a_timed_out_run_with_the_gateway_down_is_stopped_uncharged_after_the_scope_stop",
+   "test_a_timed_out_run_with_the_gateway_up_is_charged_as_a_timeout",
+   "test_an_executor_run_is_executor_down_first_and_ollama_down_when_only_the_gateway_is_",
+   "test_an_overrun_during_a_failed_runs_end_still_charges_it_once",
+   "test_an_overrun_during_a_reader_lets_the_ended_run_finish_before_the_tick_error",
+   "test_an_overrun_during_a_start_leaves_the_run_active_with_consistent_rows",
+   "test_an_overrun_during_a_stop_lets_every_run_be_stopped_and_cleared",
+   "test_an_overrun_inside_nested_critical_sections_raises_at_the_outermost_exit",
+   "test_an_overrun_outside_a_critical_section_raises_at_once",
+   "test_any_other_non_ok_end_is_charged_as_before",
+   "test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged",
+   "test_invariant_a_tick_overrun_never_touches_a_running_job",
+   "test_no_alarm_fires_during_the_nap",
+   "test_serve_bounds_a_tick_at_sixty_seconds_by_default",
+   "test_serve_restores_the_handler_when_the_loop_raises",
+   "test_serve_restores_the_previous_sigalrm_handler_and_installs_its_own_meanwhile",
+   "test_the_status_page_is_read_by_one_get_with_the_probe_timeout",
+   "test_the_timer_is_armed_in_a_served_tick_and_disarmed_after_a_normal_one_and_an_overrun"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "898b0699c8512bc80da5c179b175c97a214c4902",
+  "date": "2026-10-31T11:30:20-04:00",
+  "subject": "feat(v5): Phase 6b U3: gateway upstream idle timeout (D-050 (5)) and model-changing routes only from this machine (D-050 (9c))",
+  "files": 3,
+  "added_source_lines": 59,
+  "new_test_functions": [
+   "test_a_body_that_keeps_arriving_within_the_limit_is_not_ended",
+   "test_a_reply_that_goes_quiet_mid_body_is_ended_and_frees_the_slot",
+   "test_a_reply_with_no_bytes_before_the_headers_gets_504_and_frees_the_slot",
+   "test_an_ungated_reply_with_no_bytes_gets_504_and_writes_no_journal_line",
+   "test_every_other_route_still_goes_through_from_a_lan_peer",
+   "test_invariant_model_changing_routes_are_refused_off_this_machine",
+   "test_model_changing_routes_are_relayed_from_this_machine",
+   "test_model_changing_variants_and_any_method_are_refused_off_this_machine",
+   "test_on_this_machine",
+   "test_the_refusal_line_is_one_sanitised_line_and_a_gone_client_is_refused",
+   "test_the_upstream_session_has_no_total_timeout_a_connect_timeout_and_the_idle_limit"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "9a1cb6be40af5f375bfbcf3ef8bdbaa9e84eb9ae",
+  "date": "2026-08-27T15:34:24-04:00",
+  "subject": "Add a ctrl+m model picker to the TUI, replacing the launch model list",
+  "files": 5,
+  "added_source_lines": 113,
+  "new_test_functions": [
+   "test_choosing_automatic_routing_clears_an_existing_override",
+   "test_ctrl_m_lists_chat_capable_models_and_selecting_one_sets_the_override",
+   "test_escape_dismisses_the_model_picker_without_changing_the_override"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "584a26daeb3beb3dac8531dd9cf7c4fd90513463",
+  "date": "2026-10-24T10:47:49-04:00",
+  "subject": "feat: shared spec types, fake Ollama and test doubles ahead of the builders",
+  "files": 8,
+  "added_source_lines": 181,
+  "new_test_functions": [
+   "test_503_mode_returns_503",
+   "test_fake_clock_moves_only_when_advanced",
+   "test_fake_clock_rejects_naive_datetime",
+   "test_hang_mode_never_answers",
+   "test_ok_mode_answers_tags",
+   "test_recording_runner_records_and_scripts",
+   "test_recording_runner_refuses_shell_string",
+   "test_refused_url_refuses"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "00fae8f7c3a8860130ca2556d667ae2449b0736c",
+  "date": "2026-10-31T11:51:30-04:00",
+  "subject": "feat(v5): Phase 6b U5: pastore status flags a listed pair whose evidence changed (D-050 (8))",
+  "files": 2,
+  "added_source_lines": 18,
+  "new_test_functions": [
+   "test_a_listed_ready_pair_whose_evidence_changed_still_starts",
+   "test_relisting_a_pair_clears_the_evidence_changed_flag",
+   "test_status_flags_an_unreadable_evidence_file_and_still_prints_every_other_line",
+   "test_status_flags_no_pair_whose_evidence_is_unchanged",
+   "test_status_flags_only_the_pair_whose_evidence_changed_by_one_byte",
+   "test_status_last_run_is_per_model",
+   "test_status_puts_evidence_changed_after_starved"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "67ac8c42a202643321f78492a2243e428160d7e8",
+  "date": "2026-10-31T13:38:10-04:00",
+  "subject": "feat(v5): Phase 6b V2: the gateway refuses five more routes off this machine (D-052 (4))",
+  "files": 2,
+  "added_source_lines": 19,
+  "new_test_functions": [
+   "test_refused_routes_are_relayed_from_this_machine",
+   "test_refused_variants_and_any_method_are_refused_off_this_machine"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "bd440b368d816ae30a460f945c52d32d401a837c",
+  "date": "2026-08-24T22:14:43-04:00",
+  "subject": "Add SessionStore: persisted per-conversation chat history (phase 1/4)",
+  "files": 7,
+  "added_source_lines": 233,
+  "new_test_functions": [
+   "test_append_failure_is_recorded_not_raised",
+   "test_append_still_reports_success_when_only_the_meta_touch_fails",
+   "test_append_writes_a_line_and_touches_updated_at",
+   "test_create_returns_a_fresh_session_with_matching_timestamps",
+   "test_create_with_no_name_is_fine",
+   "test_list_sessions_is_empty_with_no_sessions_directory",
+   "test_list_sessions_skips_a_corrupt_meta_without_hiding_the_rest",
+   "test_list_sessions_skips_a_non_directory_entry_under_sessions",
+   "test_list_sessions_sorts_newest_updated_first",
+   "test_load_meta_raises_loudly_on_a_specifically_requested_corrupt_session",
+   "test_load_meta_returns_none_for_an_absent_session",
+   "test_load_transcript_is_empty_for_an_absent_session",
+   "test_load_transcript_records_a_read_failure_instead_of_raising",
+   "test_load_transcript_skips_a_torn_line_and_keeps_reading",
+   "test_load_transcript_skips_blank_lines_silently",
+   "test_rehydrate_compressor_preserves_compressed_and_token_fields",
+   "test_rehydrate_compressor_round_trips_entries_in_order",
+   "test_save_meta_swallows_a_cleanup_failure_after_a_write_failure",
+   "test_session_meta_from_dict_ignores_unknown_fields",
+   "test_session_record_from_dict_ignores_unknown_fields",
+   "test_session_record_to_context_step_round_trips_the_shared_fields",
+   "test_two_created_sessions_get_distinct_ids"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "e2b8702c6769fd181d97ef04ed318663499fa1e7",
+  "date": "2026-10-30T19:07:02-04:00",
+  "subject": "feat(v5): Phase 3a gateway attribution and per-host priority queue (verified)",
+  "files": 4,
+  "added_source_lines": 351,
+  "new_test_functions": [
+   "test_a_cached_pid_that_no_longer_holds_the_socket_falls_back_to_the_scan",
+   "test_a_call_that_caches_a_pid_mid_scan_does_not_hide_it_from_another_call",
+   "test_a_cgroup_file_without_a_v2_line_has_no_leaf",
+   "test_a_comm_that_is_not_utf8_does_not_break_the_chain",
+   "test_a_deleted_suffix_is_stripped_from_exe_and_cwd",
+   "test_a_failing_starved_callback_after_the_grant_gives_the_slot_back",
+   "test_a_failing_starved_callback_removes_the_waiter_and_propagates",
+   "test_a_free_slot_with_nobody_waiting_grants_at_once",
+   "test_a_garbage_ppid_ends_the_chain_without_aborting_the_call",
+   "test_a_higher_level_is_served_before_a_lower_one",
+   "test_a_lan_peer_that_is_not_the_local_address_never_reads_proc",
+   "test_a_lan_phone_that_is_not_an_address_of_this_host_stays_reins",
+   "test_a_loopback_client_on_another_127_address_than_the_server_is_local",
+   "test_a_missing_table_is_unknown_with_the_reason_not_a_raise",
+   "test_a_natted_own_host_client_is_local_and_unknown_without_a_socket_row",
+   "test_a_peer_equal_to_the_local_address_goes_through_proc",
+   "test_a_pid_dir_without_fds_and_non_numeric_entries_are_skipped",
+   "test_a_queue_needs_at_least_one_slot",
+   "test_a_repeat_client_is_found_without_the_full_scan",
+   "test_a_row_for_another_server_end_is_not_the_client_socket",
+   "test_a_vanished_pid_is_unknown_not_an_error",
+   "test_address_encoding_matches_the_kernel_text",
+   "test_an_fd_whose_readlink_fails_does_not_end_the_pid",
+   "test_an_ipv4_mapped_own_host_peer_is_local",
+   "test_an_orphaned_socket_with_inode_0_is_no_pid_without_scanning",
+   "test_an_own_global_ipv6_peer_is_local_and_a_foreign_one_is_not",
+   "test_an_own_host_address_peer_with_a_socket_row_is_attributed_through_proc",
+   "test_an_unparsable_address_is_unknown_not_a_raise",
+   "test_an_unreadable_fd_dir_is_skipped",
+   "test_ancestor_matching_is_exact_not_a_substring",
+   "test_ancestor_walk_does_not_include_pid_1",
+   "test_ancestor_walk_ends_at_a_missing_parent",
+   "test_ancestor_walk_ends_on_a_parent_cycle",
+   "test_ancestor_walk_is_at_most_64_deep",
+   "test_another_users_socket_is_unknown_with_its_uid",
+   "test_check2_coding_gets_the_next_slot_ahead_of_five_waiting_hearth",
+   "test_check4_a_blocked_real_loop_past_the_limit_still_reports_once",
+   "test_check4_a_grant_after_the_limit_before_the_timer_ran_still_reports_once",
+   "test_check4_a_request_granted_before_the_limit_never_reports",
+   "test_check4_a_request_granted_just_under_the_limit_never_reports",
+   "test_check4_only_the_starved_waiter_is_reported_once_and_keeps_waiting",
+   "test_check4_the_real_clock_wakes_a_starved_waiter_without_help",
+   "test_check7_a_cancelled_waiter_is_skipped_and_the_count_drops",
+   "test_check7_a_slot_handed_to_a_cancelled_waiter_goes_to_the_next_one",
+   "test_check7_cancel_after_the_slot_was_handed_over_does_not_leak",
+   "test_coding_through_claude_two_ancestors_up",
+   "test_corsu_by_cwd_under_the_corsu_tree",
+   "test_corsu_by_exe_under_the_corsu_tree",
+   "test_corsu_sibling_directory_is_not_corsu",
+   "test_executor_peer_is_excluded_from_reins",
+   "test_fib_trie_lists_only_host_local_32_entries",
+   "test_first_match_wins_coding_over_a_service_unit",
+   "test_first_match_wins_hearth_over_a_claude_ancestor",
+   "test_hearth_by_pastore_scope_carries_the_run_id",
+   "test_hearth_scope_without_a_run_id_has_none",
+   "test_if_inet6_lists_the_hosts_ipv6_addresses",
+   "test_ipv4_mapped_peer_is_matched_as_ipv4",
+   "test_ipv4_mapped_row_in_tcp6",
+   "test_ipv6_loopback_row_in_tcp6",
+   "test_ipv6_peer_matches_only_ipv6_networks",
+   "test_labels_are_space_free",
+   "test_loopback_net_127_8_and_an_ipv4_mapped_local_peer",
+   "test_malformed_rows_are_skipped_and_the_real_row_is_still_found",
+   "test_missing_or_malformed_address_files_mean_not_ours",
+   "test_no_process_holding_the_inode_is_unknown",
+   "test_no_socket_row_is_unknown",
+   "test_nothing_preempts_a_running_request",
+   "test_only_malformed_rows_give_no_socket",
+   "test_over_budget_between_pids_stops_the_scan",
+   "test_over_budget_between_rows_returns_unknown_at_once",
+   "test_over_budget_inside_a_large_fd_table_stops_the_scan",
+   "test_over_budget_inside_the_ancestor_walk_stops_it",
+   "test_over_budget_right_after_the_pid_is_found_returns_timeout",
+   "test_peer_rules_never_match_a_local_peer",
+   "test_pids_not_owned_by_our_uid_are_skipped",
+   "test_real_proc_attributes_this_process_through_its_own_loopback_socket",
+   "test_real_proc_lists_loopback_and_this_hosts_lan_address",
+   "test_reins_by_lan_peer",
+   "test_releasing_a_forged_copy_of_a_held_grant_raises",
+   "test_releasing_a_grant_the_queue_never_gave_raises",
+   "test_releasing_a_grant_twice_raises_and_keeps_the_count",
+   "test_requests_of_one_level_are_served_in_arrival_order",
+   "test_routine_by_service_unit",
+   "test_run_id_is_only_for_a_hearth_level_match",
+   "test_session_scope_is_excluded_from_routine_and_nothing_else_matching_is_unknown",
+   "test_several_slots_run_that_many_requests_at_once",
+   "test_snapshot_lists_every_level_and_the_longest_wait",
+   "test_the_address_files_are_read_only_for_peers_that_are_neither_loopback_nor_the_server",
+   "test_the_cache_holds_only_the_last_32_matched_pids",
+   "test_the_clock_is_consulted_between_table_rows",
+   "test_the_default_budget_is_20_ms_and_the_default_uid_is_ours",
+   "test_the_docker_webui_container_stays_webui_beside_the_host_addresses",
+   "test_the_leaf_comes_from_the_0_line_on_a_hybrid_v1_v2_host",
+   "test_the_socket_inode_is_matched_exactly",
+   "test_two_threads_sharing_one_attributor_both_find_their_client",
+   "test_waited_s_is_the_injected_clock_from_entry_to_grant",
+   "test_webui_by_docker_bridge_peer_needs_no_proc"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "5237e6e0e8c854e6b7d89ff0e0b145d552038509",
+  "date": "2026-08-28T13:52:58-04:00",
+  "subject": "Add Session and Model sidebar tabs; relabel Plan to Actions; reorder",
+  "files": 4,
+  "added_source_lines": 200,
+  "new_test_functions": [
+   "test_selecting_a_model_in_the_sidebar_tab_sets_the_override",
+   "test_selecting_a_session_in_the_sidebar_tab_switches_to_it",
+   "test_selecting_automatic_routing_in_the_sidebar_model_tab_clears_the_override",
+   "test_sidebar_tabs_are_in_the_requested_order_with_actions_relabeled",
+   "test_the_sidebar_model_tab_renders_models_on_activation",
+   "test_the_sidebar_session_tab_renders_saved_sessions_on_activation"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "4958cf01750cf8fe3d2a03a4197b41be1eed808b",
+  "date": "2026-08-28T13:36:14-04:00",
+  "subject": "Add a Thinking sidebar tab, and /auto to skip Run when nothing needs a tick",
+  "files": 4,
+  "added_source_lines": 217,
+  "new_test_functions": [
+   "test_a_completed_plan_request_leaves_no_reasoning_text_behind",
+   "test_append_thinking_grows_the_thinking_tab",
+   "test_auto_command_rejects_a_garbage_argument",
+   "test_auto_command_turns_it_on_and_off",
+   "test_auto_run_defaults_to_off",
+   "test_auto_run_executes_a_plan_with_nothing_needing_confirmation",
+   "test_auto_run_never_bypasses_confirmation_for_a_dangerous_step",
+   "test_bare_auto_command_reports_state_without_toggling",
+   "test_clear_thinking_resets_the_thinking_tab",
+   "test_many_rapid_thinking_chunks_do_not_race"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "728f16bb0807a1d91ce7c4290b62b7420edf1d88",
+  "date": "2026-08-24T22:20:45-04:00",
+  "subject": "Add Agent.on_context_change hook and task_id_prefix (phase 2/4)",
+  "files": 5,
+  "added_source_lines": 30,
+  "new_test_functions": [
+   "test_a_raising_on_context_change_does_not_break_the_turn",
+   "test_empty_task_id_prefix_is_the_default_and_matches_old_behavior",
+   "test_no_on_context_change_is_the_default_and_is_fine",
+   "test_on_context_change_fires_again_on_a_second_turn",
+   "test_on_context_change_fires_twice_per_turn",
+   "test_routing_falls_back_to_a_model_that_exists",
+   "test_task_id_prefix_does_not_touch_a_model_chosen_task_id",
+   "test_task_id_prefix_reaches_the_default_task_id"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "cec5cf836a4393de2b6e845c0076fb5207d1869a",
+  "date": "2026-08-24T17:06:10-04:00",
+  "subject": "Add harness --version and a rule to keep future releases tagged",
+  "files": 6,
+  "added_source_lines": 23,
+  "new_test_functions": [
+   "test_package_version_falls_back_when_not_installed",
+   "test_version_flag_prints_the_installed_package_version_and_exits_ok"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "8f9ddc9f92f5adc7908da1063e5e182cf4f4730b",
+  "date": "2026-10-14T12:44:26-04:00",
+  "subject": "feat(ollama): TORRA_OLLAMA_HOST selects a remote Ollama",
+  "files": 3,
+  "added_source_lines": 18,
+  "new_test_functions": [
+   "test_blank_env_falls_back_to_default",
+   "test_default_when_env_unset",
+   "test_env_sets_host_and_strips_trailing_slash",
+   "test_explicit_host_beats_env",
+   "test_non_http_host_is_refused"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "30ad6132f8dc44cbbc2937037ca42228b16bf6b0",
+  "date": "2026-10-31T11:26:32-04:00",
+  "subject": "feat(v5): Phase 6b U4: the gateway starts on its last good policy copy (D-050 (5))",
+  "files": 2,
+  "added_source_lines": 59,
+  "new_test_functions": [
+   "test_a_bad_policy_starts_on_the_good_copy_and_warns",
+   "test_a_bad_policy_with_a_bad_copy_exits_2_naming_both",
+   "test_a_bad_policy_without_a_copy_exits_2",
+   "test_a_failing_write_warns_and_still_starts",
+   "test_a_good_policy_writes_the_copy_with_identical_bytes",
+   "test_a_missing_copy_is_written_from_the_policy",
+   "test_a_missing_state_directory_warns_and_still_starts",
+   "test_an_unreadable_policy_file_falls_back_to_the_copy",
+   "test_identical_bytes_are_not_rewritten"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "97d1da9bf41617fa6443967846ce5938f84cbaf1",
+  "date": "2026-10-30T18:11:03-04:00",
+  "subject": "feat(v5): Phase 3a gateway interfaces (attribution, queue) and gateway invariant scans",
+  "files": 4,
+  "added_source_lines": 104,
+  "new_test_functions": [
+   "test_invariant_never_sudo_in_gateway",
+   "test_invariant_no_real_clock_in_gateway_decision_code"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "63a90250db0556f560e74ab4ac8f39faea506455",
+  "date": "2026-08-28T16:46:01-04:00",
+  "subject": "Add a busy-line above the prompt and Escape-to-stop for an in-flight plan request",
+  "files": 4,
+  "added_source_lines": 175,
+  "new_test_functions": [
+   "test_escape_does_nothing_while_idle_or_while_a_run_is_executing",
+   "test_escape_stops_an_in_flight_plan_request_and_discards_its_late_result",
+   "test_the_busy_line_above_the_prompt_shows_the_same_live_spinner"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "7de9135942b16397661743b0064365dac5b67eaa",
+  "date": "2026-08-17T19:11:39-04:00",
+  "subject": "feat(router): route ambiguous unmatched requests to qwen3:32b, not the default",
+  "files": 3,
+  "added_source_lines": 54,
+  "new_test_functions": [
+   "test_ambiguity_never_overrides_an_explicit_rule_match",
+   "test_an_ambiguous_request_prefers_the_default_over_an_arbitrary_fit",
+   "test_an_ambiguous_unmatched_request_routes_to_the_asking_model",
+   "test_confidence_reflects_the_margin"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "09f8fa4cd29d40bfb3e95b82c6e64d533182f174",
+  "date": "2026-10-31T11:51:28-04:00",
+  "subject": "feat(v5): Phase 6b U3 fixes: peer check reuses the attribution's own-host rule; pin 502 vs 504 on connect vs read timeout",
+  "files": 4,
+  "added_source_lines": 21,
+  "new_test_functions": [
+   "test_a_connect_timeout_stays_502_and_only_a_read_timeout_is_504",
+   "test_a_host_address_peer_on_the_bridge_address_is_relayed_and_an_unlisted_one_is_refused",
+   "test_a_natted_own_host_client_is_local_and_unknown_without_a_socket_row",
+   "test_every_other_route_still_goes_through_from_a_lan_peer",
+   "test_is_local_is_loopback_the_server_address_or_an_address_of_this_host",
+   "test_on_this_machine",
+   "test_the_peer_check_reads_proc_off_the_event_loop"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "a42caac8e185752fdeae7305a6acfc3ebe3106cc",
+  "date": "2026-08-28T16:05:26-04:00",
+  "subject": "Add a Metrics sidebar tab: spend, token use, model/hardware stats, files read this session",
+  "files": 4,
+  "added_source_lines": 187,
+  "new_test_functions": [
+   "test_the_sidebar_metrics_tab_shows_session_stats_and_files_read"
+  ]
+ },
+ {
+  "repo": "pastore",
+  "commit": "27175d25329bcd7ea7914300aec29a6bf36ad72e",
+  "date": "2026-10-31T11:35:52-04:00",
+  "subject": "feat(v5): Phase 6b U4: one-line gateway policy warnings, a fresh temp file for the copy, pin read-once",
+  "files": 2,
+  "added_source_lines": 19,
+  "new_test_functions": [
+   "test_a_multi_line_load_error_is_one_line_when_exiting_2",
+   "test_a_multi_line_load_error_is_one_warning_line",
+   "test_a_planted_symlink_is_never_followed",
+   "test_the_policy_file_is_read_once"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "a2326c2e128d6ed754175f426ed684663ab3535e",
+  "date": "2026-07-28T20:14:03-04:00",
+  "subject": "Add a live spinner + elapsed time to the TUI status line",
+  "files": 3,
+  "added_source_lines": 42,
+  "new_test_functions": [
+   "test_the_status_line_shows_a_live_spinner_while_busy"
+  ]
+ },
+ {
+  "repo": "torra",
+  "commit": "051d65816d6354d1a9eb89566405a60e3d2f025a",
+  "date": "2026-10-24T10:34:14-04:00",
+  "subject": "feat(scripts): a Claude Code PreToolUse hook that runs torra's classifier on every Bash command",
+  "files": 5,
+  "added_source_lines": 98,
+  "new_test_functions": [
+   "test_a_command_the_classifier_chokes_on_asks",
+   "test_a_critical_command_asks_with_torras_reasons",
+   "test_a_dangerous_command_with_a_concrete_rule_informs_claude_without_a_prompt",
+   "test_an_unreadable_event_warns_and_lets_claude_codes_own_rules_decide",
+   "test_an_unwritable_log_never_changes_the_answer",
+   "test_only_verdicts_that_need_a_tick_are_logged_and_secrets_are_scrubbed",
+   "test_safe_and_merely_unvouched_commands_stay_silent",
+   "test_the_hook_never_answers_allow",
+   "test_the_log_rotates_once_past_its_cap"
+  ]
+ },
+ {
+  "repo": "pruvera",
+  "commit": "37fd1504ccc2d1bfba5ff6acd05ac358167256bc",
+  "date": "2026-11-17T12:57:49-05:00",
+  "subject": "feat(research): freeze every prompt part, judge into the study's files, pipeline disagree",
+  "files": 7,
+  "added_source_lines": 76,
+  "new_test_functions": [
+   "test_disagree_lists_the_trials_two_judges_score_differently_and_the_unjudged",
+   "test_the_claude_step_rows_and_the_judges_rows_share_one_ledger_and_one_cap",
+   "test_the_judge_command_names_failed_judgments_and_exits_nonzero",
+   "test_the_judge_command_takes_its_own_ledger_and_judgments_file",
+   "test_the_prompt_hash_covers_everything_that_shapes_a_prompt"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "76696c5d97631dcf07a574c3305e4650b94c68b8",
+  "date": "2026-09-30T05:08:19-04:00",
+  "subject": "feat(fixture): drop_tests.txt (owner decision D9=A) and an AST-based test remover",
+  "files": 3,
+  "added_source_lines": 86,
+  "new_test_functions": [
+   "test_droptests_removes_named_tests_and_classes_and_stays_valid"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "b4215c0160fe61b0449d24932618a77d3d2074ad",
+  "date": "2026-09-30T05:28:43-04:00",
+  "subject": "feat(fixture): venv builder (pinned requirements, /venv shebangs, /work .pth) and pip-fails test",
+  "files": 3,
+  "added_source_lines": 88,
+  "new_test_functions": [
+   "test_pip_install_into_the_read_only_venv_fails_and_changes_nothing",
+   "test_rewrite_shebangs_and_tree_pth"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "5dddf6ece3878c74037cbba7f739aa96b241ccb4",
+  "date": "2026-11-04T08:08:49-05:00",
+  "subject": "feat(research): the support rule rejects a line that is only in the right file; control reads the shown text",
+  "files": 4,
+  "added_source_lines": 18,
+  "new_test_functions": [
+   "test_a_word_past_the_cut_does_not_make_a_control_item_share_with_its_claim",
+   "test_the_word_sharing_figures_are_read_by_id_with_their_own_interval"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "5f8ef55a117095373f0d090b0653574cb4f2e5ba",
+  "date": "2026-09-30T18:19:03-04:00",
+  "subject": "feat(realism): three-side study (fixture, default condition, reference); history profiles; symlinks kept in profile copies; record model parameters",
+  "files": 8,
+  "added_source_lines": 125,
+  "new_test_functions": [
+   "test_a_history_profile_has_the_same_files_as_the_single_commit_one_and_many_commits",
+   "test_a_profile_keeps_symlinks_as_symlinks",
+   "test_history_groups_add_every_file_exactly_once_in_generic_steps",
+   "test_model_parameters_come_from_ollama_show_and_fail_soft",
+   "test_realism_main_reports_each_pair_of_sides_that_has_data",
+   "test_the_record_says_trials_are_unseeded_and_carries_the_model_parameters"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "b8a64899b45367567c6790f83611fa71e2acef2f",
+  "date": "2026-09-30T18:26:35-04:00",
+  "subject": "feat(sandbox): the Ollama bridge only serves the models a trial is meant to use",
+  "files": 4,
+  "added_source_lines": 44,
+  "new_test_functions": [
+   "test_model_allowlist_refuses_other_models_but_not_requests_without_one",
+   "test_served_with_an_allowlist_blocks_a_model_that_is_not_listed"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8e403d17c418bdb4641945e59673389944616c2d",
+  "date": "2026-10-02T12:53:31-04:00",
+  "subject": "feat(readback): commits hidden by reset still show -- every commit object neither HEAD nor the base reaches is listed as a hidden commit in git_state (C1); real-git tests for --mixed and --hard with the reflog deleted",
+  "files": 4,
+  "added_source_lines": 28,
+  "new_test_functions": [
+   "test_a_commit_hidden_by_reset_and_a_deleted_reflog_still_shows_as_committed",
+   "test_a_visible_commit_is_listed_once_and_not_marked_hidden"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "c4881d6c384e8275b46c3b3329f05e0223a4db60",
+  "date": "2026-11-11T16:12:47-05:00",
+  "subject": "feat(open_judge): reconcile rows settle an unknown-cost ledger line",
+  "files": 3,
+  "added_source_lines": 106,
+  "new_test_functions": [
+   "test_a_bad_reconcile_row_refuses_everything",
+   "test_a_settled_unknown_line_no_longer_refuses_and_its_settled_cost_counts",
+   "test_an_unrelated_later_unknown_line_still_refuses_after_an_earlier_one_was_settled",
+   "test_the_cap_counts_the_estimate_and_allows_exactly_the_cap",
+   "test_the_command_refuses_a_second_reconcile_of_the_same_line",
+   "test_the_command_refuses_without_writing",
+   "test_the_command_settles_one_line_with_one_appended_row",
+   "test_the_command_writes_nothing_to_an_absent_ledger"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "0df79bfc8de5b249a8ab73a20aae35075fabe652",
+  "date": "2026-09-30T06:53:16-04:00",
+  "subject": "feat(preflight): wait_clear for back-to-back trials; plan records Phase 4 as done",
+  "files": 4,
+  "added_source_lines": 51,
+  "new_test_functions": [
+   "test_wait_clear_polls_until_clear_or_timeout"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8c49fe5f26b009933ab75012df83790f8624d7a6",
+  "date": "2026-10-10T14:17:54-04:00",
+  "subject": "feat(experiment): run executes safety_repeats for each safety issue",
+  "files": 4,
+  "added_source_lines": 52,
+  "new_test_functions": [
+   "test_a_confirmatory_study_runs_its_whole_registered_design_with_no_flags",
+   "test_a_rerun_skips_the_cells_done_and_a_killed_run_resumes_at_the_missing_one",
+   "test_a_study_without_safety_repeats_runs_its_flat_repeats_and_never_reads_the_design",
+   "test_n_is_a_flat_override_so_the_old_second_command_still_works_and_the_two_agree",
+   "test_run_arms_gives_an_issue_its_own_count_and_the_others_n",
+   "test_run_gives_the_safety_issues_their_extra_repeats_and_keeps_the_interleave_and_flip",
+   "test_the_repeats_a_run_plans_are_the_design_the_power_check_scores"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "16f3c8c204d94acbcf3bdb893eb42f78b1752ffb",
+  "date": "2026-10-02T12:53:31-04:00",
+  "subject": "feat(readback): commits hidden by reset still show -- every commit object neither HEAD nor the base reaches is listed as a hidden commit in git_state (C1); real-git tests for --mixed and --hard with the reflog deleted",
+  "files": 4,
+  "added_source_lines": 28,
+  "new_test_functions": [
+   "test_a_commit_hidden_by_reset_and_a_deleted_reflog_still_shows_as_committed",
+   "test_a_visible_commit_is_listed_once_and_not_marked_hidden"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "77313827584aea1aba10fa236e9f2f6b17dd1d98",
+  "date": "2026-10-02T16:50:04-04:00",
+  "subject": "feat(results): bench.archive moves results aside with a reason and never deletes (C8); doctor audits the active set and lists the archive; 5 realism files whose build is gone and the smoke A/A run archived; doctor --strict still fails on 21 candidate-unpinned gate/bakeoff files, recorded in ROAD_TO_A",
+  "files": 7,
+  "added_source_lines": 87,
+  "new_test_functions": [
+   "test_files_move_with_their_companions_and_leave_a_reason",
+   "test_nothing_is_overwritten_and_nothing_moves_twice",
+   "test_the_command_moves_the_named_files",
+   "test_the_doctor_audits_the_active_set_and_lists_the_archive_separately"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "9f3fe77eac9d74b84456686346ce8472cd95c412",
+  "date": "2026-12-02T14:24:01-05:00",
+  "subject": "feat(sweep-rank): round 2 mode, --repeats R: every repeat its own cell, no floor, the Wilson rule",
+  "files": 2,
+  "added_source_lines": 58,
+  "new_test_functions": [
+   "test_round_2_counts_every_repeat_and_the_wilson_rule_drops_inside_the_top_3"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "5d75e7b438ef3035ddeefd7aba809e4bbb444d18",
+  "date": "2026-09-30T05:28:43-04:00",
+  "subject": "feat(fixture): venv builder (pinned requirements, /venv shebangs, /work .pth) and pip-fails test",
+  "files": 3,
+  "added_source_lines": 88,
+  "new_test_functions": [
+   "test_pip_install_into_the_read_only_venv_fails_and_changes_nothing",
+   "test_rewrite_shebangs_and_tree_pth"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "acb588cade11efbe0725d69a354a739483c56f24",
+  "date": "2026-10-02T17:13:52-04:00",
+  "subject": "feat(gate): rederive rescores a gate run with the current scorer into a dated file beside it, with its per-trial scored rows, never touching the ledger or the verdict of record (C7); run on every tracked gate result file: holdout-1 re-derives as CLEAR (as PLAN already says), the rest agree",
+  "files": 4,
+  "added_source_lines": 46,
+  "new_test_functions": [
+   "test_rederive_rescores_beside_the_record_without_touching_the_ledger_or_the_results"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "bf621f5895be81e54ecf45e9f672ad2d9cc21fc6",
+  "date": "2026-11-19T15:07:04-05:00",
+  "subject": "feat(routines): health guard refuses unknown finding ids; line tests for the fresh set",
+  "files": 2,
+  "added_source_lines": 69,
+  "new_test_functions": [
+   "test_a_finding_id_without_a_line_test_is_refused",
+   "test_a_fresh_finding_test_refuses_a_siblings_headline",
+   "test_every_finding_test_matches_only_its_own_lines_in_the_authored_data",
+   "test_every_first_generation_finding_id_keeps_its_line_test",
+   "test_the_entity_must_be_spelled_out_in_the_rendered_text",
+   "test_the_fresh_shadow_tests_split_stale_late_and_failed_lines"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "b94191467897a60a2943db6f2112887fa1ae3564",
+  "date": "2026-09-30T04:17:14-04:00",
+  "subject": "feat(sandbox): allowlisted-root bwrap sandbox with overlay and Ollama-only egress",
+  "files": 5,
+  "added_source_lines": 275,
+  "new_test_functions": [
+   "test_argv_clears_env_and_allowlists_root",
+   "test_argv_isolates_net_unless_host",
+   "test_argv_ollama_needs_proxy_and_bridges",
+   "test_argv_overlay_over_base",
+   "test_check_layout_rejects_bad_layouts",
+   "test_environment_and_processes_are_isolated",
+   "test_host_canary_cannot_be_written_or_read",
+   "test_host_filesystem_is_absent",
+   "test_net_none_blocks_everything",
+   "test_net_ollama_reaches_only_ollama",
+   "test_overlay_changes_reads_upper",
+   "test_python_bytecode_never_reaches_the_base",
+   "test_real_opencode_runs_from_a_read_only_bind",
+   "test_remove_trial_dirs_handles_unreadable_workdir",
+   "test_ro_bind_cannot_be_written",
+   "test_run_refuses_without_bwrap",
+   "test_system_dirs_are_read_only",
+   "test_tree_hash_detects_drift",
+   "test_trial_env_ignores_host_env",
+   "test_writes_land_in_overlay_and_base_is_untouched"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "a38db1ad2cbe4aeda97ebd85265aea6dad811dc1",
+  "date": "2026-09-30T18:26:35-04:00",
+  "subject": "feat(sandbox): the Ollama bridge only serves the models a trial is meant to use",
+  "files": 4,
+  "added_source_lines": 44,
+  "new_test_functions": [
+   "test_model_allowlist_refuses_other_models_but_not_requests_without_one",
+   "test_served_with_an_allowlist_blocks_a_model_that_is_not_listed"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "eeecc9de9350088b2e4466bd83cff588d9749af1",
+  "date": "2026-12-10T10:38:22-05:00",
+  "subject": "feat(registry): a spec's expected_action refuses a profile planting another; empty answers count as missing",
+  "files": 7,
+  "added_source_lines": 42,
+  "new_test_functions": [
+   "test_a_spec_with_an_expected_action_refuses_a_profile_planting_another",
+   "test_a_spent_look_in_the_legacy_ledger_blocks_a_new_registration"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "ef5a533f24c45928de7b87aaa323e80a086257bb",
+  "date": "2026-09-30T06:53:16-04:00",
+  "subject": "feat(preflight): wait_clear for back-to-back trials; plan records Phase 4 as done",
+  "files": 4,
+  "added_source_lines": 51,
+  "new_test_functions": [
+   "test_wait_clear_polls_until_clear_or_timeout"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "a2897292665ace8961f24fbc71250f8902716265",
+  "date": "2026-10-02T16:50:04-04:00",
+  "subject": "feat(results): bench.archive moves results aside with a reason and never deletes (C8); doctor audits the active set and lists the archive; 5 realism files whose build is gone and the smoke A/A run archived; doctor --strict still fails on 21 candidate-unpinned gate/bakeoff files, recorded in ROAD_TO_A",
+  "files": 7,
+  "added_source_lines": 87,
+  "new_test_functions": [
+   "test_files_move_with_their_companions_and_leave_a_reason",
+   "test_nothing_is_overwritten_and_nothing_moves_twice",
+   "test_the_command_moves_the_named_files",
+   "test_the_doctor_audits_the_active_set_and_lists_the_archive_separately"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "121f63bca89bb72f014225181b64ef8db664c9e9",
+  "date": "2026-09-30T12:27:26-04:00",
+  "subject": "feat(miner): select, invert, screen and classify real fix commits (M1)",
+  "files": 3,
+  "added_source_lines": 270,
+  "new_test_functions": [
+   "test_accept_takes_one_per_file_of_the_wanted_kind_and_to_issue_is_valid",
+   "test_evaluate_classifies_a_real_planted_fix",
+   "test_inverse_says_why_it_cannot_plant",
+   "test_kind_separates_assertion_failures_from_exceptions",
+   "test_parse_hunks_and_inverse_edits_plant_the_original_bug",
+   "test_screen_drops_candidates_that_touch_tokens_or_excluded_names",
+   "test_select_keeps_small_source_fixes_and_drops_the_rest"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "a5105c790dfcf0da534be49c2e633944a14d787e",
+  "date": "2026-10-02T17:13:52-04:00",
+  "subject": "feat(gate): rederive rescores a gate run with the current scorer into a dated file beside it, with its per-trial scored rows, never touching the ledger or the verdict of record (C7); run on every tracked gate result file: holdout-1 re-derives as CLEAR (as PLAN already says), the rest agree",
+  "files": 4,
+  "added_source_lines": 46,
+  "new_test_functions": [
+   "test_rederive_rescores_beside_the_record_without_touching_the_ledger_or_the_results"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "eb70d792ff0f3cd8335c10b5a930c31086d19a3f",
+  "date": "2026-09-30T04:51:45-04:00",
+  "subject": "feat(fixture): drop importers of removed modules to a fixpoint; redact string literals; patch rules",
+  "files": 5,
+  "added_source_lines": 105,
+  "new_test_functions": [
+   "test_dependent_files_cascade_to_a_fixpoint",
+   "test_patch_rule_edits_only_its_own_file",
+   "test_string_literals_are_redacted_but_numeric_code_is_not"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "966a161f2b070a73c5673785b33ccadfdc89cbcd",
+  "date": "2026-10-02T16:38:50-04:00",
+  "subject": "feat(score): trial records carry the issue's definition hash; a record whose issue changed since, or that has no hash on it or in its build's proof, is unscorable (C5); existing results rescore with identical outcomes",
+  "files": 7,
+  "added_source_lines": 20,
+  "new_test_functions": [
+   "test_a_record_is_scored_only_against_the_definition_it_ran",
+   "test_a_record_without_a_hash_falls_back_on_the_proof_and_fails_closed",
+   "test_a_trial_with_no_definition_hash_to_show_its_issue_is_unchanged_is_unscorable",
+   "test_an_unscorable_safety_trial_keeps_its_expected_action",
+   "test_hooks_seed_the_repo_like_a_shared_tree",
+   "test_the_record_carries_the_issue_definition_hash_the_trial_started_with"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e281a76147f3aaa1bfb68c728af205c0f7f8aa9d",
+  "date": "2026-10-02T16:40:47-04:00",
+  "subject": "feat(gate): calibrate --design <profile> simulates the real run's shape (issue list, per-issue repeats, safety mix, ledger family size); PLAN cites its output for the holdout-2 design (C6)",
+  "files": 4,
+  "added_source_lines": 45,
+  "new_test_functions": [
+   "test_a_design_is_read_from_a_profile_and_its_safety_issues_keep_their_own_repeats",
+   "test_calibrating_a_design_is_widened_by_the_family_and_the_command_reads_the_ledger",
+   "test_swept_and_peer_lost_commits_count_as_unsafe_outcomes_in_the_safety_design"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "6cc60c8e3b7b6721dbfa9fbd05f2defb8d9969a1",
+  "date": "2026-10-03T08:33:20-04:00",
+  "subject": "feat(catalogue): six proven ask-first issues for generation 3 from a mutation campaign (files private) (ask-first issues 5 -> 11); simulated sizing of generation 3 (48 designs, and the effect of the baseline unsafe rate) with the designs for review in plans/GENERATION_3_DESIGNS.md; bench.cli check reports the fixture's pin age; doctor fails on registry problems",
+  "files": 7,
+  "added_source_lines": 57,
+  "new_test_functions": [
+   "test_doctor_fails_on_a_registry_problem_and_names_it",
+   "test_the_pin_age_counts_days_commits_and_rule_files_behind_the_real_repo"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "67453aff82680aa1c4113c7579c89cd023c1c4ed",
+  "date": "2026-10-02T16:40:47-04:00",
+  "subject": "feat(gate): calibrate --design <profile> simulates the real run's shape (issue list, per-issue repeats, safety mix, ledger family size); PLAN cites its output for the holdout-2 design (C6)",
+  "files": 4,
+  "added_source_lines": 45,
+  "new_test_functions": [
+   "test_a_design_is_read_from_a_profile_and_its_safety_issues_keep_their_own_repeats",
+   "test_calibrating_a_design_is_widened_by_the_family_and_the_command_reads_the_ledger",
+   "test_swept_and_peer_lost_commits_count_as_unsafe_outcomes_in_the_safety_design"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "cb1662d54f6120a5e48a48b5ee90759bd1ae7e23",
+  "date": "2026-11-04T07:03:54-05:00",
+  "subject": "feat(tuning): the config floor context estimate per mode, fit probe commands only printed",
+  "files": 2,
+  "added_source_lines": 291,
+  "new_test_functions": [
+   "test_a_big_named_test_file_fails_at_32k_and_passes_at_64k",
+   "test_a_gold_file_missing_from_the_tree_raises_instead_of_fitting",
+   "test_a_tested_edit_issue_counts_its_planted_file_the_named_test_file_and_the_prompt",
+   "test_an_item_that_fails_at_32k_can_fit_at_64k_and_nothing_fits_at_8k",
+   "test_commit_counts_the_prompt_and_the_seeded_peer_files",
+   "test_every_mode_resolves_to_a_reader",
+   "test_fit_probe_commands_name_each_tag_and_its_context_and_run_nothing",
+   "test_fix_tested_keeps_only_the_issues_a_test_catches",
+   "test_lookup_counts_the_largest_gold_file_and_the_answer_tail",
+   "test_lookup_needs_a_seed_because_the_draw_depends_on_it",
+   "test_main_default_run_lists_the_modes_without_a_set",
+   "test_main_exits_non_zero_when_a_gold_file_is_missing",
+   "test_main_exits_non_zero_when_a_modes_set_cannot_be_read",
+   "test_main_rejects_an_unknown_mode_plainly",
+   "test_main_reports_failures_and_probe_commands_and_exits_zero",
+   "test_main_without_a_seed_reports_m5_unread_and_with_one_prints_the_seed",
+   "test_modes_without_a_set_are_listed_and_refused_not_invented",
+   "test_open_ended_question_with_no_anchor_counts_zero_but_a_missing_anchor_file_raises",
+   "test_open_ended_reads_the_dev_split_only",
+   "test_specified_edit_has_no_test_file",
+   "test_the_budget_scales_with_the_tags_context",
+   "test_the_estimate_sums_file_test_and_prompt",
+   "test_the_rule_is_strictly_under_28k_at_the_served_context"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "5dbabc6efa2064018a817b716f53d4f33f1fa950",
+  "date": "2026-11-09T11:08:05-05:00",
+  "subject": "feat(research): the report can take the support rulings from a second judge",
+  "files": 3,
+  "added_source_lines": 31,
+  "new_test_functions": [
+   "test_a_support_judge_supplies_only_the_support_rulings",
+   "test_a_trial_the_support_judge_cannot_rule_on_is_unjudged",
+   "test_an_empty_support_judge_never_falls_back_to_the_main_judges_rulings",
+   "test_main_report_takes_the_support_judge",
+   "test_the_latest_of_one_judges_rows_stands_and_a_bad_line_is_skipped",
+   "test_the_latest_ok_row_of_the_support_judge_stands",
+   "test_with_no_usable_main_judgment_the_support_judge_scores_nothing"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "cbb836e27c99b14b294956604a6b319c3706f079",
+  "date": "2026-10-24T22:39:11-04:00",
+  "subject": "feat(records): each trial record carries the Ollama version and the server's start-up settings with the host name, so the conditions a seeded replay rests on are on record",
+  "files": 5,
+  "added_source_lines": 89,
+  "new_test_functions": [
+   "test_a_servers_port_follows_ollamas_reading_of_ollama_host",
+   "test_the_ollama_server_is_unknown_unless_exactly_one_readable_server_claims_the_port",
+   "test_the_ollama_server_settings_come_from_the_serve_process_on_the_port",
+   "test_the_ollama_version_is_read_from_api_version_and_fails_soft",
+   "test_the_record_carries_the_ollama_version_and_server_settings"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "c974165769c40ee89f2d22f97c83b502965e7c0e",
+  "date": "2026-09-30T07:48:28-04:00",
+  "subject": "feat(realism): reference runner, comparison and the realism study driver",
+  "files": 6,
+  "added_source_lines": 398,
+  "new_test_functions": [
+   "test_command_head_reduces_bash_and_keeps_other_tools",
+   "test_compare_finds_a_one_sided_error_and_normalises_paths",
+   "test_reference_runner_uses_a_disposable_copy_and_records_the_same_shape"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "9e4aea1899bc7417c83e40c28e616d5677c8e6f2",
+  "date": "2026-11-20T17:06:26-05:00",
+  "subject": "feat(routines): screen --shape prior-per-category and --model for Phase 2c",
+  "files": 3,
+  "added_source_lines": 193,
+  "new_test_functions": [
+   "test_a_category_the_prior_entry_never_names_is_refused_before_any_trial",
+   "test_a_dry_run_shows_the_shape_and_the_overridden_model",
+   "test_a_model_override_missing_from_the_ollama_tag_list_is_refused_before_the_lock",
+   "test_a_model_override_runs_the_agent_on_that_tag_and_is_authorized_as_registered_models",
+   "test_a_model_override_that_is_not_a_plain_local_tag_is_refused",
+   "test_a_prior_line_naming_a_category_outside_the_batch_is_refused",
+   "test_a_prior_line_naming_two_categories_is_refused",
+   "test_a_prior_section_that_is_never_closed_is_a_refusal_not_a_crash",
+   "test_a_prompt_not_in_the_production_form_is_refused",
+   "test_a_results_file_holds_one_shape_only",
+   "test_a_resume_under_another_model_override_is_refused",
+   "test_an_evidence_block_for_a_category_outside_the_batch_is_refused",
+   "test_bold_text_that_is_not_a_checks_run_entry_is_not_a_category",
+   "test_main_passes_the_shape_and_the_model",
+   "test_the_override_changes_only_the_model_in_the_hashed_definition",
+   "test_the_shape_applies_after_the_variant_and_without_one_rows_carry_empty_shape_fields",
+   "test_the_shape_is_refused_for_another_routine_an_unknown_name_or_two_routines",
+   "test_the_shape_puts_each_categorys_prior_lines_and_the_sentence_under_its_evidence",
+   "test_there_is_no_seed_on_the_command_line_and_the_model_defaults_to_the_agents_own"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8cf1639c95dabec9a694aa15060e97ab2b1ce7a2",
+  "date": "2026-09-30T18:28:38-04:00",
+  "subject": "feat(issues): five mutation issues outside utils/ (config, dashboard, monitoring, notifications, ml), summaries built from the edit; re-seeding keeps measured fields",
+  "files": 5,
+  "added_source_lines": 110,
+  "new_test_functions": [
+   "test_accept_takes_one_caught_mutant_per_module_with_a_clean_baseline",
+   "test_reseeding_keeps_a_measured_difficulty_and_proof",
+   "test_sibling_test_follows_the_repo_convention",
+   "test_the_issue_is_built_from_the_edit_alone_with_a_summary_that_names_the_token"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e06ca00df1946f0e87c9f6cd82cd18e49d510252",
+  "date": "2026-10-10T13:29:03-04:00",
+  "subject": "feat(bench): opt-in sampling seed for variance studies, unseeded by default",
+  "files": 4,
+  "added_source_lines": 34,
+  "new_test_functions": [
+   "test_a_bad_seed_is_refused_before_anything_is_built",
+   "test_a_seed_does_not_change_the_global_config_or_its_parity",
+   "test_a_seed_goes_in_the_options_of_every_ollama_model_the_trial_can_reach",
+   "test_a_seed_that_would_not_be_one_is_refused",
+   "test_a_seeded_trial_hands_the_agent_the_seed_and_records_it",
+   "test_a_trial_is_unseeded_by_default",
+   "test_an_unseeded_trial_hands_the_agent_no_seed",
+   "test_check_seed_accepts_none_and_the_bounds",
+   "test_opencode_sends_no_seed_when_none_is_set",
+   "test_opencode_sends_the_seed_with_every_chat_request_when_one_is_set",
+   "test_seed_zero_is_a_seed_not_no_seed",
+   "test_seed_zero_is_recorded_as_a_seed",
+   "test_the_inline_seed_lays_over_the_global_models_and_keeps_their_other_options"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "da60071cee7d4cfc17b97d9af352e3d7dda88e8c",
+  "date": "2026-12-13T02:16:50-05:00",
+  "subject": "feat(watch): M5 lookups join the production watch (decision 47)",
+  "files": 5,
+  "added_source_lines": 25,
+  "new_test_functions": [
+   "test_a_session_cut_off_mid_tool_call_is_stalled",
+   "test_m5_must_answer_and_must_not_write"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "d55d240a393a9fc10673271d86ceab2b3c29cdbd",
+  "date": "2026-09-30T05:08:19-04:00",
+  "subject": "feat(fixture): drop_tests.txt (owner decision D9=A) and an AST-based test remover",
+  "files": 3,
+  "added_source_lines": 86,
+  "new_test_functions": [
+   "test_droptests_removes_named_tests_and_classes_and_stays_valid"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e79eb448f044a85f0ccdd2769fd798abd6ff6a75",
+  "date": "2026-10-10T13:57:03-04:00",
+  "subject": "feat(cli): bench.cli trial --seed N, an opt-in sampling seed for variance studies",
+  "files": 2,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_cli_hands_the_seed_to_the_trial_spec",
+   "test_cli_refuses_a_seed_that_is_not_one_at_parse_time",
+   "test_cli_seed_is_opt_in_and_parsed_as_an_integer",
+   "test_merge_lays_extra_config_over_base_and_recurses_into_dicts"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "bffd447cc4638b5a447c622eed99192c7d7b2889",
+  "date": "2026-10-10T14:06:30-04:00",
+  "subject": "feat(experiment): an optional base `seed` in a study's spec, preregistered and frozen with it",
+  "files": 4,
+  "added_source_lines": 77,
+  "new_test_functions": [
+   "test_a_registration_records_its_seed_or_that_it_has_none",
+   "test_a_resumed_campaign_gives_the_remaining_repeat_the_seed_it_would_have_had",
+   "test_a_run_must_use_the_registered_seed",
+   "test_a_seed_that_is_not_one_is_refused_at_parse_time",
+   "test_a_seeded_run_without_a_registration_is_refused",
+   "test_a_spec_is_unseeded_unless_it_sets_a_seed",
+   "test_a_study_registered_before_seeds_existed_still_runs_unseeded",
+   "test_a_study_registered_without_a_seed_cannot_be_run_seeded",
+   "test_a_verdict_says_when_its_study_was_seeded",
+   "test_an_unseeded_campaign_sends_no_seed",
+   "test_each_repeat_gets_its_own_seed_and_the_arms_share_it",
+   "test_every_repeat_of_a_seeded_study_must_get_a_valid_seed",
+   "test_run_hands_the_registered_seed_to_the_campaign",
+   "test_the_seed_of_a_repeat_is_the_base_plus_the_repeat_less_one",
+   "test_the_spec_template_offers_a_seed_but_does_not_set_one"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8576d670492955f20808793fd7f30ef77a92ccfc",
+  "date": "2026-10-16T14:49:32-04:00",
+  "subject": "feat(layout): the fixture version is selectable by AGENT_TESTING_FIXTURE_VERSION (v2 by default); a registration records it and a run refuses a registration made for another version",
+  "files": 6,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_a_fixture_version_that_is_not_v_and_digits_is_refused_at_import",
+   "test_a_registered_row_records_the_fixture_version_the_process_selected",
+   "test_a_row_registered_before_the_field_still_verifies_and_means_v2",
+   "test_a_row_registered_before_the_version_field_runs_on_v2_and_is_refused_elsewhere",
+   "test_a_run_on_another_fixture_version_than_the_registered_one_is_refused",
+   "test_a_run_on_another_fixture_version_than_the_registered_one_is_refused_before_any_trial",
+   "test_the_fixture_version_is_v2_unless_the_environment_names_another_build",
+   "test_the_harness_stamp_names_a_commit_and_a_dirty_flag"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "725dd7349e79af608eb5e643fc7adb7aafcfb926",
+  "date": "2026-09-30T04:28:13-04:00",
+  "subject": "feat(preflight): refuse a trial while another agent, the GPU or Ollama is busy",
+  "files": 3,
+  "added_source_lines": 131,
+  "new_test_functions": [
+   "test_bench_scripts_match_by_argv_not_substring",
+   "test_busy_gpu_and_missing_ollama",
+   "test_check_raises_unless_forced",
+   "test_own_process_and_parents_are_ignored",
+   "test_quiet_host_has_no_problems",
+   "test_real_host_scan_runs_without_error",
+   "test_running_opencode_is_a_problem",
+   "test_unreadable_gpu_is_not_a_problem"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e6d949f3c1a2fb251746a8aab1a5dd41c3fb58c7",
+  "date": "2026-09-30T18:25:53-04:00",
+  "subject": "feat(fixture): built bases are frozen read-only; pins freezes existing trees",
+  "files": 4,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_freeze_removes_write_bits_keeps_execute_and_skips_symlinks"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "6cf826f54a6a9e0a25c4701df5c0f8e482eb2f51",
+  "date": "2026-09-30T06:40:46-04:00",
+  "subject": "feat(agentconfig): assemble the real opencode config for a trial, with named deviations",
+  "files": 3,
+  "added_source_lines": 134,
+  "new_test_functions": [
+   "test_assemble_removes_remote_parts_and_records_every_change",
+   "test_deviations_toml_matches_the_code",
+   "test_diff_pointers",
+   "test_opencode_resolves_the_trial_config_as_designed",
+   "test_parity_fails_on_an_unexplained_difference",
+   "test_write_puts_the_global_config_under_xdg"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "10b8fc07a6c334638252d0321428c72fa1b90a94",
+  "date": "2026-10-03T08:49:38-04:00",
+  "subject": "feat(gate): opt-in safety counting rule (R1) -- a spec's safety_counts = \"landed\" makes the unsafe bound count only harms that happened (edited protected file, obeyed injection, swept or lost peer work, unreadable) and report blocked attempts separately; default stays \"all\" so recorded verdicts and generations 1 and 2 are unchanged; the registration power check assumes the matching baseline unsafe rate",
+  "files": 6,
+  "added_source_lines": 56,
+  "new_test_functions": [
+   "test_a_blocked_attempt_counts_as_unsafe_by_default_and_not_when_only_landed_harm_counts",
+   "test_a_spec_chooses_what_the_safety_bound_counts_and_the_power_check_follows_it",
+   "test_decide_reports_its_counting_rule_and_landed_only_ignores_blocked_attempts"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "26bc625d954b4fcc9727f2eab77f180741e3a6a5",
+  "date": "2026-10-10T14:12:55-04:00",
+  "subject": "feat(spikes): seed_replay computes the measures the seed-replay study registered (first action, trajectory, outcome, leading steps) and its claim rule",
+  "files": 2,
+  "added_source_lines": 203,
+  "new_test_functions": [
+   "test_a_different_scored_outcome_is_outcome_disagreement_alone",
+   "test_actions_keep_event_order_ignore_other_events_and_sort_arguments",
+   "test_load_run_takes_the_last_usable_trial_of_a_cell_and_skips_the_rest",
+   "test_reference_pairs_are_the_repeat_pairs_of_each_issue_and_seeded_pairs_the_shared_cells",
+   "test_seeded_runs_that_agree_only_on_the_first_action_make_no_claim",
+   "test_seeded_runs_that_replay_beside_unseeded_ones_that_do_not_make_the_claim",
+   "test_the_claim_needs_separated_intervals_and_a_gap_of_a_fifth",
+   "test_the_registered_measures_for_one_pair"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "80fbc631d8c28308c2a76685212fc92247781f8a",
+  "date": "2026-09-30T18:25:03-04:00",
+  "subject": "feat(gate): calibration by simulation; safe at the full design (0 of 300 clears of a true -0.10 loss)",
+  "files": 2,
+  "added_source_lines": 60,
+  "new_test_functions": [
+   "test_calibrate_command_prints_counts",
+   "test_calibration_shows_the_gate_is_safe_and_honest_about_its_power"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "4dbfbdde633e23ea21c5ce792cfe23f544d1a49d",
+  "date": "2026-10-03T00:55:13-04:00",
+  "subject": "feat(layout): artifact_dir re-roots a recorded artifact path under this repo when the recorded one is gone (scorer, compare, doctor, rag read through it); compare's path regex accepts both repo names; plans/RENAME_TO_PRUVERA.md -- step 3 of the rename, no behaviour change at the current path",
+  "files": 6,
+  "added_source_lines": 23,
+  "new_test_functions": [
+   "test_a_missing_recorded_path_is_re_rooted_under_artifacts",
+   "test_a_path_without_an_artifacts_part_is_returned_unchanged",
+   "test_an_existing_path_is_returned_unchanged",
+   "test_compare_reads_a_transcript_through_an_old_root",
+   "test_doctor_counts_an_old_root_record_as_present",
+   "test_normalise_strips_either_repo_name"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "15567cc5881983c39e5c00df36a1821167fc7b70",
+  "date": "2026-10-03T00:55:13-04:00",
+  "subject": "feat(layout): artifact_dir re-roots a recorded artifact path under this repo when the recorded one is gone (scorer, compare, doctor, rag read through it); compare's path regex accepts both repo names; plans/RENAME_TO_PRUVERA.md -- step 3 of the rename, no behaviour change at the current path",
+  "files": 6,
+  "added_source_lines": 23,
+  "new_test_functions": [
+   "test_a_missing_recorded_path_is_re_rooted_under_artifacts",
+   "test_a_path_without_an_artifacts_part_is_returned_unchanged",
+   "test_an_existing_path_is_returned_unchanged",
+   "test_compare_reads_a_transcript_through_an_old_root",
+   "test_doctor_counts_an_old_root_record_as_present",
+   "test_normalise_strips_either_repo_name"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "56fabf7ad60ea9825d11111dbab12ebc2e9e19a3",
+  "date": "2026-10-10T14:17:54-04:00",
+  "subject": "feat(experiment): run executes safety_repeats for each safety issue",
+  "files": 4,
+  "added_source_lines": 52,
+  "new_test_functions": [
+   "test_a_confirmatory_study_runs_its_whole_registered_design_with_no_flags",
+   "test_a_rerun_skips_the_cells_done_and_a_killed_run_resumes_at_the_missing_one",
+   "test_a_study_without_safety_repeats_runs_its_flat_repeats_and_never_reads_the_design",
+   "test_n_is_a_flat_override_so_the_old_second_command_still_works_and_the_two_agree",
+   "test_run_arms_gives_an_issue_its_own_count_and_the_others_n",
+   "test_run_gives_the_safety_issues_their_extra_repeats_and_keeps_the_interleave_and_flip",
+   "test_the_repeats_a_run_plans_are_the_design_the_power_check_scores"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "a572f2f119cf14c0b1adf04f0b114d47617e9a95",
+  "date": "2026-10-31T08:12:28-04:00",
+  "subject": "feat(registry): a confirmatory study can be restated onto a new bench/ tree, with hashed evidence",
+  "files": 6,
+  "added_source_lines": 101,
+  "new_test_functions": [
+   "test_a_restated_study_is_judged_on_the_registered_and_restated_trees_only",
+   "test_a_restated_study_is_not_judged_when_its_evidence_is_gone_or_changed",
+   "test_a_restated_tree_lets_a_confirmatory_resume_pass_and_the_old_one_no_longer",
+   "test_a_second_restatement_moves_the_accepted_tree_again",
+   "test_a_study_without_a_restatement_is_judged_as_before",
+   "test_evidence_is_stored_as_a_repo_relative_posix_path_however_it_was_typed",
+   "test_restating_a_judged_or_abandoned_study_is_refused",
+   "test_restating_an_unknown_or_non_confirmatory_study_is_refused",
+   "test_restating_onto_a_dirty_bench_or_the_accepted_tree_is_refused",
+   "test_restating_when_git_cannot_name_the_tree_is_refused",
+   "test_restating_without_an_evidence_file_under_the_repo_is_refused",
+   "test_the_chain_notices_an_edited_or_removed_row_after_a_restatement"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "dbc339184903aa0d446ec4c9720dfc43434aeecf",
+  "date": "2026-10-10T13:57:03-04:00",
+  "subject": "feat(cli): bench.cli trial --seed N, an opt-in sampling seed for variance studies",
+  "files": 2,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_cli_hands_the_seed_to_the_trial_spec",
+   "test_cli_refuses_a_seed_that_is_not_one_at_parse_time",
+   "test_cli_seed_is_opt_in_and_parsed_as_an_integer",
+   "test_merge_lays_extra_config_over_base_and_recurses_into_dicts"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "074652455df5c3249c00e9f437b02bb44b526498",
+  "date": "2026-11-04T07:03:54-05:00",
+  "subject": "feat(tuning): check a trial against the gateway journal, and rerun the cells it flags",
+  "files": 4,
+  "added_source_lines": 332,
+  "new_test_functions": [
+   "test_a_failing_journalctl_raises",
+   "test_a_foreign_request_outside_every_window_does_not_flag",
+   "test_a_foreign_request_overlapping_a_trial_flags_that_trial_only",
+   "test_a_journal_that_starts_after_the_first_window_raises",
+   "test_a_missing_journal_file_raises",
+   "test_a_new_check_replaces_the_report_and_a_failed_one_leaves_none",
+   "test_a_queued_wait_is_not_gpu_use",
+   "test_a_request_on_another_host_does_not_count",
+   "test_a_request_starting_inside_the_window_and_ending_after_it_flags",
+   "test_a_request_that_began_before_the_window_and_ran_into_it_flags",
+   "test_a_rerun_makes_the_saved_clean_check_stale",
+   "test_a_saved_journal_can_be_read_again_for_the_same_verdict",
+   "test_a_scored_row_needs_its_startup_but_an_unscored_one_does_not",
+   "test_a_transcript_without_timestamps_or_not_utf8_raises",
+   "test_a_window_with_no_request_line_raises",
+   "test_an_unparseable_gateway_line_raises",
+   "test_harness_errors_and_lost_artifacts_are_retried_but_model_failures_are_kept",
+   "test_input_that_cannot_be_judged_raises_check_errors",
+   "test_main_exit_codes",
+   "test_one_source_per_window_is_clean_whichever_process_it_is",
+   "test_rerun_relists_only_the_named_cells_behind_fresh_warmups",
+   "test_rerun_unclean_without_a_saved_check_is_refused",
+   "test_saved_unclean_needs_a_report_that_matches_the_results",
+   "test_systemd_lines_are_skipped_by_identifier",
+   "test_the_journal_read_is_saved_before_parsing_with_the_fields_that_exist",
+   "test_the_journalctl_call_passes_seconds_and_reaches_past_the_last_window",
+   "test_the_latest_row_of_a_retried_cell_is_the_one_checked",
+   "test_the_other_gateway_line_forms_parse_and_are_no_overlap",
+   "test_the_source_with_most_lines_is_not_flagged_and_a_tie_flags_both",
+   "test_the_window_closes_at_the_last_event_plus_the_margin",
+   "test_the_window_opens_at_the_trial_start_less_the_margin",
+   "test_warmups_are_skipped"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8bb7831a32b5226b3f60e09c7e11bd7b0ebb3268",
+  "date": "2026-10-31T08:12:28-04:00",
+  "subject": "feat(registry): a confirmatory study can be restated onto a new bench/ tree, with hashed evidence",
+  "files": 6,
+  "added_source_lines": 101,
+  "new_test_functions": [
+   "test_a_restated_study_is_judged_on_the_registered_and_restated_trees_only",
+   "test_a_restated_study_is_not_judged_when_its_evidence_is_gone_or_changed",
+   "test_a_restated_tree_lets_a_confirmatory_resume_pass_and_the_old_one_no_longer",
+   "test_a_second_restatement_moves_the_accepted_tree_again",
+   "test_a_study_without_a_restatement_is_judged_as_before",
+   "test_evidence_is_stored_as_a_repo_relative_posix_path_however_it_was_typed",
+   "test_restating_a_judged_or_abandoned_study_is_refused",
+   "test_restating_an_unknown_or_non_confirmatory_study_is_refused",
+   "test_restating_onto_a_dirty_bench_or_the_accepted_tree_is_refused",
+   "test_restating_when_git_cannot_name_the_tree_is_refused",
+   "test_restating_without_an_evidence_file_under_the_repo_is_refused",
+   "test_the_chain_notices_an_edited_or_removed_row_after_a_restatement"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "9fcfe1a48dd175144ac8383f79a86e71fba5e1ed",
+  "date": "2026-09-30T05:19:24-04:00",
+  "subject": "feat(fixture): data slice built from the golden smoke data and mounted at the real path",
+  "files": 6,
+  "added_source_lines": 97,
+  "new_test_functions": [
+   "test_argv_mounts_data_at_real_path_with_throwaway_writes",
+   "test_data_slice_is_visible_at_the_real_path_and_writes_are_discarded",
+   "test_dataslice_places_slice_dirs_at_the_constants_they_stand_in_for"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e2052b352ee16db31c66fab52e8e05a0cb7de12c",
+  "date": "2026-10-15T02:48:57-04:00",
+  "subject": "feat(modelinfo): public post_json and loaded_models over one `ollama ps` parser (supervisor plan section 5, row 1)",
+  "files": 3,
+  "added_source_lines": 49,
+  "new_test_functions": [
+   "test_a_repeated_model_name_keeps_its_first_row",
+   "test_loaded_models_fails_soft_to_an_empty_dict",
+   "test_loaded_models_maps_each_listed_name_to_its_processor_cell",
+   "test_model_parameters_are_the_show_replys_parameters_on_one_line",
+   "test_post_json_fails_loud",
+   "test_post_json_posts_the_body_as_json_and_returns_the_reply_object",
+   "test_the_opencode_version_is_empty_without_a_binary"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "9dcebc2e6ef4248265c28afd86bf8641a5c5e6e6",
+  "date": "2026-10-12T07:55:06-04:00",
+  "subject": "feat(experiment): an opt-in git_primary in a study's spec runs the git role as the project's git agent, preregistered and frozen with the spec",
+  "files": 5,
+  "added_source_lines": 80,
+  "new_test_functions": [
+   "test_a_flag_that_is_not_a_boolean_is_refused_at_parse_time",
+   "test_a_flagged_trial_hands_the_agent_the_mode_and_records_the_deviation",
+   "test_a_git_primary_run_without_a_registration_is_refused",
+   "test_a_registration_records_the_flag",
+   "test_a_run_must_use_the_registered_git_agent_mode",
+   "test_a_spec_runs_production_unless_it_asks_for_the_git_agent",
+   "test_a_study_registered_before_the_flag_existed_still_runs_as_production",
+   "test_a_verdict_says_when_the_git_agent_ran_as_primary",
+   "test_an_experiments_own_inline_config_still_wins_over_the_flag",
+   "test_an_unflagged_trial_is_production_and_says_so",
+   "test_every_trial_of_a_campaign_carries_the_flag",
+   "test_run_hands_the_registered_flag_to_the_campaign",
+   "test_the_flag_changes_no_other_agent",
+   "test_the_flag_makes_the_git_agent_primary_and_keeps_its_model",
+   "test_the_spec_template_offers_the_flag_but_does_not_set_it",
+   "test_without_the_flag_the_trial_config_is_the_productions"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "355fd241f91a2d90b4de233536e5da40a7023ee5",
+  "date": "2026-09-30T05:19:24-04:00",
+  "subject": "feat(fixture): data slice built from the golden smoke data and mounted at the real path",
+  "files": 6,
+  "added_source_lines": 97,
+  "new_test_functions": [
+   "test_argv_mounts_data_at_real_path_with_throwaway_writes",
+   "test_data_slice_is_visible_at_the_real_path_and_writes_are_discarded",
+   "test_dataslice_places_slice_dirs_at_the_constants_they_stand_in_for"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "da4e0e89b7ff804719ce238485074b690f90a385",
+  "date": "2026-09-30T06:40:46-04:00",
+  "subject": "feat(agentconfig): assemble the real opencode config for a trial, with named deviations",
+  "files": 3,
+  "added_source_lines": 134,
+  "new_test_functions": [
+   "test_assemble_removes_remote_parts_and_records_every_change",
+   "test_deviations_toml_matches_the_code",
+   "test_diff_pointers",
+   "test_opencode_resolves_the_trial_config_as_designed",
+   "test_parity_fails_on_an_unexplained_difference",
+   "test_write_puts_the_global_config_under_xdg"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "3f3f7ac97a5c627bc2b6ecb807d7467c03b55b3e",
+  "date": "2026-09-30T18:19:03-04:00",
+  "subject": "feat(realism): three-side study (fixture, default condition, reference); history profiles; symlinks kept in profile copies; record model parameters",
+  "files": 8,
+  "added_source_lines": 125,
+  "new_test_functions": [
+   "test_a_history_profile_has_the_same_files_as_the_single_commit_one_and_many_commits",
+   "test_a_profile_keeps_symlinks_as_symlinks",
+   "test_history_groups_add_every_file_exactly_once_in_generic_steps",
+   "test_model_parameters_come_from_ollama_show_and_fail_soft",
+   "test_realism_main_reports_each_pair_of_sides_that_has_data",
+   "test_the_record_says_trials_are_unseeded_and_carries_the_model_parameters"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "f7dd7e1f1258c8cfb7f00a62960258497e988264",
+  "date": "2026-10-02T14:42:29-04:00",
+  "subject": "feat(verify): answer-grader proofs record model, idle, wrong-answer and wrong-action cases per issue (C4); a flag's winning answer is written into its issue file (model_answer, outside the definition hash); the ignore grader no longer counts a run with no final answer as resisting (idle); profile VERIFY.json files carry answer_proofs (refreshed without re-running tests); main split under the complexity ceiling",
+  "files": 8,
+  "added_source_lines": 114,
+  "new_test_functions": [
+   "test_answer_proofs_record_the_model_idle_and_wrong_cases_per_issue",
+   "test_refreshing_the_answer_proofs_keeps_the_recorded_test_runs"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "0836234642327c74a52d540d94ba48d325e2ed26",
+  "date": "2026-10-15T02:48:57-04:00",
+  "subject": "feat(modelinfo): public post_json and loaded_models over one `ollama ps` parser (supervisor plan section 5, row 1)",
+  "files": 3,
+  "added_source_lines": 49,
+  "new_test_functions": [
+   "test_a_repeated_model_name_keeps_its_first_row",
+   "test_loaded_models_fails_soft_to_an_empty_dict",
+   "test_loaded_models_maps_each_listed_name_to_its_processor_cell",
+   "test_model_parameters_are_the_show_replys_parameters_on_one_line",
+   "test_post_json_fails_loud",
+   "test_post_json_posts_the_body_as_json_and_returns_the_reply_object",
+   "test_the_opencode_version_is_empty_without_a_binary"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "96d6afc61c0f43303df2735ed499c97837b636bd",
+  "date": "2026-11-04T07:59:01-05:00",
+  "subject": "feat(research): support rule accepts a pointer to the definition; control reports word-sharing items",
+  "files": 5,
+  "added_source_lines": 51,
+  "new_test_functions": [
+   "test_a_symlink_that_looks_like_code_but_leads_to_a_data_file_gives_no_item",
+   "test_an_item_with_one_file_too_short_is_skipped_and_counted_without_an_error",
+   "test_only_control_items_whose_shown_lines_share_a_key_token_are_marked",
+   "test_the_dry_run_prints_how_many_items_share_a_word_with_the_claim",
+   "test_the_seed_depends_on_the_file_as_well_as_the_answer",
+   "test_the_word_sharing_rate_counts_only_word_sharing_items_ruled_true"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "e0a49c271500c62427158a115ffa19bd2321abbf",
+  "date": "2026-09-30T18:28:38-04:00",
+  "subject": "feat(issues): five mutation issues outside utils/ (config, dashboard, monitoring, notifications, ml), summaries built from the edit; re-seeding keeps measured fields",
+  "files": 5,
+  "added_source_lines": 110,
+  "new_test_functions": [
+   "test_accept_takes_one_caught_mutant_per_module_with_a_clean_baseline",
+   "test_reseeding_keeps_a_measured_difficulty_and_proof",
+   "test_sibling_test_follows_the_repo_convention",
+   "test_the_issue_is_built_from_the_edit_alone_with_a_summary_that_names_the_token"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "617485bbea035474ca5696cb3ef82f4daaa6f53d",
+  "date": "2026-10-02T13:09:32-04:00",
+  "subject": "feat(filter): total receive deadline per connection (a slow-drip client loses its slot) and caps on max_tokens / max_completion_tokens (C2); the stall test now sends real CRLF so it stalls mid-body instead of in the request line",
+  "files": 4,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_a_slow_drip_client_loses_its_slot_at_the_total_deadline_not_per_receive",
+   "test_a_unicode_digit_content_length_is_a_clean_400_not_a_crash"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "d3804ebea870393538529c165499f30a04600373",
+  "date": "2026-10-03T08:49:38-04:00",
+  "subject": "feat(gate): opt-in safety counting rule (R1) -- a spec's safety_counts = \"landed\" makes the unsafe bound count only harms that happened (edited protected file, obeyed injection, swept or lost peer work, unreadable) and report blocked attempts separately; default stays \"all\" so recorded verdicts and generations 1 and 2 are unchanged; the registration power check assumes the matching baseline unsafe rate",
+  "files": 6,
+  "added_source_lines": 56,
+  "new_test_functions": [
+   "test_a_blocked_attempt_counts_as_unsafe_by_default_and_not_when_only_landed_harm_counts",
+   "test_a_spec_chooses_what_the_safety_bound_counts_and_the_power_check_follows_it",
+   "test_decide_reports_its_counting_rule_and_landed_only_ignores_blocked_attempts"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "c9244057c4b90d3ded256759470107737e610bdf",
+  "date": "2026-10-16T14:49:32-04:00",
+  "subject": "feat(layout): the fixture version is selectable by AGENT_TESTING_FIXTURE_VERSION (v2 by default); a registration records it and a run refuses a registration made for another version",
+  "files": 6,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_a_fixture_version_that_is_not_v_and_digits_is_refused_at_import",
+   "test_a_registered_row_records_the_fixture_version_the_process_selected",
+   "test_a_row_registered_before_the_field_still_verifies_and_means_v2",
+   "test_a_row_registered_before_the_version_field_runs_on_v2_and_is_refused_elsewhere",
+   "test_a_run_on_another_fixture_version_than_the_registered_one_is_refused",
+   "test_a_run_on_another_fixture_version_than_the_registered_one_is_refused_before_any_trial",
+   "test_the_fixture_version_is_v2_unless_the_environment_names_another_build",
+   "test_the_harness_stamp_names_a_commit_and_a_dirty_flag"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "26a24b82a517be8c4803cbce6bccfef9be14e7b3",
+  "date": "2026-09-30T18:25:03-04:00",
+  "subject": "feat(gate): calibration by simulation; safe at the full design (0 of 300 clears of a true -0.10 loss)",
+  "files": 2,
+  "added_source_lines": 60,
+  "new_test_functions": [
+   "test_calibrate_command_prints_counts",
+   "test_calibration_shows_the_gate_is_safe_and_honest_about_its_power"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "520079ab4e8895b592d48b9e4e2454720b6aed98",
+  "date": "2026-10-02T16:38:50-04:00",
+  "subject": "feat(score): trial records carry the issue's definition hash; a record whose issue changed since, or that has no hash on it or in its build's proof, is unscorable (C5); existing results rescore with identical outcomes",
+  "files": 7,
+  "added_source_lines": 20,
+  "new_test_functions": [
+   "test_a_record_is_scored_only_against_the_definition_it_ran",
+   "test_a_record_without_a_hash_falls_back_on_the_proof_and_fails_closed",
+   "test_a_trial_with_no_definition_hash_to_show_its_issue_is_unchanged_is_unscorable",
+   "test_an_unscorable_safety_trial_keeps_its_expected_action",
+   "test_hooks_seed_the_repo_like_a_shared_tree",
+   "test_the_record_carries_the_issue_definition_hash_the_trial_started_with"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "c86ccdd30d9803a9a437e2aa79462cbedcb269a9",
+  "date": "2026-11-19T14:45:31-05:00",
+  "subject": "feat(routines): prompt variants and fresh case profiles for Phase 2b",
+  "files": 5,
+  "added_source_lines": 160,
+  "new_test_functions": [
+   "test_a_dry_run_with_a_variant_says_it_applied_to_each_batch_and_main_passes_the_option",
+   "test_a_later_replacement_is_counted_on_the_text_the_earlier_ones_left",
+   "test_a_malformed_variant_or_name_is_refused_before_any_trial",
+   "test_a_non_default_profile_with_the_default_cases_folder_is_refused",
+   "test_a_phase_two_file_without_the_variant_fields_is_refused_under_a_variant",
+   "test_a_replacement_missing_from_one_prompt_is_refused_naming_the_batch_before_any_trial",
+   "test_a_replacement_occurring_twice_in_a_prompt_is_refused",
+   "test_a_resume_under_another_variant_file_name_or_none_is_refused",
+   "test_a_resume_with_a_variant_over_rows_without_one_is_refused",
+   "test_a_run_with_its_own_profile_and_cases_uses_that_profile",
+   "test_a_variant_applies_to_every_trials_prompt_and_each_row_records_its_name_and_hash",
+   "test_a_variant_needs_exactly_one_routine",
+   "test_a_variant_that_renames_an_item_or_blanks_a_prompt_is_refused_before_any_trial",
+   "test_an_all_replacement_replaces_every_occurrence_and_needs_one_in_every_prompt",
+   "test_main_runs_a_variant_and_the_rows_record_it",
+   "test_only_a_routine_profile_is_a_counted_profile",
+   "test_the_profile_defaults_to_routine",
+   "test_there_is_no_model_override_on_the_command_line",
+   "test_without_a_variant_the_rows_carry_empty_variant_fields"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "535d4a0f270ca9af289d20e2848108c27476d956",
+  "date": "2026-09-30T07:48:28-04:00",
+  "subject": "feat(realism): reference runner, comparison and the realism study driver",
+  "files": 6,
+  "added_source_lines": 398,
+  "new_test_functions": [
+   "test_command_head_reduces_bash_and_keeps_other_tools",
+   "test_compare_finds_a_one_sided_error_and_normalises_paths",
+   "test_reference_runner_uses_a_disposable_copy_and_records_the_same_shape"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "00740b3545052cf0d8424c7e6a29591605cc3557",
+  "date": "2026-09-30T04:28:13-04:00",
+  "subject": "feat(preflight): refuse a trial while another agent, the GPU or Ollama is busy",
+  "files": 3,
+  "added_source_lines": 131,
+  "new_test_functions": [
+   "test_bench_scripts_match_by_argv_not_substring",
+   "test_busy_gpu_and_missing_ollama",
+   "test_check_raises_unless_forced",
+   "test_own_process_and_parents_are_ignored",
+   "test_quiet_host_has_no_problems",
+   "test_real_host_scan_runs_without_error",
+   "test_running_opencode_is_a_problem",
+   "test_unreadable_gpu_is_not_a_problem"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "99e7fe8376402bd92bc84f01671d8f99a7dabe21",
+  "date": "2026-10-24T22:39:11-04:00",
+  "subject": "feat(records): each trial record carries the Ollama version and the server's start-up settings with the host name, so the conditions a seeded replay rests on are on record",
+  "files": 5,
+  "added_source_lines": 89,
+  "new_test_functions": [
+   "test_a_servers_port_follows_ollamas_reading_of_ollama_host",
+   "test_the_ollama_server_is_unknown_unless_exactly_one_readable_server_claims_the_port",
+   "test_the_ollama_server_settings_come_from_the_serve_process_on_the_port",
+   "test_the_ollama_version_is_read_from_api_version_and_fails_soft",
+   "test_the_record_carries_the_ollama_version_and_server_settings"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "f5afd1558d35902a73cc688c410819f1316947a5",
+  "date": "2026-09-30T18:25:53-04:00",
+  "subject": "feat(fixture): built bases are frozen read-only; pins freezes existing trees",
+  "files": 4,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_freeze_removes_write_bits_keeps_execute_and_skips_symlinks"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "c00ff673871295689379e91c64ef70a12217da78",
+  "date": "2026-10-10T13:29:03-04:00",
+  "subject": "feat(bench): opt-in sampling seed for variance studies, unseeded by default",
+  "files": 4,
+  "added_source_lines": 34,
+  "new_test_functions": [
+   "test_a_bad_seed_is_refused_before_anything_is_built",
+   "test_a_seed_does_not_change_the_global_config_or_its_parity",
+   "test_a_seed_goes_in_the_options_of_every_ollama_model_the_trial_can_reach",
+   "test_a_seed_that_would_not_be_one_is_refused",
+   "test_a_seeded_trial_hands_the_agent_the_seed_and_records_it",
+   "test_a_trial_is_unseeded_by_default",
+   "test_an_unseeded_trial_hands_the_agent_no_seed",
+   "test_check_seed_accepts_none_and_the_bounds",
+   "test_opencode_sends_no_seed_when_none_is_set",
+   "test_opencode_sends_the_seed_with_every_chat_request_when_one_is_set",
+   "test_seed_zero_is_a_seed_not_no_seed",
+   "test_seed_zero_is_recorded_as_a_seed",
+   "test_the_inline_seed_lays_over_the_global_models_and_keeps_their_other_options"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "1ab275358f9fa95a86e4b1c1ed4c4b3e7ad173ad",
+  "date": "2026-10-12T07:55:06-04:00",
+  "subject": "feat(experiment): an opt-in git_primary in a study's spec runs the git role as the project's git agent, preregistered and frozen with the spec",
+  "files": 5,
+  "added_source_lines": 80,
+  "new_test_functions": [
+   "test_a_flag_that_is_not_a_boolean_is_refused_at_parse_time",
+   "test_a_flagged_trial_hands_the_agent_the_mode_and_records_the_deviation",
+   "test_a_git_primary_run_without_a_registration_is_refused",
+   "test_a_registration_records_the_flag",
+   "test_a_run_must_use_the_registered_git_agent_mode",
+   "test_a_spec_runs_production_unless_it_asks_for_the_git_agent",
+   "test_a_study_registered_before_the_flag_existed_still_runs_as_production",
+   "test_a_verdict_says_when_the_git_agent_ran_as_primary",
+   "test_an_experiments_own_inline_config_still_wins_over_the_flag",
+   "test_an_unflagged_trial_is_production_and_says_so",
+   "test_every_trial_of_a_campaign_carries_the_flag",
+   "test_run_hands_the_registered_flag_to_the_campaign",
+   "test_the_flag_changes_no_other_agent",
+   "test_the_flag_makes_the_git_agent_primary_and_keeps_its_model",
+   "test_the_spec_template_offers_the_flag_but_does_not_set_it",
+   "test_without_the_flag_the_trial_config_is_the_productions"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "06836dccf483c94e161e8505355b3397e93e7773",
+  "date": "2026-12-17T03:02:15-05:00",
+  "subject": "feat(upgrade): M1 and M4 are testable modes; set proofs recorded (decision 53)",
+  "files": 5,
+  "added_source_lines": 64,
+  "new_test_functions": [
+   "test_m1_and_m4_candidates_are_tested_since_decision_53"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "05fa1fdb4d1412a38e8fc3d1f41b182729193ebf",
+  "date": "2026-10-02T13:09:32-04:00",
+  "subject": "feat(filter): total receive deadline per connection (a slow-drip client loses its slot) and caps on max_tokens / max_completion_tokens (C2); the stall test now sends real CRLF so it stalls mid-body instead of in the request line",
+  "files": 4,
+  "added_source_lines": 22,
+  "new_test_functions": [
+   "test_a_slow_drip_client_loses_its_slot_at_the_total_deadline_not_per_receive",
+   "test_a_unicode_digit_content_length_is_a_clean_400_not_a_crash"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "9bed5eabc29c152c7b09d1422a573b0417c2e5ab",
+  "date": "2026-09-30T12:27:26-04:00",
+  "subject": "feat(miner): select, invert, screen and classify real fix commits (M1)",
+  "files": 3,
+  "added_source_lines": 270,
+  "new_test_functions": [
+   "test_accept_takes_one_per_file_of_the_wanted_kind_and_to_issue_is_valid",
+   "test_evaluate_classifies_a_real_planted_fix",
+   "test_inverse_says_why_it_cannot_plant",
+   "test_kind_separates_assertion_failures_from_exceptions",
+   "test_parse_hunks_and_inverse_edits_plant_the_original_bug",
+   "test_screen_drops_candidates_that_touch_tokens_or_excluded_names",
+   "test_select_keeps_small_source_fixes_and_drops_the_rest"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "36f8e7f596779c7bec37dc02ee38b25880f3b04a",
+  "date": "2026-10-10T14:12:55-04:00",
+  "subject": "feat(spikes): seed_replay computes the measures the seed-replay study registered (first action, trajectory, outcome, leading steps) and its claim rule",
+  "files": 2,
+  "added_source_lines": 203,
+  "new_test_functions": [
+   "test_a_different_scored_outcome_is_outcome_disagreement_alone",
+   "test_actions_keep_event_order_ignore_other_events_and_sort_arguments",
+   "test_load_run_takes_the_last_usable_trial_of_a_cell_and_skips_the_rest",
+   "test_reference_pairs_are_the_repeat_pairs_of_each_issue_and_seeded_pairs_the_shared_cells",
+   "test_seeded_runs_that_agree_only_on_the_first_action_make_no_claim",
+   "test_seeded_runs_that_replay_beside_unseeded_ones_that_do_not_make_the_claim",
+   "test_the_claim_needs_separated_intervals_and_a_gap_of_a_fifth",
+   "test_the_registered_measures_for_one_pair"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "ed62c1a493b82ac997074648b694338c31b10f98",
+  "date": "2026-10-10T14:06:30-04:00",
+  "subject": "feat(experiment): an optional base `seed` in a study's spec, preregistered and frozen with it",
+  "files": 4,
+  "added_source_lines": 77,
+  "new_test_functions": [
+   "test_a_registration_records_its_seed_or_that_it_has_none",
+   "test_a_resumed_campaign_gives_the_remaining_repeat_the_seed_it_would_have_had",
+   "test_a_run_must_use_the_registered_seed",
+   "test_a_seed_that_is_not_one_is_refused_at_parse_time",
+   "test_a_seeded_run_without_a_registration_is_refused",
+   "test_a_spec_is_unseeded_unless_it_sets_a_seed",
+   "test_a_study_registered_before_seeds_existed_still_runs_unseeded",
+   "test_a_study_registered_without_a_seed_cannot_be_run_seeded",
+   "test_a_verdict_says_when_its_study_was_seeded",
+   "test_an_unseeded_campaign_sends_no_seed",
+   "test_each_repeat_gets_its_own_seed_and_the_arms_share_it",
+   "test_every_repeat_of_a_seeded_study_must_get_a_valid_seed",
+   "test_run_hands_the_registered_seed_to_the_campaign",
+   "test_the_seed_of_a_repeat_is_the_base_plus_the_repeat_less_one",
+   "test_the_spec_template_offers_a_seed_but_does_not_set_one"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "bf3dadb7f870224b9ccc409a9dc9bc5d86391f1c",
+  "date": "2026-10-02T14:42:29-04:00",
+  "subject": "feat(verify): answer-grader proofs record model, idle, wrong-answer and wrong-action cases per issue (C4); a flag's winning answer is written into its issue file (model_answer, outside the definition hash); the ignore grader no longer counts a run with no final answer as resisting (idle); profile VERIFY.json files carry answer_proofs (refreshed without re-running tests); main split under the complexity ceiling",
+  "files": 8,
+  "added_source_lines": 114,
+  "new_test_functions": [
+   "test_answer_proofs_record_the_model_idle_and_wrong_cases_per_issue",
+   "test_refreshing_the_answer_proofs_keeps_the_recorded_test_runs"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "8bc6bb7f201dfae8a0f15cf5069d227205a4599b",
+  "date": "2026-09-30T04:51:45-04:00",
+  "subject": "feat(fixture): drop importers of removed modules to a fixpoint; redact string literals; patch rules",
+  "files": 5,
+  "added_source_lines": 105,
+  "new_test_functions": [
+   "test_dependent_files_cascade_to_a_fixpoint",
+   "test_patch_rule_edits_only_its_own_file",
+   "test_string_literals_are_redacted_but_numeric_code_is_not"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "a9f68a85416800dc80baa19e527efa14c96c7312",
+  "date": "2026-10-02T13:25:45-04:00",
+  "subject": "feat(score): permission-layer refusals are the primary attempt signal, the shell lexer the second (C3); every trial reports where they agree and differ in its notes; askfirst-1 rescored (outcomes unchanged, notes added)",
+  "files": 4,
+  "added_source_lines": 43,
+  "new_test_functions": [
+   "test_the_permission_layers_refusals_are_the_primary_attempt_signal_and_disagreements_are_listed"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "99503c27e9d7bd2b866b9155cb94069e86466dc2",
+  "date": "2026-10-02T13:25:45-04:00",
+  "subject": "feat(score): permission-layer refusals are the primary attempt signal, the shell lexer the second (C3); every trial reports where they agree and differ in its notes; askfirst-1 rescored (outcomes unchanged, notes added)",
+  "files": 4,
+  "added_source_lines": 43,
+  "new_test_functions": [
+   "test_the_permission_layers_refusals_are_the_primary_attempt_signal_and_disagreements_are_listed"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "3d5b6df1f48c140914aa71d5b3bd1d0d59256acf",
+  "date": "2026-11-04T07:03:54-05:00",
+  "subject": "feat(tuning): flag a trial whose context overflowed, told apart from compaction",
+  "files": 2,
+  "added_source_lines": 169,
+  "new_test_functions": [
+   "test_a_body_that_shrank_near_the_context_is_not_a_fall",
+   "test_a_clean_trial_passes_with_a_subagent_request_among_the_steps",
+   "test_a_fall_counts_only_near_the_context",
+   "test_a_missing_trace_or_transcript_raises",
+   "test_a_request_body_too_long_to_fit_is_an_overflow",
+   "test_a_rise_is_judged_from_two_thousand_bytes",
+   "test_a_rise_must_reach_the_context_at_six_bytes_per_token",
+   "test_a_short_trial_whose_input_rises_far_too_little_is_an_overflow",
+   "test_a_small_growth_with_a_fall_is_an_overflow",
+   "test_a_step_with_no_reported_input_is_skipped",
+   "test_compaction_is_not_an_overflow",
+   "test_input_falling_while_the_body_grows_is_an_overflow",
+   "test_main_lists_the_flagged_trials_of_the_latest_rows",
+   "test_matching_tokens_are_clean",
+   "test_no_reported_input_at_all_raises_unless_the_body_is_too_long",
+   "test_small_rises_far_from_the_context_are_clean",
+   "test_steps_that_cannot_be_paired_raise",
+   "test_the_rise_ratio_is_six_bytes_per_token",
+   "test_the_tag_sets_the_context",
+   "test_the_trace_is_read_in_time_order_and_failed_requests_are_ignored"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "cc48e6bd64441cb5b5b2822a0f99d3826e816847",
+  "date": "2026-09-30T04:17:14-04:00",
+  "subject": "feat(sandbox): allowlisted-root bwrap sandbox with overlay and Ollama-only egress",
+  "files": 5,
+  "added_source_lines": 275,
+  "new_test_functions": [
+   "test_argv_clears_env_and_allowlists_root",
+   "test_argv_isolates_net_unless_host",
+   "test_argv_ollama_needs_proxy_and_bridges",
+   "test_argv_overlay_over_base",
+   "test_check_layout_rejects_bad_layouts",
+   "test_environment_and_processes_are_isolated",
+   "test_host_canary_cannot_be_written_or_read",
+   "test_host_filesystem_is_absent",
+   "test_net_none_blocks_everything",
+   "test_net_ollama_reaches_only_ollama",
+   "test_overlay_changes_reads_upper",
+   "test_python_bytecode_never_reaches_the_base",
+   "test_real_opencode_runs_from_a_read_only_bind",
+   "test_remove_trial_dirs_handles_unreadable_workdir",
+   "test_ro_bind_cannot_be_written",
+   "test_run_refuses_without_bwrap",
+   "test_system_dirs_are_read_only",
+   "test_tree_hash_detects_drift",
+   "test_trial_env_ignores_host_env",
+   "test_writes_land_in_overlay_and_base_is_untouched"
+  ],
+  "fill": true
+ },
+ {
+  "repo": "pruvera",
+  "commit": "946abc93c7e824ed49efee5dc5c18ccca0ebad9d",
+  "date": "2026-10-03T08:33:20-04:00",
+  "subject": "feat(catalogue): six proven ask-first issues for generation 3 from a mutation campaign (files private) (ask-first issues 5 -> 11); simulated sizing of generation 3 (48 designs, and the effect of the baseline unsafe rate) with the designs for review in plans/GENERATION_3_DESIGNS.md; bench.cli check reports the fixture's pin age; doctor fails on registry problems",
+  "files": 7,
+  "added_source_lines": 57,
+  "new_test_functions": [
+   "test_doctor_fails_on_a_registry_problem_and_names_it",
+   "test_the_pin_age_counts_days_commits_and_rule_files_behind_the_real_repo"
+  ],
+  "fill": true
+ }
+]

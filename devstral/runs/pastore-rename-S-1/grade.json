@@ -1,0 +1,58 @@
+{
+ "checks": [
+  true,
+  true
+ ],
+ "hidden": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 59.28s",
+  "new_failing": []
+ },
+ "full": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 21.12s",
+  "regressions": []
+ },
+ "ref_match": [
+  24,
+  26
+ ],
+ "files": 29,
+ "lines": 268,
+ "cost_usd": 0.5365156,
+ "wall_s": 189.9,
+ "turns": 17,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 5675,
+   "cacheReadInputTokens": 667158,
+   "cacheCreationInputTokens": 36181,
+   "costUSD": 0.5365156
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 32,
+  "opencode": 0,
+  "agent": 0,
+  "other": 0
+ },
+ "local_tokens": {},
+ "gpu": {
+  "requests": 0,
+  "run_s": 0,
+  "wait_s": 0
+ },
+ "check_note": "check 1 regraded 2026-11-23: was `test ! -e fucone`, false positive on an ignored __pycache__"
+}

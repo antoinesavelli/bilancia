@@ -1,0 +1,98 @@
+{
+ "checks": [
+  true,
+  true
+ ],
+ "hidden": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.19s",
+  "new_failing": []
+ },
+ "full": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.16s",
+  "regressions": []
+ },
+ "ref_match": [
+  22,
+  26
+ ],
+ "files": 29,
+ "lines": 261,
+ "cost_usd": 2.1546084000000003,
+ "wall_s": 1317.0,
+ "turns": 1,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 146,
+   "outputTokens": 18124,
+   "cacheReadInputTokens": 5413402,
+   "cacheCreationInputTokens": 88608,
+   "costUSD": 2.1546084000000003
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 38,
+  "opencode": 3,
+  "agent": 0,
+  "other": 6
+ },
+ "local_tokens": {
+  "input": 1209725,
+  "output": 11208,
+  "cache_read": 0,
+  "messages": 82,
+  "sessions": 33
+ },
+ "gpu": {
+  "requests": 82,
+  "run_s": 480.6,
+  "wait_s": 159.6,
+  "sources": [
+   "ancestor:opencode:115341",
+   "ancestor:opencode:115773",
+   "ancestor:opencode:116414",
+   "ancestor:opencode:116898",
+   "ancestor:opencode:118071",
+   "ancestor:opencode:119097",
+   "ancestor:opencode:119560",
+   "ancestor:opencode:120032",
+   "ancestor:opencode:120647",
+   "ancestor:opencode:121203",
+   "ancestor:opencode:121734",
+   "ancestor:opencode:122262",
+   "ancestor:opencode:122753",
+   "ancestor:opencode:123254",
+   "ancestor:opencode:123678",
+   "ancestor:opencode:124196",
+   "ancestor:opencode:124749",
+   "ancestor:opencode:125231",
+   "ancestor:opencode:125721",
+   "ancestor:opencode:126238",
+   "ancestor:opencode:126726",
+   "ancestor:opencode:127198",
+   "ancestor:opencode:127763",
+   "ancestor:opencode:128281",
+   "ancestor:opencode:128744",
+   "ancestor:opencode:129225",
+   "ancestor:opencode:129728",
+   "ancestor:opencode:130171",
+   "ancestor:opencode:130657",
+   "ancestor:opencode:131205",
+   "ancestor:opencode:131786",
+   "ancestor:opencode:132218",
+   "ancestor:opencode:132976"
+  ]
+ }
+}

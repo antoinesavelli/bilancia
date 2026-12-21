@@ -1,0 +1,43 @@
+{
+ "hidden": {
+  "passed": 116,
+  "failed": 8,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks"
+  ],
+  "tail": "8 failed, 116 passed in 76.11s (0:01:16)"
+ },
+ "full": {
+  "passed": 1622,
+  "failed": 8,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks"
+  ],
+  "tail": "8 failed, 1622 passed in 82.60s (0:01:22)",
+  "regressions": []
+ },
+ "src_files": 7,
+ "src_lines": 1161,
+ "cost_usd": 0.9256586,
+ "wall_s": 375.1,
+ "turns": 26,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 0.926
+ }
+}

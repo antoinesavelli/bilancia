@@ -1,0 +1,73 @@
+{
+ "task": "pastore-898b069",
+ "t": "2026-12-18T11:33:17-0500",
+ "hidden_files": [
+  "tests/gateway_fakes.py",
+  "tests/test_gateway_server.py"
+ ],
+ "reference": [
+  {
+   "passed": 115,
+   "failing": [],
+   "tail": "115 passed in 6.35s",
+   "seconds": 7.1,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 16.47,
+   "load": [
+    31.32,
+    34.95,
+    33.63
+   ]
+  },
+  {
+   "passed": 115,
+   "failing": [],
+   "tail": "115 passed in 6.50s",
+   "seconds": 7.4,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 12.74,
+   "load": [
+    33.6,
+    35.3,
+    33.76
+   ]
+  },
+  {
+   "passed": 115,
+   "failing": [],
+   "tail": "115 passed in 6.33s",
+   "seconds": 6.9,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 13.31,
+   "load": [
+    37.42,
+    36.04,
+    34.02
+   ]
+  }
+ ],
+ "full_suite": {
+  "seconds": 101.0,
+  "passed": 1262,
+  "failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "tail": "1 failed, 1262 passed, 4 errors in 99.52s (0:01:39)"
+ },
+ "parent": {
+  "passed": 0,
+  "of": 115,
+  "tail": "1 error in 0.67s"
+ },
+ "checks": {
+  "reference_passes_3x": true,
+  "one_rep_under_other_workload_load": true,
+  "parent_fails_one": true,
+  "full_suite_under_5_min": true
+ },
+ "valid": true
+}

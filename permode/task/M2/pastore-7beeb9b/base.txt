@@ -1,0 +1,33 @@
+Implement the following change in this repository, as its author described it:
+
+feat(v5): Phase 6b U6: a gateway outage is not charged (D-050 (4)); a tick is bounded at 60 s (D-050 (6))
+
+(4) A non-ok run end is stopped with detail ollama-down, back to pending and
+uncharged when /pastore/status on the job endpoint refuses connections or its
+started_at is later than the run's start; an HTTP error answer, bad JSON or a
+missing, naive or unparseable started_at is charged as before. The executor
+check keeps priority; an ok end never reads the page. _release now takes the
+reason.
+
+(6) serve arms a one-shot SIGALRM timer per tick (tick_bound_s, default 60 s);
+an overrun raises TickOverrun, logged as a tick-error. A start, one run's end
+and a stop request are critical sections: an overrun waits for their end, so no
+scope is orphaned and no attempt is charged twice. A running job is never
+touched.
+
+New modules keep dispatcher.py under the scorecard's 500 functional LOC:
+tick_bound.py (the timer and the critical sections) and run_end.py (Active,
+NoHandle, oom_killed moved unchanged, and gateway_outage).
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from pastore import dispatcher as dispatcher_module
+from pastore.checks import Host
+from pastore.dispatcher import Dispatcher, serve
+from pastore.hosts import PROBE_TIMEOUT_S
+from pastore.run_end import gateway_outage
+from pastore.runner import RunDir
+from pastore.spec import Ready, TaskSpec
+from pastore.state import RunRow
+from pastore.tick_bound import TickOverrun
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

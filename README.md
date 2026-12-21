@@ -1,0 +1,295 @@
+# bilancia: does splitting coding work across models pay?
+
+**In eight finished studies on real commits from three public repositories, splitting coding work across
+models (Claude subagents, local models) never beat one model working alone, usually Opus 5.5. Where quality
+tied, the split cost more paid spend and more wall time; given whole tasks alone, the local model could not
+carry them.**
+
+Studies run 2026-11-19 to 2026-12-21. Paths are relative to the repository root.
+
+Companion project: [pruvera](https://github.com/antoinesavelli/pruvera).
+
+## Why this exists
+
+A common rule for coding agents says: let a strong model plan, hand the units to cheaper models, and have a
+fresh strong context verify the result. The owner's own agent rules said this. Before any controlled run, the
+owner's session logs (1,493 sessions) pointed the other way: sessions that delegated used more Opus output,
+not less, and Opus verifier output outweighed the Sonnet work it checked. That is a correlation in uncontrolled
+data. These studies test the rule on controlled replays.
+
+Most results are null or negative. They are the point: each one is a setup that did not pay on this workload.
+
+## Method
+
+- **Tasks.** A replayed commit is a task: the agent gets the parent commit and the commit message, and the
+  commit's own tests, hidden from the agent, are the grade. Commits come from the owner's public repositories
+  torra, pastore and pruvera (github.com/antoinesavelli). One study builds a new tool from a written spec,
+  graded by 100 hidden acceptance tests.
+- **Agent.** Claude Code headless (`claude -p`), Opus 5.5 unless stated, `bypassPermissions`, effort `medium`
+  (the headless default) unless stated. Arms differ by one rule file or one owner sentence in the prompt.
+- **Pre-registration.** The four later studies (Sonnet 4.6, newrepo, permode, cascade) wrote the question,
+  metrics, decision rule and stop rule before any run. Every later change is a dated amendment that says
+  whether results had been seen. The six earlier studies fixed tasks, arms and grading before their runs, but
+  had no written decision rule: read them as measurements, not tests.
+- **Frozen inputs.** In the later studies, prompts, task lists, hidden tests, harness scripts and arm rule
+  files are frozen by sha256 at an owner gate. A directory hash is sha256 over each file's sorted relative
+  path and bytes. A change to the local-model routing pauses the driver.
+- **Gates.** Phases are separated by owner decisions: approve the plan; approve the freeze and the pilot;
+  apply the stop rule; read the verdict.
+- **Void and re-run once.** A protocol check runs before any analysis. A run is void if it billed an
+  unexpected model, made a forbidden call (subagents, or the local agent in the solo arm), read a masked path,
+  errored, or hit the usage limit. A void run is moved aside with its reason and re-run once. A second failure
+  is reported and excluded, never re-run without limit.
+- **Isolation.** The later replay studies build each task repo with `git archive <parent>` into a fresh one-commit
+  repo, so the answer is unreachable, and run the agent inside bwrap with the source repos, the agent's home
+  config and `/tmp` masked.
+- **Leak audit.** The earlier harness leaked (see below). Every graded transcript was scanned and each hit
+  checked by hand. The numbers here are corrected; where the original figure differs, both are given.
+- **Cost.** Notional dollars: the `total_cost_usd` Claude Code reports per run, at list prices. The runs used
+  a subscription and were not billed per run. Opus 5.5 rates fitted from 85 runs: $20 per million output
+  tokens, $8 per million cache-write tokens, $0.20 per million cache-read tokens. Local GPU time comes from the
+  gateway's per-request log, attributed to a run by process ancestry. Wall time comes from driver timestamps.
+- **Statistics.** Per-task means over reps. Where a rule needs an interval: a Bayesian or cluster bootstrap
+  over tasks (20,000 draws). In the later studies, "helped" or "hurt" needs a gap over 7 points, the rerun noise reported
+  in arXiv 2611.33893. No result is labelled "no effect".
+
+### The leak, and what it changed
+
+Found 2026-12-18. The task repos kept the real repo's `main` branch, so the reference commit was reachable;
+nothing stopped a run from reading the real repos; and concurrent runs shared one pytest temp folder whose
+names showed hidden tests. Of 141 graded replay runs, 6 used the answer, 17 looked at history but saw nothing
+useful, and 118 were clean. All 6 fall on two tasks. Correcting for them turned the first study's quality
+gap into a tie; every cost and time finding held. The later studies use the `git archive` build and masks.
+
+## Results at a glance
+
+| Study | Question | n | Result |
+|---|---|---|---|
+| Controlled A/B | Opus plus Sonnet subagents and Opus verifiers vs Opus alone | 6 tasks x 3 reps x 2 arms | 73.2% vs 75.5% hidden pass (corrected); 3.2x cost, 3.9x time |
+| Arm C | A revised rule ("do the work yourself") vs no rule | 6 x 3 | 75.0% vs 75.5%; cost and time within 10% |
+| Lookup | Delegate a lookup (local, Sonnet or Haiku) vs search yourself | 33 questions x 4 arms | 32-33 of 33 in every arm; delegation never lowered Opus spend |
+| Effort | `medium` vs `high` vs `xhigh` | 4 tasks x 1 | 67.5%, 67.0%, 70.3%; cost 1.0x, 1.3x, 2.9x |
+| Large | Split an 8-23 file change into Sonnet worktree units vs one context | 3 tasks x 1 | 63.9% vs 64.5%; 1.3x cost, 2.4x time |
+| Devstral | Hand mechanical edits to a local 24B model vs scripted replace | 4 tasks x 3 | 11/12 vs 12/12 correct; 2.6x Opus cost, 6.2x time |
+| Sonnet 4.6 | Does orchestration help an older model? | 6 x 3 | -3.7 points, no detectable difference; 1.6x cost |
+| newrepo | Opus plans and checks, local agents write a new repo | 1 task; 5 C, 4 H valid runs | 100% in both; 1.97x cost, about 19x time; keep on Opus alone |
+| permode | Hand only test-proven feature work to a local agent | pilot, 2 tasks x 1 | D/N cost 1.17; stopped by the owner at the pilot |
+| cascade | Local agent first, scripted gate, Opus only on failure | probe, 8 tasks x 1, run twice | 1 of 8 passed the gate and was correct (2 needed); ended at the probe |
+
+## The studies
+
+### Controlled A/B, 2026-11-19/20
+
+- **Question.** Does the "orchestrate" rule (Sonnet subagents do the units, fresh Opus verifies each) beat
+  Opus working alone?
+- **Arms.** A: the rule plus one sentence asking Opus to follow it. B: the native harness.
+- **Tasks and n.** 6 replayed commits (pastore 1, torra 4, pruvera 1) x 3 reps per arm. Every reference
+  commit passes 100% of its hidden tests.
+- **Result.** Hidden-test pass rate: A 73.2%, B 75.5% with the runs that read the answer removed (73.1% vs
+  85.0% as first reported). Runs passing every hidden test: A 0/17, B 2/16. Regressions: 0 in both. Cost per
+  run $3.54 vs $1.09; minutes per run 21.3 vs 5.4. Sonnet was $0.67 of A's $3.54.
+- **Verdict.** Roughly a tie on quality at 3.2x the cost and 3.9x the time.
+- **Where A lost.** Interface choices made once in the plan and inherited by every unit. On torra-shell-syntax
+  every clean A run kept a prefix the spec drops; B got it right in 2 of 3. On pastore-retention no clean run
+  of any arm got the interface right.
+- **Limits.** n = 3 per cell; no written decision rule; leaky harness, corrected after the fact.
+
+### Arm C: the revised rule, 2026-11-20
+
+- **Question.** Does the revised rule ("do the work yourself; delegate reads, not decisions") cost anything
+  against no rule?
+- **Arms and n.** C: the revised rule, no extra sentence. Same 6 tasks x 3 reps.
+- **Result.** 75.0% vs B 75.5% (corrected; 83.7% as first reported); 1/16 runs passing every hidden test;
+  $1.16 and 5.9 min per run vs $1.09 and 5.4. No subagent calls.
+- **Verdict.** The revised rule matches the native harness and removes the cost and time penalty. It adds no
+  quality gain these tasks can detect.
+- **Limits.** As above.
+
+### Lookup: delegate a read? 2026-11-20
+
+- **Question.** Does handing an exact-fact lookup to a cheaper agent lower Opus's spend?
+- **Arms.** N: Opus searches itself. L: the local research agent first, then Opus confirms. S: one Sonnet
+  search subagent, then confirm. H: one Haiku search subagent, then confirm.
+- **Tasks and n.** 33 questions on a fixture codebase (pruvera's v2 fixture), one run per question per arm,
+  graded by exact match. Not leaky: the fixture has no reference commit.
+- **Result.** Exact: N 33/33, L 32/33, S 33/33, H 33/33. Opus's own spend per question: N $0.297, L $0.307,
+  S $0.315, H $0.313. Median seconds: 6, 24, 12, 13. L's one miss was Opus's confirming search, not the local
+  answer.
+- **Verdict.** Delegation never lowered Opus's spend: Opus still reads and confirms the answer, so the
+  delegate's cost and time are added, not substituted.
+- **Limits.** All arms at the ceiling, so accuracy cannot separate them. Single fresh-session lookups only;
+  whether delegating a sweeping read protects a long session's context is untested.
+
+### Effort level, 2026-11-23/24
+
+- **Question.** Does a higher effort level pay on these tasks?
+- **Arms and n.** `medium`, `high`, `xhigh`, native harness. Planned 6 tasks x 3 levels x 3 reps; stopped at
+  a quarter by the owner: 14 graded runs, n = 1 per cell. Averages cover the 4 tasks run at all 3 levels.
+- **Result.** Hidden pass 67.5%, 67.0%, 70.3%; cost per run $0.90, $1.16, $2.63 (1.0x, 1.3x, 2.9x); minutes
+  11.3 at `xhigh` vs 6.8 at `medium`. Every level failed the same interface tests.
+- **Verdict.** Keep headless runs at `medium`. Thinking longer did not change a spec reading.
+- **Limits.** n = 1 per cell: a gain under about 10 points is invisible. Long, ambiguous or debugging-heavy
+  work is untested.
+
+### Large changes: split or not? 2026-11-23/24
+
+- **Question.** Does the rule's "split into units" step pay on larger changes?
+- **Arms.** N: Opus alone. S: one owner sentence asking for the split (plan doc, 3-5 Sonnet units each in its
+  own git worktree, one fresh Opus check of the integrated diff).
+- **Tasks and n.** 3 commits: torra 7b7f10d (23 source files, about 10 areas), pastore 2225118 (11 files, 2
+  new modules), pastore 9ae6e6c (8 files, 13 fixes). 1 rep per arm.
+- **Result.** Hidden pass 64.5% vs 63.9%; target tests 20.6% vs 19.8%; 0 regressions; $13.76 vs $17.75 in
+  total; 41 vs 98 minutes. S scored at or below N on every task, by 1-7 tests.
+- **Verdict.** Keep one context for anything that fits, however many files or areas. S's one traceable loss
+  (7 tests) was a callback signature its plan fixed, every unit inherited, and the single verifier missed.
+- **Limits.** n = 1 per cell, 3 tasks. No change came near outgrowing one context, the other half of the
+  rule's trigger. A prompt flaw hid the names in parenthesised imports from both arms on one task.
+
+### Devstral: local model for mechanical edits, 2026-11-23/24
+
+- **Question.** Does handing a repeated mechanical edit to the local model save paid tokens?
+- **Arms.** S: Opus makes every edit itself. D: Opus hands each file's edit to devstral-small-2:24b as literal
+  before-and-after text and checks it.
+- **Tasks and n.** 4 commits, each one small edit across 5-29 files; 3 reps per arm. Graded by checks that
+  pass on the reference and fail on the parent, plus the full suite.
+- **Result.** Correct S 12/12, D 11/12. Opus cost per run $0.36 vs $0.94 (2.6x); minutes 1.9 vs 11.7 (6.2x);
+  D also used about 4 GPU minutes per run. D was never cheaper, faster or more correct on any task.
+- **Verdict.** Opus's cheapest path for a mechanical edit is one scripted replace; delegating turns one
+  command into N prompts to write, wait on, read and check.
+- **Limits.** Untested: hundreds of files, edits that cannot be scripted, long sessions.
+
+### Sonnet 4.6: does orchestration help an older model? 2026-12-10/11 (pre-registered)
+
+- **Question.** Published work reports the subagent gain shrinking with each model generation. Does
+  orchestration help Sonnet 4.6?
+- **Arms.** E: Sonnet 4.6 alone. D: Sonnet 4.6 with the orchestrate rule; every subagent also Sonnet 4.6.
+- **Tasks and n.** The same 6 tasks x 3 reps. 18 E and 17 D runs valid.
+- **Decision rule.** "Helped" only if the mean D-E gap is over +7 points and D >= E on at least 4 of 6
+  tasks; "hurt" mirrors it; anything else is "no detectable difference at n = 6".
+- **Result.** Mean D-E -3.7 points; 95% Bayesian bootstrap [-12.2, +0.4]; D >= E on 3 of 6 tasks. Cost per
+  run $3.27 vs $1.99 (1.6x); minutes 15.9 vs 10.7. No run in either arm passed every hidden test.
+- **Verdict.** No detectable difference at n = 6. The lean is negative, driven by one task, where Sonnet 4.6
+  twice chose not to orchestrate.
+- **Side pilot (one task, one run per cell, directional only).** Orchestrated minus single: Sonnet 4.6 +7
+  points at 1.0x cost, Opus 4.6 -2 at 1.2x, Sonnet 5.5 0 at 3.3x.
+- **Limits.** About 26 tasks would be needed for a significance claim. Today's Claude Code, not the harness
+  Sonnet 4.6 shipped with. D runs voided for the usage limit or for skipping orchestration were re-run, per the
+  rule; pastore-retention's D mean covers 2 reps.
+
+### newrepo: a new repo from a spec, 2026-12-16/19 (pre-registered)
+
+- **Question.** Can Opus planning and checking, with routed local agents writing the code and making the
+  commits (arm H), build a small new repo as well as Opus alone (arm C), at a much lower paid cost? Writing
+  whole modules is the best case left for delegation: the output is large compared with the brief.
+- **Task and n.** `logq`, a log query CLI, 7 modules, from an empty repo holding only the spec; 100 hidden
+  acceptance tests. 5 valid runs per arm planned.
+- **Decision rule.** Route to H only if all five hold: quality non-inferior, H's median paid cost at most 0.5x
+  C's, no more flagged runs, median wall time at most 3x C's and 2 h with at most 1.5 GPU hours per run, and
+  5 valid runs per arm.
+- **Result.** Every graded run of both arms passed 100/100. C: median $1.45 and 4.5 min, no GPU. H: 4 graded
+  runs, median $2.85 (1.97x) and 84 min (about 19x), 1.07-1.26 GPU hours per run. H produced the study's only
+  protocol failures: local agents tried to read or write outside the repo, and one run was killed by runaway
+  local-agent code. Rules 2-5 failed; rule 1 failed formally because H had fewer valid all-pass runs (4 vs 5).
+- **Verdict.** Keep on C. Study spend about $26 notional and 6.9 GPU hours.
+- **Limits.** One task, at the ceiling, so quality cannot separate the arms.
+
+### permode: one delegated mode at a time, 2026-12-18/19 (pre-registered)
+
+- **Question.** When Opus hands only test-proven feature work (mode M2) to the routed local agent and does the
+  rest itself (D), does Opus's cost per correct task fall against Opus alone (N)?
+- **What was known first.** In 22 native runs, non-test source code was a median 25% of Opus output tokens,
+  so removing all of it at zero overhead would cut at most a median 10% of a run's cost.
+- **Tasks and n.** 8 frozen M2 tasks from pastore and torra, none used before; pilot = 2 tasks x 1 rep.
+- **Decision rule.** Route only if D's cost per correct task is at most 0.85x N's, correctness holds, and wall
+  and GPU limits hold. Stop at the pilot if D's summed cost is at least 1.25x N's, or D is 0/2 where N is 2/2.
+- **Result.** Pilot: N $1.97, D $2.29 over 2 pairs, each arm 1 of 2 correct: D/N 1.17. D took 15.5-15.8 min
+  per run vs 3.6-4.7. One D run is under review (a hidden test's name appeared in its transcript; the
+  evidence points to coincidence); without it, D/N is 1.06 over one pair.
+- **Verdict.** None under the rule. The stop rule did not fire (1.17 is under 1.25). The owner stopped M2 at
+  the pilot anyway, after the results, and recorded that departure: splitting each run's cost by phase put
+  57-60% of D's cost before its first handoff, so D would sit near 0.90x N even with free verification.
+- **Limits.** 2 pairs. The stop is the owner's decision, not the pre-registered rule.
+
+### cascade: local first, Opus only on failure, 2026-12-19/21 (pre-registered)
+
+- **Question.** If the whole task goes first to the local agent, a script accepts its result only when its
+  checks pass, and otherwise the task goes to Opus alone, does Opus's cost per correct task fall without
+  shipping wrong code no one checked? A second arm adds one cheap tool-less Opus review before acceptance.
+- **Why this design.** permode showed Opus spends most of its cost reading the repo before any handoff. A
+  saving needs Opus to stay out of the task entirely.
+- **The gate (G).** Six scripted checks: full suite passes, lint and type checks add no finding, at least one
+  new passing test, no test removed, no new suppression, and the diff stays in the repo. Run on the 8
+  reference commits before any task run, the amended G accepts 5 of 8: a correct answer can still be rejected.
+- **Tasks and n.** permode's 8 M2 tasks. The probe runs the local agent once per task, with no Opus spend.
+- **Stop rule.** End at the probe with "local can't carry M2 tasks" if fewer than 2 of 8 attempts pass G and
+  are correct; with "gate unsafe" if 2 or more pass G and are wrong.
+- **Probe 1 (2026-12-20).** 0 of 8 attempts passed G; 7 of 8 failed the "new test" and "scope"
+  checks (`3_new_test`, `6_scope`). Only 3 of 8 runs were protocol-valid: 3 ended with an opencode error, 2 referenced a masked path.
+  The stop rule printed "local can't carry M2 tasks (probe)". Local GPU: 0.456 h in total.
+- **The confound.** Found after probe 1 and recorded in amendment 32. No Ollama model in the opencode config had a context
+  `limit`, so opencode's limit was 0 and its compaction never fired. Past 65,536 tokens Ollama dropped the
+  oldest messages, the task prompt first, and the model server then returned "no user query found in
+  messages" (the 3 opencode errors) or the run stopped at the length limit. This was reproduced against a fake OpenAI-compatible
+  server: no limit, no compaction; with the limit, compaction. Probe 1 measured a misconfigured agent, not
+  the local model.
+- **Probe 2.** The owner approved adding the context limit to the live config (amendment 32, made after probe
+  1's result was seen, and recorded as such). Tasks, prompt, gate and stop rule are unchanged; the frozen
+  hashes stand. Probe 2's verdict replaces probe 1's for the gate decision; both will be reported.
+
+- **Probe 2 (2026-12-21).** With compaction working, runs went further: up to 49 minutes where probe 1's
+  longest was 21. Two of 8 passed G. torra-5237e6e was correct. torra-8f9ddc9 passed G and every check the
+  agent could see, and failed 1 of 234 hidden tests: a wrong answer the gate would have shipped. The other 6
+  failed G, mostly with no new test and no source change. The stop rule printed "local can't carry M2 tasks
+  (probe)" again. Local GPU: 2.95 h, including re-runs.
+- **Probe 2's protocol check, read after the result (amendment 33).** Every run failed the protocol check,
+  mostly on a false positive the fix introduced: the check counted opencode's own compaction agent as an
+  agent other than the one under test. Other failures were real: a masked path read (2 runs), an opencode
+  error (1), and scheduled pruvera jobs overlapping 2 runs. The verdict does not depend on how these are
+  read. Counting every final run as valid, 1 of 8 passed G and was correct, below the 2 the rule needs, and 1
+  passed G and was wrong, below the 2 that would have flagged the gate as unsafe. Counting only runs whose
+  sole fault was the compaction flag, it is 0 of 4.
+- **Verdict.** Ended at the probe: the local agent cannot carry these tasks alone. The K and KR arms, which
+  would have spent Opus, never ran. Total spend: $0.04 Opus (one review smoke test), 3.74 GPU h over both probes.
+
+- **Limits.** The gate rejects 3 of 8 correct reference commits, which caps how often a local result can be
+  accepted. One local model (qwen3.8 27B, 64k context) at one quantization, one run per task. The protocol
+  check was frozen before the compaction fix and was not changed after it.
+
+## Earlier, uncontrolled work
+
+- **Pilot, 2026-11-19.** 2 tasks, 1 rep, 4 runs. The orchestrate arm made zero subagent calls: the rule was
+  in context and not followed. No verdict.
+- **Session mining, 2026-11-19.** 1,493 of the owner's sessions. Among sessions matched by size, delegating
+  sessions used more Opus, not less (large tercile: median Opus output 901k tokens vs 320k for solo sessions,
+  plus 443k of Sonnet). No quality measure was possible from transcripts. The data are private.
+
+## Limits
+
+- **One developer's repos.** Three Python repositories by one author, with strong test suites and precise
+  commit messages. Other codebases may differ.
+- **Small n.** 1-3 reps per cell and 1-8 tasks per study. Most results are directional; only large, consistent
+  gaps (cost and time here) carry weight.
+- **Prices and models date fast.** Costs are notional Opus 5.5 list prices in late 2026. A price change, a new
+  model or a new local model can move every ratio.
+- **Unseeded runs.** Neither Claude Code nor opencode takes a seed; reps measure run-to-run noise, and a single
+  run can differ by several points.
+- **Single machine.** All runs ran on one workstation, with local models served by the owner's Ollama gateway
+  on a shared GPU; local wall times include queueing.
+- **Leaky early harness.** Corrected by audit, not re-run. Six early studies had no written decision rule.
+- **Well-specified tasks.** The hidden tests are the commit's own; many failures are interface readings that
+  no arm fixed.
+
+## What this does not show
+
+- That orchestration never pays. Untested: work that cannot fit one context, hundreds of files, edits a
+  script cannot make, long sessions where context protection matters, vague or exploratory tasks.
+- That local models are useless. On tested edits whose failing test is named in the task, the routed local
+  model passed 35 of 36 in pruvera's final. These studies ask whether delegating lowers the paid model's
+  spend, not whether the local model can code.
+- Statistical significance. No study here has the n for it.
+- Anything about other agents, other harnesses or other providers.
+
+## Files
+
+`NUMBERS.md` maps every number above to its source. `RESULTS.md` is the studies' original running write-up
+(bilancia's own README while the studies ran); `NUMBERS.md` cites it by line.

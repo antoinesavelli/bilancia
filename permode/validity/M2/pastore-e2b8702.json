@@ -1,0 +1,76 @@
+{
+ "task": "pastore-e2b8702",
+ "t": "2026-12-18T11:41:38-0500",
+ "hidden_files": [
+  "tests/test_gateway_attribution.py",
+  "tests/test_gateway_queue.py"
+ ],
+ "reference": [
+  {
+   "passed": 26,
+   "failing": [
+    "::tests.test_gateway_attribution"
+   ],
+   "tail": "26 passed, 1 error in 1.91s",
+   "seconds": 2.4,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 12.67,
+   "load": [
+    66.69,
+    60.82,
+    47.43
+   ]
+  },
+  {
+   "passed": 26,
+   "failing": [
+    "::tests.test_gateway_attribution"
+   ],
+   "tail": "26 passed, 1 error in 1.70s",
+   "seconds": 2.0,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 11.19,
+   "load": [
+    68.39,
+    61.37,
+    47.75
+   ]
+  },
+  {
+   "passed": 26,
+   "failing": [
+    "::tests.test_gateway_attribution"
+   ],
+   "tail": "26 passed, 1 error in 1.68s",
+   "seconds": 1.9,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 11.85,
+   "load": [
+    67.88,
+    61.38,
+    47.83
+   ]
+  }
+ ],
+ "full_suite": {
+  "seconds": 28.2,
+  "passed": 392,
+  "failing": [
+   "::tests.test_gateway_attribution",
+   "tests.test_policy::test_repo_policy_v2_loads_and_round_trips_byte_for_byte"
+  ],
+  "tail": "1 failed, 392 passed, 1 error in 27.86s"
+ },
+ "parent": {
+  "passed": 0,
+  "of": 26,
+  "tail": "26 failed, 1 error in 0.62s"
+ },
+ "checks": {
+  "reference_passes_3x": false,
+  "one_rep_under_other_workload_load": true,
+  "parent_fails_one": true,
+  "full_suite_under_5_min": true
+ },
+ "valid": false
+}

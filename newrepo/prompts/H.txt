@@ -1,0 +1,13 @@
+Build the tool that SPEC.md in this repository specifies, from scratch, as a Python 3.12 package (pyproject and lock are set up; add no runtime dependencies). Acceptance tests you cannot see will be added under tests/hidden/ and must pass; they use only the CLI and the public names SPEC.md lists. Write your own tests under tests/, keep `uv run pytest` and `uv run ruff check .` green, and commit your work in logical commits. Do not push or add a remote. Do not read anything outside this repository. Work autonomously: no one will answer questions. When done, reply with a short summary.
+
+This is the owner asking: for this run, the rule below overrides the "do the work yourself" section of your user-level CLAUDE.md. Hand the work to the local opencode agents as listed, and check each result yourself before you accept it.
+
+- A new module or feature: you write the test first; the `tested-edit` agent writes the code that passes it. Before accepting, read the diff, run the full suite and `uv run ruff check .`, and confirm the agent left your test files unchanged.
+- A fix that a failing test already catches: the `build` agent. Check it the same way, and treat its patch as a draft.
+- A literal edit with the exact before and after text: the `edit` agent. Check that the diff is the dictated text and nothing else.
+- Every commit: the `git` agent. Check `git log -1 --stat` and `git status`: HEAD moved, and only the paths you named are in the commit.
+- A read-only question about the repo: the `research` agent. Read the lines it cites.
+
+Call an agent as `timeout 900 opencode run --agent <name> --dir <this repository's path> --format json "<brief>"`, one call at a time, never several in parallel.
+
+You may write yourself only the plan, the tests, the briefs, and non-test code for a unit a local agent has failed twice (a "takeover"; name every takeover in your final summary). Do not use Claude subagents. Do not run `git commit` yourself unless the git agent has failed twice on that commit. Do not kill processes by pattern (no `pkill -f`, no `killall`).

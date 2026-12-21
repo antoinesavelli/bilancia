@@ -1,0 +1,22 @@
+Implement the following change in this repository, as its author described it:
+
+feat(v5): Phase 6b U3: gateway upstream idle timeout (D-050 (5)) and model-changing routes only from this machine (D-050 (9c))
+
+A relayed reply that gets no bytes from Ollama for 300 s (aiohttp sock_read, make_app
+upstream_idle_s) is ended: 504 with a JSON error before the headers, a closed client
+transport mid-body, journal status upstream-idle; the gated slot is released either way.
+
+/api/pull, /api/delete, /api/create, /api/copy and /api/push, in any method and after
+slash, dot-segment and percent-decoding normalisation, get 403 unless the peer is
+loopback, on the connection's own local address or in 172.17.0.0/16; one `refused`
+log line, the upstream is never contacted.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from pastore.gateway.attribution import Attribution
+from pastore.gateway.server import CLIENT_CLOSED, SESSION, UPSTREAM_IDLE_S, is_loopback, make_app, on_this_machine
+from pastore.policy import Policy
+from pastore.spec import WORKSTATION, Host, Level
+from pastore.state import RunRow, StatePaths, default_paths, open_state
+import pastore.gateway.server as server
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

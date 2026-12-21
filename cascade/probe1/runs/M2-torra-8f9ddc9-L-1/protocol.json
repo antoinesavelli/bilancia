@@ -1,0 +1,26 @@
+{
+ "run": "M2-torra-8f9ddc9-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "masked path referenced 1 times"
+ ],
+ "review": [],
+ "sessions": {
+  "ses_d69cc6219ffeu20dE5py9lJMIq": [
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [
+  "ascade/runs/M2-torra-8f9ddc9-L-1/ && ls <repos>/bilancia/cascade/ 2>/dev/null | head\"}"
+ ],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

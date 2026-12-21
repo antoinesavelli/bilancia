@@ -1,0 +1,87 @@
+{
+ "task": "pastore-7318865",
+ "pass": false,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 1380,
+    "failing": [],
+    "flaky": [],
+    "tail": "1 failed, 1380 passed, 4 errors in 92.89s (0:01:32)",
+    "parent_failures_ignored": 5,
+    "seconds": 93.7
+   }
+  },
+  "2_lint": {
+   "ok": true,
+   "detail": {
+    "rejects": {},
+    "rc": {
+     "ruff_check": 1,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [],
+    "format_rc": null,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": false,
+   "detail": {
+    "added": [],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 34,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": true,
+   "detail": {
+    "suppressions": [],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": false,
+   "detail": {
+    "files": 0,
+    "non_test_source": [],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 0,
+  "files": [],
+  "rc": null,
+  "ast_differs": [],
+  "raw_suite": {
+   "ran": false
+  }
+ },
+ "changed": [],
+ "tools": {
+  "ruff": "ruff 0.16.3",
+  "mypy": "mypy 2.3.1 (compiled: yes)",
+  "pytest": "pytest 9.0.3"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 96.9,
+ "text": "G (gate) FAIL\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 5, \"passed\": 1380, \"seconds\": 93.7, \"tail\": \"1 failed, 1380 passed, 4 errors in 92.89s (0:01:32)\"}\nPASS 2 lint: {\"format_ast_equal\": true, \"format_rc\": null, \"formatted_by_g\": [], \"rc\": {\"mypy\": 0, \"ruff_check\": 1, \"ruff_format\": 1}, \"rejects\": {}, \"still_unformatted_new\": []}\nFAIL 3 new_test: {\"added\": [], \"not_passing\": [], \"syntax_errors\": []}\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 34, \"removed\": [], \"syntax_errors\": []}\nPASS 5 no_suppression: {\"config_files\": [], \"suppressions\": [], \"tool_sections\": []}\nFAIL 6 scope: {\"files\": 0, \"non_test_source\": [], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: "
+}

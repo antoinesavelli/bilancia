@@ -1,0 +1,63 @@
+[
+  {
+    "id": "torra-strenum",
+    "repo": "<storage>/corsu/torra",
+    "commit": "955e8b9",
+    "hidden_tests": [],
+    "checks": [
+      "uv run ruff check --select UP042 torra",
+      "! git grep -n '(str, Enum)' -- torra"
+    ],
+    "drop_paragraphs": [],
+    "known_failures": []
+  },
+  {
+    "id": "torra-doc-ip",
+    "repo": "<storage>/corsu/torra",
+    "commit": "c162ecf",
+    "hidden_tests": [],
+    "checks": [
+      "! git grep -nE '<executor>|<key>|<user>@|\"<user>\"|USER=<user>' -- README.md HANDOFF.md tests/test_agent.py tests/test_core.py tests/test_gates.py",
+      "git grep -q 192.0.2.10 -- tests/test_core.py"
+    ],
+    "drop_paragraphs": [],
+    "known_failures": []
+  },
+  {
+    "id": "torra-path-scrub",
+    "repo": "<storage>/corsu/torra",
+    "commit": "292d680",
+    "hidden_tests": [],
+    "checks": [
+      "! git grep -nE '<storage>|<home>' -- torra tests scripts/dev/model_bench"
+    ],
+    "drop_paragraphs": [],
+    "known_failures": []
+  },
+  {
+    "id": "pastore-rename",
+    "repo": "<storage>/corsu/pastore",
+    "commit": "5bd050a",
+    "hidden_tests": [
+      "tests/test_checks.py",
+      "tests/test_cli.py",
+      "tests/test_contract.py",
+      "tests/test_dispatcher.py",
+      "tests/test_fakes.py",
+      "tests/test_invariants.py",
+      "tests/test_manifest.py",
+      "tests/test_policy.py",
+      "tests/test_runner.py",
+      "tests/test_state.py",
+      "tests/test_window.py"
+    ],
+    "checks": [
+      "! find fucone -name '*.py' 2>/dev/null | grep -q .",
+      "uv run python -c 'import pastore.cli'"
+    ],
+    "drop_paragraphs": [],
+    "known_failures": [
+      "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+    ]
+  }
+]

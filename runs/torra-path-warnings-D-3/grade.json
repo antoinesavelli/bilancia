@@ -1,0 +1,54 @@
+{
+ "hidden": {
+  "passed": 30,
+  "failed": 12,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[tee",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_the_source_of_a_copy_is_checked_but_not_its_destination",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls"
+  ],
+  "tail": "12 failed, 30 passed in 1.64s"
+ },
+ "full": {
+  "passed": 1587,
+  "failed": 13,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[tee",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_the_source_of_a_copy_is_checked_but_not_its_destination",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls",
+   "tests/test_tui.py::test_step_output_streams_live_and_survives_after_completion"
+  ],
+  "tail": "13 failed, 1587 passed in 118.39s (0:01:58)",
+  "regressions": [
+   "tests/test_tui.py::test_step_output_streams_live_and_survives_after_completion"
+  ]
+ },
+ "src_files": 10,
+ "src_lines": 1213,
+ "cost_usd": 4.966517099999998,
+ "wall_s": 1067.1,
+ "turns": 77,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 4.967
+ }
+}

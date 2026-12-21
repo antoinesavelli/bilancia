@@ -1,0 +1,57 @@
+{
+ "hidden": {
+  "passed": 109,
+  "failed": 15,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_huge_tree_stops_counting_at_the_limit",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_redirect_target_is_listed",
+   "tests/test_preview.py::test_a_remote_step_has_no_local_preview",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_declared_touches_are_listed_too_and_not_twice",
+   "tests/test_preview.py::test_every_path_the_step_names_is_listed_with_its_description",
+   "tests/test_preview.py::test_the_destination_of_a_copy_is_listed_so_an_overwrite_shows",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks",
+   "tests/test_preview.py::test_what_cannot_be_known_is_left_out"
+  ],
+  "tail": "15 failed, 109 passed in 75.73s (0:01:15)"
+ },
+ "full": {
+  "passed": 1615,
+  "failed": 15,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_huge_tree_stops_counting_at_the_limit",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_redirect_target_is_listed",
+   "tests/test_preview.py::test_a_remote_step_has_no_local_preview",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_declared_touches_are_listed_too_and_not_twice",
+   "tests/test_preview.py::test_every_path_the_step_names_is_listed_with_its_description",
+   "tests/test_preview.py::test_the_destination_of_a_copy_is_listed_so_an_overwrite_shows",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks",
+   "tests/test_preview.py::test_what_cannot_be_known_is_left_out"
+  ],
+  "tail": "15 failed, 1615 passed in 83.28s (0:01:23)",
+  "regressions": []
+ },
+ "src_files": 7,
+ "src_lines": 1156,
+ "cost_usd": 0.8282650000000001,
+ "wall_s": 304.5,
+ "turns": 17,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 0.828
+ }
+}

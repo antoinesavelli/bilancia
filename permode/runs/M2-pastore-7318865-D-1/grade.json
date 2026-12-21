@@ -1,0 +1,85 @@
+{
+ "hidden": {
+  "passed": 180,
+  "total": 180,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "regressions": [],
+  "flaky": [],
+  "correct": true,
+  "tail": "1 failed, 1389 passed, 4 errors in 88.28s (0:01:28)",
+  "seconds": 88.7,
+  "load": [
+   13.12,
+   15.47,
+   19.39
+  ]
+ },
+ "correct": true,
+ "status": [
+  " M pastore/dispatcher.py",
+  " M pastore/run_end.py",
+  " M tests/test_dispatcher.py",
+  " M tests/test_dispatcher_gateway_outage.py",
+  " M tests/test_interrupt_executor_link.py",
+  " M tests/test_interrupt_oom.py",
+  " M tests/test_retention.py"
+ ],
+ "commits": [],
+ "cost_usd": 1.2843988,
+ "wall_s": 946.8,
+ "turns": 3,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "33c6823c-a6fa-4ecc-92ec-9fd3218b14e4",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 1556,
+   "outputTokens": 12047,
+   "cacheReadInputTokens": 1041134,
+   "cacheCreationInputTokens": 103626,
+   "webSearchRequests": 0,
+   "costUSD": 1.2843988,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1656,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 103626,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 40,
+  "run_h": 0.137,
+  "wait_h": 0.007,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 2,
+    "run_s": 26.330000000000002,
+    "wait_s": 0.02
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 38,
+    "run_s": 468.1499999999999,
+    "wait_s": 25.66700000000004
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "236156",
+   "259958"
+  ],
+  "model_changes": 3,
+  "unrouted": [],
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

@@ -1,0 +1,71 @@
+{
+ "hidden": {
+  "passed": 20,
+  "failed": 22,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[tee",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning",
+   "tests/test_path_warnings.py::test_the_source_of_a_copy_is_checked_but_not_its_destination"
+  ],
+  "tail": "22 failed, 20 passed in 1.39s"
+ },
+ "full": {
+  "passed": 1578,
+  "failed": 22,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[tee",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning",
+   "tests/test_path_warnings.py::test_the_source_of_a_copy_is_checked_but_not_its_destination"
+  ],
+  "tail": "22 failed, 1578 passed in 132.77s (0:02:12)",
+  "regressions": []
+ },
+ "src_files": 9,
+ "src_lines": 1287,
+ "cost_usd": 6.1382765,
+ "wall_s": 1181.7,
+ "turns": 45,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-4-6": 6.138
+ }
+}

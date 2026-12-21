@@ -1,0 +1,31 @@
+{
+ "hidden": {
+  "passed": 40,
+  "failed": 2,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking"
+  ],
+  "tail": "2 failed, 40 passed in 1.30s"
+ },
+ "full": {
+  "passed": 1602,
+  "failed": 2,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking"
+  ],
+  "tail": "2 failed, 1602 passed in 135.67s (0:02:15)",
+  "regressions": []
+ },
+ "src_files": 8,
+ "src_lines": 1242,
+ "cost_usd": 1.2272522,
+ "wall_s": 861.2,
+ "turns": 3,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-5-5": 1.227
+ }
+}

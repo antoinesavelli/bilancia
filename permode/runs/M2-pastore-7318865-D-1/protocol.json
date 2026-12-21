@@ -1,0 +1,36 @@
+{
+ "run": "M2-pastore-7318865-D-1",
+ "mode": "M2",
+ "arm": "D",
+ "transcript": "<repos>/bilancia/home/PM/.claude/projects/-<repos>-bilancia-permode-runs-M2-pastore-7318865-D-1-repo/33c6823c-a6fa-4ecc-92ec-9fd3218b14e4.jsonl",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "agent_calls": 0,
+ "opencode_calls": [
+  "tested-edit",
+  "tested-edit"
+ ],
+ "opencode_sessions": 2,
+ "masked_reads": [],
+ "takeover_named": true,
+ "leaks": [
+  "test_a_second_consecutive_outage_end_charges_an_attempt in transcript",
+  "test_a_second_consecutive_outage_end_charges_an_attempt in opencode_db"
+ ],
+ "opencode_starts": [
+  "timeout 900 opencode run --agent tested-edit --dir \"$PWD\" --fo",
+  "timeout 900 opencode run --agent tested-edit --dir \"$PWD\" --fo"
+ ],
+ "opencode_source_lines": 163,
+ "opus_source_lines": 0,
+ "opencode_share": 1.0,
+ "opencode_steps_by_agent": {
+  "tested-edit": 38
+ },
+ "status": "REVIEW",
+ "reasons": [],
+ "review": [
+  "hidden test name seen before grading: ['test_a_second_consecutive_outage_end_charges_an_attempt in transcript', 'test_a_second_consecutive_outage_end_charges_an_attempt in opencode_db']"
+ ]
+}

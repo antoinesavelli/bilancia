@@ -1,0 +1,87 @@
+{
+ "hidden": {
+  "passed": 95,
+  "total": 96,
+  "rate": 0.9896,
+  "all_pass": false,
+  "failing": [
+   "tests.test_iterate::test_a_declined_round_goes_through_reject_and_stops"
+  ],
+  "regressions": [],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 86.7,
+  "load": [
+   19.9,
+   35.11,
+   42.28
+  ]
+ },
+ "correct": false,
+ "status": [
+  " M GRADE_TO_A_PLAN.md",
+  " M HANDOFF.md",
+  " M README.md",
+  " M tests/README.md",
+  " M tests/test_cli.py",
+  " M tests/test_iterate.py",
+  " M torra/cli.py",
+  " M torra/iterate.py"
+ ],
+ "commits": [],
+ "cost_usd": 0.9539292000000001,
+ "wall_s": 281.3,
+ "turns": 9,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "6df8ccf4-41ef-4df9-8544-c55e1a535400",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 622,
+   "outputTokens": 11917,
+   "cacheReadInputTokens": 205666,
+   "cacheCreationInputTokens": 83996,
+   "webSearchRequests": 0,
+   "costUSD": 0.9539292000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3384,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 83996,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 9,
+  "run_h": 0.025,
+  "wait_h": 0.005,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 19.534,
+    "wait_s": 0.013
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 8,
+    "run_s": 70.078,
+    "wait_s": 19.12900000000001
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "178295"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

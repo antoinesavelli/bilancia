@@ -1,0 +1,31 @@
+{
+ "hidden": {
+  "passed": 14,
+  "failed": 0,
+  "failing": [],
+  "tail": "14 passed in 0.08s"
+ },
+ "full": {
+  "passed": 1320,
+  "failed": 5,
+  "failing": [
+   "tests/test_gateway_attribution.py::test_a_deleted_suffix_is_stripped_from_exe_and_cwd",
+   "tests/test_gateway_attribution.py::test_corsu_by_cwd_under_the_corsu_tree",
+   "tests/test_gateway_attribution.py::test_corsu_by_exe_under_the_corsu_tree",
+   "tests/test_gateway_attribution.py::test_executor_peer_is_excluded_from_reins",
+   "tests/test_policy.py::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "tail": "5 failed, 1320 passed in 71.65s (0:01:11)",
+  "regressions": []
+ },
+ "src_files": 3,
+ "src_lines": 68,
+ "cost_usd": 0.642475,
+ "wall_s": 232.7,
+ "turns": 20,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 0.642
+ }
+}

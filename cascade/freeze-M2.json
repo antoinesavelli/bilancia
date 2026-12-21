@@ -1,0 +1,41 @@
+{
+ "t": "2026-12-20T14:42:37-0500",
+ "sha256": {
+  "prompts/M2-L.txt": "824b2aca1e4e1c3bcb65f3c095b3a3853aa7cf9fdb270da373803344df21f8a6",
+  "../permode/tasks.json": "a9351508a753507c3b18a442944dfdf7bc4b54fa1d61136a5797bd5d12a3cbff",
+  "../permode/task/M2/": "4178520f66c51d62be86add23761418edfdcbfdd086d36d34d0fcf1eb4b59aeb",
+  "../permode/prompts/M2-N.txt": "053fe8ed0e65947333a80e5e2b2bb4547969051408c518afca9e1077a40d0398",
+  "../permode/pm.py": "6c6204d293f157e03c103620d4c16377ca0fac427134771182c113e928c57ea4",
+  "../permode/check.py": "d2644352074c78137e8797d2074b5983c2fedc0bce0387bf8cb75acbf3049061",
+  "home/CS/.claude/CLAUDE.md": "fb00fe3744efd7c1d79c9778d47b9899bee5b6aa7c01177bf87f0b351e089c01",
+  "home/CS/.claude/settings.json": "5768ab9ea15c75c21d34f9148f994b67cc753ec077e22810d5b2de17a5785ec9",
+  "home/CS/.claude/skills/": "df45f22387cfd8181d24d4d450aa4de644ca25069bf1387f33081b12889900c0",
+  "cs.py": "39069c359a57503e6203b9e703c947180163dac40b533222d83553e3d831f2b9",
+  "gate.py": "1581be6a29c7bfea1e76b0b6d7be02abd8ba850fe26134f7c832caf8e5ba1c16",
+  "test_gate.py": "6f21ec0e01379a184a40fc99e6c3125b66b4a2da1544cb1d16ca18b156edb55c",
+  "review.py": "7575afd206d725219a8d02ffa65bc0a433c3c07f6c78befc2481147a2dcfb24c",
+  "test_review.py": "9a50a12c7f9d0c701bef5b2852a6c3c7a83c220ed08ce59d6e11fa9d4a653aa0",
+  "test_analyze.py": "6aa47f63b0d4bf4434f04cd986e263ecb59f070d4403ea359812f644dd5c12b0",
+  "check.py": "3ac394c42e6be9b4d6748a70c45a287d3343bfd69d97680b7afa495f6c72472c",
+  "analyze.py": "2b46198458075f9bf95a45f600b4b82c08c1cb750e65e5976e07d847ef55b896",
+  "decide.py": "9406cf614b1e9770f53dba9fbbff66dfe2e5c1895e4f0e1884c0f3b351cfa361"
+ },
+ "routing": {
+  "agents": {
+   "M1": "ollama/granite4.1:8b",
+   "M2": "ollama/qwen3.8:27b-64k",
+   "M3": "ollama/laguna-xs-2.1:q4_K_M-64k",
+   "M4": "ollama/gemma4:12b",
+   "M5": "ollama/qwen3.8:27b-64k"
+  },
+  "small_model": "ollama/gpt-oss:20b",
+  "tested_edit_prompt_sha256": "0f07053d75e873d73ed8b9456a30c312b087270c072896b58c4fee083706ed18",
+  "routing_yaml_sha256": "4a280fc8bfde792dfd7177b207f0ea4c431c5d98b20706ac5fe3daafbe6f7d0d",
+  "sync_check": [
+   "model-routing.yaml matches live config in all 52 entries."
+  ],
+  "sync_rc": 0,
+  "freeze_marker": false
+ },
+ "tree_hash": "sha256 over sorted (relative path, NUL, bytes, NUL), __pycache__ excluded"
+}

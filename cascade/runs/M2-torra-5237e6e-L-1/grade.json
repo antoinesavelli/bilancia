@@ -1,0 +1,81 @@
+{
+ "hidden": {
+  "passed": 81,
+  "total": 81,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "regressions": [],
+  "flaky": [],
+  "correct": true,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 72.4,
+  "load": [
+   10.97,
+   13.73,
+   17.04
+  ]
+ },
+ "correct": true,
+ "raw_tree": {
+  "passed": 81,
+  "total": 81,
+  "rate": 1.0,
+  "correct": true,
+  "regressions": [],
+  "files": [
+   "harness/tui.py",
+   "tests/test_tui_sidebar_panes.py"
+  ],
+  "changed_grade": false
+ },
+ "status": [
+  " M HANDOFF.md",
+  " M harness/tui.py",
+  " M tests/README.md",
+  "?? tests/test_tui_sidebar_panes.py"
+ ],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 2931.7,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 217,
+  "run_h": 0.676,
+  "wait_h": 0.001,
+  "by_model": {
+   "granite4.1:8b": {
+    "requests": 1,
+    "run_s": 4.109,
+    "wait_s": 0.006
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 216,
+    "run_s": 2429.4950000000013,
+    "wait_s": 3.9289999999999745
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "2406419"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": [
+  "Starting pruvera-watch.service - pruvera production watch of the routed local modes (collect, then report)...",
+  "209 rows in <repos>/pruvera/results/real/watch/delegations.jsonl",
+  "<repos>/pruvera/results/real/watch/2026-W52.md",
+  "Finished pruvera-watch.service - pruvera production watch of the routed local modes (collect, then report).",
+  "pruvera-watch.service: Consumed 19.537s CPU time."
+ ]
+}

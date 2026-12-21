@@ -1,0 +1,32 @@
+Implement the following change in this repository, as its author described it:
+
+feat(cli): torra ask asks once before anything runs, and a no goes through reject()
+
+Decision D4, GRADE_TO_A_PLAN.md P3.4, HANDOFF.md §2.77. Interactive
+`ask` printed the plan and then ran every SAFE and CAUTION step with no
+question, and `ask --verify` printed no plan for any round.
+
+- cli.confirm_and_approve asks "run this plan? [y/N]" before the
+  per-step ticks. Anything but yes (EOF and Ctrl-C included) declines
+  through Torra.reject() (§2.10), never execute() with empty approvals.
+- --yes skips that question, never a tick. --non-interactive is
+  unchanged (§2.62 item 8); a dry run gets no plan question.
+- iterate's approve callback takes the round kind and may return None
+  to decline; every --verify round prints its plan, and a fix round
+  asks even under --yes.
+
+test_ask_loops_across_multiple_rounds_of_questions answered every prompt
+with a host name, so it now answers the new plan question with "y"; its
+assertions are unchanged. Tests were written first (6 new failing).
+Suite: 1525 -> 1534 passed. ruff clean, mypy adds no new errors,
+defensive_coding_report --enforce exits 0.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from torra.core import OllamaClient, TaskSpec
+from torra.iterate import iterate
+from torra.pipeline import Outcome, Plan, Torra
+from torra.pipeline import Torra
+from torra.telemetry import CrashReporter, LabelStore, TaskLogger, TaskRecord
+import torra.cli as cli
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

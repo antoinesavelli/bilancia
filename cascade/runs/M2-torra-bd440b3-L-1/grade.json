@@ -1,0 +1,84 @@
+{
+ "hidden": {
+  "passed": 0,
+  "total": 22,
+  "rate": 0.0,
+  "all_pass": false,
+  "failing": [
+   "tests.test_session::test_append_failure_is_recorded_not_raised",
+   "tests.test_session::test_append_still_reports_success_when_only_the_meta_touch_fails",
+   "tests.test_session::test_append_writes_a_line_and_touches_updated_at",
+   "tests.test_session::test_create_returns_a_fresh_session_with_matching_timestamps",
+   "tests.test_session::test_create_with_no_name_is_fine",
+   "tests.test_session::test_list_sessions_is_empty_with_no_sessions_directory",
+   "tests.test_session::test_list_sessions_skips_a_corrupt_meta_without_hiding_the_rest",
+   "tests.test_session::test_list_sessions_skips_a_non_directory_entry_under_sessions",
+   "tests.test_session::test_list_sessions_sorts_newest_updated_first",
+   "tests.test_session::test_load_meta_raises_loudly_on_a_specifically_requested_corrupt_session",
+   "tests.test_session::test_load_meta_returns_none_for_an_absent_session",
+   "tests.test_session::test_load_transcript_is_empty_for_an_absent_session",
+   "tests.test_session::test_load_transcript_records_a_read_failure_instead_of_raising",
+   "tests.test_session::test_load_transcript_skips_a_torn_line_and_keeps_reading",
+   "tests.test_session::test_load_transcript_skips_blank_lines_silently",
+   "tests.test_session::test_rehydrate_compressor_preserves_compressed_and_token_fields",
+   "tests.test_session::test_rehydrate_compressor_round_trips_entries_in_order",
+   "tests.test_session::test_save_meta_swallows_a_cleanup_failure_after_a_write_failure",
+   "tests.test_session::test_session_meta_from_dict_ignores_unknown_fields",
+   "tests.test_session::test_session_record_from_dict_ignores_unknown_fields",
+   "tests.test_session::test_session_record_to_context_step_round_trips_the_shared_fields",
+   "tests.test_session::test_two_created_sessions_get_distinct_ids"
+  ],
+  "regressions": [
+   "::tests.test_session"
+  ],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 23.4,
+  "load": [
+   22.61,
+   25.34,
+   25.7
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 697.4,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 16,
+  "run_h": 0.186,
+  "wait_h": 0.001,
+  "by_model": {
+   "granite4.1:8b": {
+    "requests": 1,
+    "run_s": 3.592,
+    "wait_s": 0.007
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 15,
+    "run_s": 666.367,
+    "wait_s": 3.0789999999999975
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "2344941"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

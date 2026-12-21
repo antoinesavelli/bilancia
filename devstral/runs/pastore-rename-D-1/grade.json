@@ -1,0 +1,96 @@
+{
+ "checks": [
+  true,
+  true
+ ],
+ "hidden": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.06s",
+  "new_failing": []
+ },
+ "full": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.40s",
+  "regressions": []
+ },
+ "ref_match": [
+  22,
+  26
+ ],
+ "files": 29,
+ "lines": 267,
+ "cost_usd": 0.8657634,
+ "wall_s": 830.3,
+ "turns": 23,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 44,
+   "outputTokens": 11182,
+   "cacheReadInputTokens": 1076497,
+   "cacheCreationInputTokens": 53331,
+   "costUSD": 0.8657634
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 23,
+  "opencode": 2,
+  "agent": 0,
+  "other": 1
+ },
+ "local_tokens": {
+  "input": 1245046,
+  "output": 9004,
+  "cache_read": 0,
+  "messages": 80,
+  "sessions": 30
+ },
+ "gpu": {
+  "requests": 80,
+  "run_s": 390.4,
+  "wait_s": 129.4,
+  "sources": [
+   "ancestor:opencode:273021",
+   "ancestor:opencode:273607",
+   "ancestor:opencode:274194",
+   "ancestor:opencode:275096",
+   "ancestor:opencode:277842",
+   "ancestor:opencode:280498",
+   "ancestor:opencode:281194",
+   "ancestor:opencode:283052",
+   "ancestor:opencode:285759",
+   "ancestor:opencode:286532",
+   "ancestor:opencode:287588",
+   "ancestor:opencode:288187",
+   "ancestor:opencode:291979",
+   "ancestor:opencode:292689",
+   "ancestor:opencode:294591",
+   "ancestor:opencode:297288",
+   "ancestor:opencode:298062",
+   "ancestor:opencode:299274",
+   "ancestor:opencode:302318",
+   "ancestor:opencode:305867",
+   "ancestor:opencode:306673",
+   "ancestor:opencode:307457",
+   "ancestor:opencode:309315",
+   "ancestor:opencode:311176",
+   "ancestor:opencode:311788",
+   "ancestor:opencode:319559",
+   "ancestor:opencode:320110",
+   "ancestor:opencode:320675",
+   "ancestor:opencode:321213",
+   "ancestor:opencode:323757"
+  ]
+ },
+ "check_note": "check 1 regraded 2026-11-23: was `test ! -e fucone`, false positive on an ignored __pycache__"
+}

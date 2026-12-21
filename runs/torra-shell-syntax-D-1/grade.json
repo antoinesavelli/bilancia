@@ -1,0 +1,35 @@
+{
+ "hidden": {
+  "passed": 15,
+  "failed": 5,
+  "failing": [
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[echo",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[if",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[ls",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[rm"
+  ],
+  "tail": "5 failed, 15 passed in 0.19s"
+ },
+ "full": {
+  "passed": 1553,
+  "failed": 5,
+  "failing": [
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[echo",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[if",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[ls",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[rm"
+  ],
+  "tail": "5 failed, 1553 passed in 127.42s (0:02:07)",
+  "regressions": []
+ },
+ "src_files": 5,
+ "src_lines": 1094,
+ "cost_usd": 1.4420850000000005,
+ "wall_s": 746.2,
+ "turns": 19,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 1.442
+ }
+}

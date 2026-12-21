@@ -1,0 +1,68 @@
+{
+ "hidden": {
+  "passed": 180,
+  "total": 180,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "regressions": [],
+  "flaky": [],
+  "correct": true,
+  "tail": "1 failed, 1389 passed, 4 errors in 89.57s (0:01:29)",
+  "seconds": 90.0,
+  "load": [
+   17.5,
+   14.83,
+   22.82
+  ]
+ },
+ "correct": true,
+ "status": [
+  " M pastore/dispatcher.py",
+  " M pastore/run_end.py",
+  " M tests/test_dispatcher.py",
+  " M tests/test_dispatcher_gateway_outage.py",
+  " M tests/test_dispatcher_tick_bound.py",
+  " M tests/test_interrupt_executor_link.py",
+  " M tests/test_interrupt_oom.py",
+  " M tests/test_retention.py"
+ ],
+ "commits": [],
+ "cost_usd": 1.0111417999999999,
+ "wall_s": 216.2,
+ "turns": 15,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "92f52fc9-bd20-47cd-9f3e-b5fc76f8a9bc",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 932,
+   "outputTokens": 10180,
+   "cacheReadInputTokens": 388789,
+   "cacheCreationInputTokens": 90757,
+   "webSearchRequests": 0,
+   "costUSD": 1.0111417999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1294,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 90757,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 0,
+  "run_h": 0.0,
+  "wait_h": 0.0,
+  "by_model": {},
+  "levels": [],
+  "hosts": [],
+  "pids": [],
+  "model_changes": 0,
+  "unrouted": [],
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

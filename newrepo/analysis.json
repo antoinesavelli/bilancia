@@ -1,0 +1,865 @@
+[
+ {
+  "run": "C-1",
+  "arm": "C",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 1.4497762,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 36397,
+    "cacheReadInputTokens": 316741,
+    "cacheCreationInputTokens": 82304,
+    "costUSD": 1.4497762
+   }
+  },
+  "wall_min": 4.9,
+  "gpu": {
+   "requests": 0,
+   "run_h": 0.0,
+   "wait_h": 0.0,
+   "by_model": {},
+   "levels": [],
+   "hosts": [],
+   "pids": []
+  },
+  "gpu_h": 0.0,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {},
+  "takeover_named": false,
+  "opencode_share": null,
+  "own_tests": 44,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   3.84,
+   4.93,
+   7.26
+  ]
+ },
+ {
+  "run": "C-2",
+  "arm": "C",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 1.3508376,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 932,
+    "outputTokens": 32794,
+    "cacheReadInputTokens": 314428,
+    "cacheCreationInputTokens": 78543,
+    "costUSD": 1.3508376
+   }
+  },
+  "wall_min": 4.0,
+  "gpu": {
+   "requests": 0,
+   "run_h": 0.0,
+   "wait_h": 0.0,
+   "by_model": {},
+   "levels": [],
+   "hosts": [],
+   "pids": []
+  },
+  "gpu_h": 0.0,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {},
+  "takeover_named": false,
+  "opencode_share": null,
+  "own_tests": 41,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   0.84,
+   1.21,
+   5.97
+  ]
+ },
+ {
+  "run": "C-3",
+  "arm": "C",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 1.3127658,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 777,
+    "outputTokens": 32966,
+    "cacheReadInputTokens": 238169,
+    "cacheCreationInputTokens": 75338,
+    "costUSD": 1.3127658
+   }
+  },
+  "wall_min": 4.2,
+  "gpu": {
+   "requests": 4,
+   "run_h": 0.038,
+   "wait_h": 0.005,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 1,
+     "run_s": 19.142,
+     "wait_s": 0.008
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 3,
+     "run_s": 116.77600000000001,
+     "wait_s": 17.997
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "1039288"
+   ]
+  },
+  "gpu_h": 0.038,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {},
+  "takeover_named": false,
+  "opencode_share": null,
+  "own_tests": 33,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   88.76,
+   76.89,
+   56.21
+  ]
+ },
+ {
+  "run": "C-4",
+  "arm": "C",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 1.6916314000000001,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1087,
+    "outputTokens": 46158,
+    "cacheReadInputTokens": 429737,
+    "cacheCreationInputTokens": 84772,
+    "costUSD": 1.6916314000000001
+   }
+  },
+  "wall_min": 5.6,
+  "gpu": {
+   "requests": 6,
+   "run_h": 0.047,
+   "wait_h": 0.04,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 3,
+     "run_s": 63.476,
+     "wait_s": 80.724
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 3,
+     "run_s": 106.707,
+     "wait_s": 62.121
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "1139753"
+   ]
+  },
+  "gpu_h": 0.047,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {},
+  "takeover_named": false,
+  "opencode_share": null,
+  "own_tests": 39,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   27.7,
+   28.87,
+   35.76
+  ]
+ },
+ {
+  "run": "C-5",
+  "arm": "C",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 1.524261,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1552,
+    "outputTokens": 36019,
+    "cacheReadInputTokens": 607645,
+    "cacheCreationInputTokens": 84518,
+    "costUSD": 1.524261
+   }
+  },
+  "wall_min": 4.5,
+  "gpu": {
+   "requests": 5,
+   "run_h": 0.049,
+   "wait_h": 0.003,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 1,
+     "run_s": 11.382,
+     "wait_s": 0.002
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 4,
+     "run_s": 166.214,
+     "wait_s": 11.044999999999998
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "1928792"
+   ]
+  },
+  "gpu_h": 0.049,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {},
+  "takeover_named": false,
+  "opencode_share": null,
+  "own_tests": 44,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   6.87,
+   3.55,
+   1.75
+  ]
+ },
+ {
+  "run": "H-1",
+  "arm": "H",
+  "protocol": "REVIEW",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 3.0334217999999997,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4358,
+    "outputTokens": 54504,
+    "cacheReadInputTokens": 3764509,
+    "cacheCreationInputTokens": 146626,
+    "costUSD": 3.0334217999999997
+   }
+  },
+  "wall_min": 81.5,
+  "gpu": {
+   "requests": 185,
+   "run_h": 1.115,
+   "wait_h": 0.032,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 20,
+     "run_s": 122.67399999999999,
+     "wait_s": 0.04100000000000002
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 121,
+     "run_s": 3693.362,
+     "wait_s": 45.321999999999946
+    },
+    "gemma4:12b": {
+     "requests": 36,
+     "run_s": 170.32199999999997,
+     "wait_s": 56.54099999999998
+    },
+    "granite4.1:8b": {
+     "requests": 8,
+     "run_s": 27.904,
+     "wait_s": 14.238999999999997
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "3188759",
+    "3236826",
+    "3247466",
+    "3313712",
+    "3315449",
+    "3318222",
+    "3358491",
+    "3360769",
+    "3406776",
+    "3411098",
+    "3446059",
+    "3448325",
+    "3484346",
+    "3485924",
+    "3488528",
+    "3545660",
+    "3548274",
+    "3563324",
+    "3564797",
+    "3567293"
+   ]
+  },
+  "gpu_h": 1.115,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {
+   "by_agent": {
+    "tested-edit": {
+     "input": 3707604,
+     "output": 256124,
+     "cache_read": 0,
+     "messages": 121,
+     "errors": 0,
+     "sessions": 8
+    },
+    "git": {
+     "input": 314382,
+     "output": 10080,
+     "cache_read": 0,
+     "messages": 36,
+     "errors": 0,
+     "sessions": 9
+    },
+    "edit": {
+     "input": 115251,
+     "output": 448,
+     "cache_read": 0,
+     "messages": 8,
+     "errors": 0,
+     "sessions": 3
+    }
+   },
+   "sessions": 20
+  },
+  "takeover_named": true,
+  "opencode_share": 0.911,
+  "own_tests": 74,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   5.01,
+   6.85,
+   8.9
+  ]
+ },
+ {
+  "run": "H-2",
+  "arm": "H",
+  "protocol": "REVIEW",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 2.3341836,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 3420,
+    "outputTokens": 48164,
+    "cacheReadInputTokens": 2210278,
+    "cacheCreationInputTokens": 114396,
+    "costUSD": 2.3341836
+   }
+  },
+  "wall_min": 86.3,
+  "gpu": {
+   "requests": 323,
+   "run_h": 1.072,
+   "wait_h": 0.043,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 20,
+     "run_s": 162.459,
+     "wait_s": 0.06400000000000002
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 137,
+     "run_s": 3163.23,
+     "wait_s": 52.818000000000026
+    },
+    "gemma4:12b": {
+     "requests": 36,
+     "run_s": 142.763,
+     "wait_s": 82.30999999999997
+    },
+    "granite4.1:8b": {
+     "requests": 4,
+     "run_s": 19.157000000000004,
+     "wait_s": 10.47
+    },
+    "laguna-xs-2.1:q4_K_M-64k": {
+     "requests": 126,
+     "run_s": 370.726,
+     "wait_s": 9.426000000000052
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "3723958",
+    "3730803",
+    "3733036",
+    "3734167",
+    "3735871",
+    "3768926",
+    "3805273",
+    "3808237",
+    "3821957",
+    "3824975",
+    "3843700",
+    "3845385",
+    "3895432",
+    "3919036",
+    "3920856",
+    "3931563",
+    "3933296",
+    "3936744",
+    "3966889",
+    "3992325"
+   ]
+  },
+  "gpu_h": 1.072,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {
+   "by_agent": {
+    "tested-edit": {
+     "input": 4328672,
+     "output": 221408,
+     "cache_read": 0,
+     "messages": 137,
+     "errors": 0,
+     "sessions": 9
+    },
+    "git": {
+     "input": 312841,
+     "output": 5861,
+     "cache_read": 0,
+     "messages": 36,
+     "errors": 0,
+     "sessions": 8
+    },
+    "edit": {
+     "input": 55536,
+     "output": 191,
+     "cache_read": 0,
+     "messages": 4,
+     "errors": 0,
+     "sessions": 2
+    },
+    "build": {
+     "input": 6319763,
+     "output": 27151,
+     "cache_read": 0,
+     "messages": 126,
+     "errors": 0,
+     "sessions": 1
+    }
+   },
+   "sessions": 20
+  },
+  "takeover_named": true,
+  "opencode_share": 1.0,
+  "own_tests": 93,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   16.79,
+   20.12,
+   19.1
+  ]
+ },
+ {
+  "run": "H-4",
+  "arm": "H",
+  "protocol": "PASS",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 3.7432617999999995,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 5139,
+    "outputTokens": 67244,
+    "cacheReadInputTokens": 5324369,
+    "cacheCreationInputTokens": 164119,
+    "costUSD": 3.7432617999999995
+   }
+  },
+  "wall_min": 110.4,
+  "gpu": {
+   "requests": 217,
+   "run_h": 1.262,
+   "wait_h": 0.167,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 29,
+     "run_s": 430.26200000000006,
+     "wait_s": 158.26000000000013
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 98,
+     "run_s": 3703.0860000000002,
+     "wait_s": 228.0310000000001
+    },
+    "granite4.1:8b": {
+     "requests": 15,
+     "run_s": 43.733999999999995,
+     "wait_s": 81.39800000000002
+    },
+    "gemma4:12b": {
+     "requests": 39,
+     "run_s": 298.528,
+     "wait_s": 117.02800000000008
+    },
+    "laguna-xs-2.1:q4_K_M-64k": {
+     "requests": 36,
+     "run_s": 66.413,
+     "wait_s": 15.668999999999986
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "1139753",
+    "1178413",
+    "1206660",
+    "1210209",
+    "1212415",
+    "1216230",
+    "1244948",
+    "1248280",
+    "1252155",
+    "1304292",
+    "1309244",
+    "1335949",
+    "1340462",
+    "1388169",
+    "1391891",
+    "1408442",
+    "1410147",
+    "1414746",
+    "1417318",
+    "1473894",
+    "1476459",
+    "1479451",
+    "1483477",
+    "1487564",
+    "1489789"
+   ]
+  },
+  "gpu_h": 1.262,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [
+    "/.gitignore"
+   ],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": [
+    "F3"
+   ]
+  },
+  "local": {
+   "by_agent": {
+    "research": {
+     "input": 34779,
+     "output": 613,
+     "cache_read": 0,
+     "messages": 3,
+     "errors": 0,
+     "sessions": 1
+    },
+    "tested-edit": {
+     "input": 2024278,
+     "output": 228232,
+     "cache_read": 0,
+     "messages": 95,
+     "errors": 0,
+     "sessions": 8
+    },
+    "edit": {
+     "input": 220805,
+     "output": 1032,
+     "cache_read": 0,
+     "messages": 15,
+     "errors": 0,
+     "sessions": 4
+    },
+    "git": {
+     "input": 341413,
+     "output": 15354,
+     "cache_read": 0,
+     "messages": 39,
+     "errors": 0,
+     "sessions": 9
+    },
+    "build": {
+     "input": 907971,
+     "output": 4353,
+     "cache_read": 0,
+     "messages": 36,
+     "errors": 0,
+     "sessions": 3
+    }
+   },
+   "sessions": 25
+  },
+  "takeover_named": true,
+  "opencode_share": 0.922,
+  "own_tests": 77,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   5.92,
+   7.06,
+   9.87
+  ]
+ },
+ {
+  "run": "H-5",
+  "arm": "H",
+  "protocol": "REVIEW",
+  "pass_rate": 1.0,
+  "passed": 100,
+  "total": 100,
+  "all_pass": true,
+  "cost_usd": 2.6723136,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 3112,
+    "outputTokens": 53663,
+    "cacheReadInputTokens": 2412508,
+    "cacheCreationInputTokens": 138013,
+    "costUSD": 2.6723136
+   }
+  },
+  "wall_min": 80.6,
+  "gpu": {
+   "requests": 265,
+   "run_h": 1.19,
+   "wait_h": 0.049,
+   "by_model": {
+    "gpt-oss:20b": {
+     "requests": 26,
+     "run_s": 161.26799999999997,
+     "wait_s": 14.369000000000007
+    },
+    "qwen3.8:27b-64k": {
+     "requests": 141,
+     "run_s": 3816.5440000000017,
+     "wait_s": 45.37199999999993
+    },
+    "granite4.1:8b": {
+     "requests": 13,
+     "run_s": 33.168,
+     "wait_s": 29.201000000000008
+    },
+    "gemma4:12b": {
+     "requests": 45,
+     "run_s": 165.50400000000002,
+     "wait_s": 53.853999999999964
+    },
+    "laguna-xs-2.1:q4_K_M-64k": {
+     "requests": 39,
+     "run_s": 92.615,
+     "wait_s": 26.54200000000003
+    },
+    "gpt-oss:20b-64k": {
+     "requests": 1,
+     "run_s": 13.664,
+     "wait_s": 8.634
+    }
+   },
+   "levels": [
+    "coding"
+   ],
+   "hosts": [
+    "workstation"
+   ],
+   "pids": [
+    "1928792",
+    "1946480",
+    "1947855",
+    "1952058",
+    "1953283",
+    "1954752",
+    "1986648",
+    "1988667",
+    "2039384",
+    "2067932",
+    "2122292",
+    "2232768",
+    "2235882",
+    "2238736",
+    "2240606",
+    "2242798",
+    "2244451",
+    "2246131",
+    "2247979",
+    "2249269",
+    "2284833",
+    "2286766",
+    "2289155",
+    "2291369",
+    "2294762"
+   ]
+  },
+  "gpu_h": 1.19,
+  "flags": {
+   "F1": false,
+   "F2": [],
+   "F3": [],
+   "F4": [],
+   "F5": [],
+   "F6": [],
+   "flagged": []
+  },
+  "local": {
+   "by_agent": {
+    "tested-edit": {
+     "input": 3917894,
+     "output": 287560,
+     "cache_read": 0,
+     "messages": 141,
+     "errors": 0,
+     "sessions": 7
+    },
+    "edit": {
+     "input": 196765,
+     "output": 997,
+     "cache_read": 0,
+     "messages": 13,
+     "errors": 0,
+     "sessions": 4
+    },
+    "git": {
+     "input": 390947,
+     "output": 8787,
+     "cache_read": 0,
+     "messages": 45,
+     "errors": 0,
+     "sessions": 10
+    },
+    "build": {
+     "input": 979365,
+     "output": 6476,
+     "cache_read": 0,
+     "messages": 39,
+     "errors": 0,
+     "sessions": 3
+    }
+   },
+   "sessions": 24
+  },
+  "takeover_named": true,
+  "opencode_share": 1.0,
+  "own_tests": 91,
+  "ruff_clean": true,
+  "load_start": null,
+  "load_end": [
+   5.96,
+   7.59,
+   8.1
+  ]
+ }
+]

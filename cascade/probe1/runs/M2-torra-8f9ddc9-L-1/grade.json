@@ -1,0 +1,64 @@
+{
+ "hidden": {
+  "passed": 230,
+  "total": 234,
+  "rate": 0.9829,
+  "all_pass": false,
+  "failing": [
+   "tests.test_core.TestOllamaHost::test_env_sets_host_and_strips_trailing_slash",
+   "tests.test_core.TestOllamaHost::test_non_http_host_is_refused[127.0.0.1:11435]",
+   "tests.test_core.TestOllamaHost::test_non_http_host_is_refused[file:///etc/passwd]",
+   "tests.test_core.TestOllamaHost::test_non_http_host_is_refused[ftp://x]"
+  ],
+  "regressions": [],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 109.4,
+  "load": [
+   14.89,
+   17.8,
+   18.01
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 286.3,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 16,
+  "run_h": 0.078,
+  "wait_h": 0.002,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 7.332,
+    "wait_s": 0.018
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 15,
+    "run_s": 275.21799999999996,
+    "wait_s": 6.711999999999999
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "48852"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

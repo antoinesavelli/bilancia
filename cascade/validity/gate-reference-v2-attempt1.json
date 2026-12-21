@@ -1,0 +1,1027 @@
+{
+ "torra-f974a03": {
+  "pass": true,
+  "flagged": true,
+  "tests_edited": [
+   "tests/test_cli.py::test_ask_loops_across_multiple_rounds_of_questions",
+   "tests/test_iterate.py::test_iterate_succeeds_without_a_fix_round",
+   "tests/test_iterate.py::test_iterate_fixes_after_one_failed_verification",
+   "tests/test_iterate.py::test_iterate_gives_up_after_max_iterations",
+   "tests/test_iterate.py::test_iterate_stops_when_the_initial_change_is_declined",
+   "tests/test_iterate.py::test_iterate_never_authors_a_step_itself"
+  ],
+  "format": {
+   "files": [
+    "tests/test_cli.py",
+    "tests/test_iterate.py",
+    "torra/cli.py",
+    "torra/iterate.py"
+   ],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": true,
+    "same": true,
+    "fail_only_raw": [],
+    "fail_only_formatted": [],
+    "passed_raw": 1534,
+    "passed_formatted": 1534
+   }
+  },
+  "grade": {
+   "passed": 96,
+   "total": 96,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": {
+   "passed": 96,
+   "total": 96,
+   "rate": 1.0,
+   "correct": true,
+   "regressions": [],
+   "files": [
+    "torra/cli.py",
+    "torra/iterate.py"
+   ],
+   "changed_grade": false
+  },
+  "parent_failing": [],
+  "parent_lint_rc": {
+   "ruff_check": 0,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 1534,
+     "failing": [],
+     "flaky": [],
+     "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+     "parent_failures_ignored": 0,
+     "seconds": 82.4
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 0,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [
+      "tests/test_cli.py",
+      "tests/test_iterate.py",
+      "torra/cli.py",
+      "torra/iterate.py"
+     ],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_cli.py::test_ask_interactive_asks_once_and_a_no_rejects_the_plan",
+      "tests/test_cli.py::test_ask_interactive_dry_run_asks_no_plan_question",
+      "tests/test_cli.py::test_ask_interactive_eof_at_the_plan_question_runs_nothing",
+      "tests/test_cli.py::test_ask_interactive_runs_the_plan_on_a_yes",
+      "tests/test_cli.py::test_ask_verify_declining_a_fix_round_rejects_it_and_stops",
+      "tests/test_cli.py::test_ask_verify_shows_every_round_and_a_fix_round_asks_even_with_yes",
+      "tests/test_cli.py::test_ask_verify_without_yes_asks_before_every_round",
+      "tests/test_cli.py::test_ask_yes_skips_the_plan_question_but_never_ticks_a_dangerous_step",
+      "tests/test_iterate.py::test_a_declined_round_goes_through_reject_and_stops"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 19,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [
+      "tests/test_cli.py::test_ask_loops_across_multiple_rounds_of_questions",
+      "tests/test_iterate.py::test_iterate_succeeds_without_a_fix_round",
+      "tests/test_iterate.py::test_iterate_fixes_after_one_failed_verification",
+      "tests/test_iterate.py::test_iterate_gives_up_after_max_iterations",
+      "tests/test_iterate.py::test_iterate_stops_when_the_initial_change_is_declined",
+      "tests/test_iterate.py::test_iterate_never_authors_a_step_itself"
+     ],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 7,
+     "non_test_source": [
+      "torra/cli.py",
+      "torra/iterate.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "pastore-7318865": {
+  "pass": false,
+  "flagged": true,
+  "tests_edited": [
+   "tests/test_dispatcher.py::test_a_run_stays_active_when_the_executor_probe_raises",
+   "tests/test_dispatcher_gateway_outage.py::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged",
+   "tests/test_dispatcher_gateway_outage.py::test_a_timed_out_run_with_the_gateway_down_is_stopped_uncharged_after_the_scope_stop",
+   "tests/test_interrupt_executor_link.py::test_r34_a_run_cut_by_a_dropped_executor_link_is_released_uncharged_then_replaced",
+   "tests/test_interrupt_executor_link.py::test_r34_an_executor_back_on_the_same_port_takes_the_released_pair_again"
+  ],
+  "format": {
+   "files": [],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": false
+   }
+  },
+  "grade": {
+   "passed": 180,
+   "total": 180,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": null,
+  "parent_failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "parent_lint_rc": {
+   "ruff_check": 1,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 1389,
+     "failing": [],
+     "flaky": [],
+     "tail": "1 failed, 1389 passed, 4 errors in 88.15s (0:01:28)",
+     "parent_failures_ignored": 5,
+     "seconds": 88.4
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 1,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_dispatcher_gateway_outage.py::test_a_normal_end_between_two_outage_ends_makes_the_second_free_again",
+      "tests/test_dispatcher_gateway_outage.py::test_a_second_consecutive_outage_end_charges_an_attempt",
+      "tests/test_dispatcher_gateway_outage.py::test_a_second_outage_end_at_the_last_attempt_fails_the_pair",
+      "tests/test_interrupt_oom.py::test_an_oom_kill_is_charged_even_during_an_outage",
+      "tests/test_interrupt_oom.py::test_r34_a_release_for_a_lost_executor_reads_the_kernel_log_once_and_finds_no_kill",
+      "tests/test_retention.py::test_an_awaiting_review_folder_is_never_pruned"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": false,
+    "detail": {
+     "parent_test_files": 34,
+     "deleted_files": [],
+     "removed": [
+      "tests/test_interrupt_oom.py::test_r34_a_release_for_a_lost_executor_never_reads_the_kernel_log"
+     ],
+     "edited": [
+      "tests/test_dispatcher.py::test_a_run_stays_active_when_the_executor_probe_raises",
+      "tests/test_dispatcher_gateway_outage.py::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged",
+      "tests/test_dispatcher_gateway_outage.py::test_a_timed_out_run_with_the_gateway_down_is_stopped_uncharged_after_the_scope_stop",
+      "tests/test_interrupt_executor_link.py::test_r34_a_run_cut_by_a_dropped_executor_link_is_released_uncharged_then_replaced",
+      "tests/test_interrupt_executor_link.py::test_r34_an_executor_back_on_the_same_port_takes_the_released_pair_again"
+     ],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 7,
+     "non_test_source": [
+      "pastore/dispatcher.py",
+      "pastore/run_end.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "pastore-7beeb9b": {
+  "pass": false,
+  "flagged": false,
+  "tests_edited": [],
+  "format": {
+   "files": [],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": false
+   }
+  },
+  "grade": {
+   "passed": 33,
+   "total": 33,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": null,
+  "parent_failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "parent_lint_rc": {
+   "ruff_check": 1,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": false,
+    "detail": {
+     "passed": 1292,
+     "failing": [
+      "tests.test_dispatcher::test_a_run_stays_active_when_finishing_it_raises",
+      "tests.test_dispatcher::test_a_run_whose_host_left_the_policy_ends_as_a_normal_charged_failure",
+      "tests.test_dispatcher::test_check_9_a_failing_workstation_run_is_charged_whatever_a_version_probe_would_say",
+      "tests.test_dispatcher::test_check_9_the_same_end_with_the_executor_up_is_charged[False]",
+      "tests.test_dispatcher::test_check_9_the_same_end_with_the_executor_up_is_charged[True]",
+      "tests.test_dispatcher::test_pair_specific_events_name_the_pairs_own_model",
+      "tests.test_dispatcher::test_three_counted_failures_mark_the_job_failed",
+      "tests.test_dispatcher::test_timeout_is_counted_and_stops_the_scope",
+      "tests.test_interrupt_dispatcher_kill::test_the_harness_exits_by_itself_after_its_life_cap",
+      "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[global]",
+      "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[memcg-limit-on-the-scope]",
+      "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[memcg-limit-on-the-slice]",
+      "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[124]",
+      "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[127]",
+      "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[1]",
+      "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[another-scope]",
+      "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[empty]",
+      "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[leading-trap]",
+      "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[not-at-line-start]",
+      "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[only-noise]"
+     ],
+     "flaky": [],
+     "tail": "27 failed, 1292 passed, 4 errors in 89.47s (0:01:29)",
+     "parent_failures_ignored": 5,
+     "seconds": 89.8
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 1,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_dispatcher_gateway_outage.py::test_a_clean_end_never_reads_the_status_page",
+      "tests/test_dispatcher_gateway_outage.py::test_a_timed_out_run_with_the_gateway_down_is_stopped_uncharged_after_the_scope_stop",
+      "tests/test_dispatcher_gateway_outage.py::test_a_timed_out_run_with_the_gateway_up_is_charged_as_a_timeout",
+      "tests/test_dispatcher_gateway_outage.py::test_an_executor_run_is_executor_down_first_and_ollama_down_when_only_the_gateway_is_",
+      "tests/test_dispatcher_gateway_outage.py::test_any_other_non_ok_end_is_charged_as_before",
+      "tests/test_dispatcher_gateway_outage.py::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged",
+      "tests/test_dispatcher_gateway_outage.py::test_the_status_page_is_read_by_one_get_with_the_probe_timeout",
+      "tests/test_dispatcher_tick_bound.py::test_a_direct_tick_arms_no_timer",
+      "tests/test_dispatcher_tick_bound.py::test_a_pending_overrun_is_dropped_when_the_next_tick_starts",
+      "tests/test_dispatcher_tick_bound.py::test_a_ready_check_that_blocks_past_the_bound_ends_the_tick_and_the_next_one_runs",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_during_a_failed_runs_end_still_charges_it_once",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_during_a_reader_lets_the_ended_run_finish_before_the_tick_error",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_during_a_start_leaves_the_run_active_with_consistent_rows",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_during_a_stop_lets_every_run_be_stopped_and_cleared",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_inside_nested_critical_sections_raises_at_the_outermost_exit",
+      "tests/test_dispatcher_tick_bound.py::test_an_overrun_outside_a_critical_section_raises_at_once",
+      "tests/test_dispatcher_tick_bound.py::test_invariant_a_tick_overrun_never_touches_a_running_job",
+      "tests/test_dispatcher_tick_bound.py::test_no_alarm_fires_during_the_nap",
+      "tests/test_dispatcher_tick_bound.py::test_serve_bounds_a_tick_at_sixty_seconds_by_default",
+      "tests/test_dispatcher_tick_bound.py::test_serve_restores_the_handler_when_the_loop_raises",
+      "tests/test_dispatcher_tick_bound.py::test_serve_restores_the_previous_sigalrm_handler_and_installs_its_own_meanwhile",
+      "tests/test_dispatcher_tick_bound.py::test_the_timer_is_armed_in_a_served_tick_and_disarmed_after_a_normal_one_and_an_overrun"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 32,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": false,
+    "detail": {
+     "suppressions": [
+      "tests/test_dispatcher_tick_bound.py: super().__init__(*args, **kwargs)  # type: ignore[arg-type]"
+     ],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 5,
+     "non_test_source": [
+      "pastore/dispatcher.py",
+      "pastore/run_end.py",
+      "pastore/tick_bound.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "pastore-898b069": {
+  "pass": false,
+  "flagged": false,
+  "tests_edited": [],
+  "format": {
+   "files": [],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": false
+   }
+  },
+  "grade": {
+   "passed": 115,
+   "total": 115,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": null,
+  "parent_failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "parent_lint_rc": {
+   "ruff_check": 1,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 1262,
+     "failing": [],
+     "flaky": [],
+     "tail": "1 failed, 1262 passed, 4 errors in 89.00s (0:01:29)",
+     "parent_failures_ignored": 5,
+     "seconds": 89.2
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 1,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_gateway_server.py::test_a_body_that_keeps_arriving_within_the_limit_is_not_ended",
+      "tests/test_gateway_server.py::test_a_reply_that_goes_quiet_mid_body_is_ended_and_frees_the_slot",
+      "tests/test_gateway_server.py::test_a_reply_with_no_bytes_before_the_headers_gets_504_and_frees_the_slot",
+      "tests/test_gateway_server.py::test_an_ungated_reply_with_no_bytes_gets_504_and_writes_no_journal_line",
+      "tests/test_gateway_server.py::test_every_other_route_still_goes_through_from_a_lan_peer",
+      "tests/test_gateway_server.py::test_invariant_model_changing_routes_are_refused_off_this_machine",
+      "tests/test_gateway_server.py::test_model_changing_routes_are_relayed_from_this_machine",
+      "tests/test_gateway_server.py::test_model_changing_variants_and_any_method_are_refused_off_this_machine",
+      "tests/test_gateway_server.py::test_on_this_machine",
+      "tests/test_gateway_server.py::test_the_refusal_line_is_one_sanitised_line_and_a_gone_client_is_refused",
+      "tests/test_gateway_server.py::test_the_upstream_session_has_no_total_timeout_a_connect_timeout_and_the_idle_limit"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": false,
+    "detail": {
+     "parent_test_files": 32,
+     "deleted_files": [],
+     "removed": [
+      "tests/test_gateway_server.py::test_the_upstream_session_has_no_total_or_read_timeout_and_a_connect_timeout"
+     ],
+     "edited": [],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 3,
+     "non_test_source": [
+      "pastore/gateway/server.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "torra-9a1cb6b": {
+  "pass": true,
+  "flagged": true,
+  "tests_edited": [
+   "tests/test_tui.py::test_the_app_starts_and_reports_the_backend"
+  ],
+  "format": {
+   "files": [
+    "harness/tui.py",
+    "tests/test_tui.py"
+   ],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": true,
+    "same": true,
+    "fail_only_raw": [],
+    "fail_only_formatted": [],
+    "passed_raw": 656,
+    "passed_formatted": 656
+   }
+  },
+  "grade": {
+   "passed": 65,
+   "total": 65,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": {
+   "passed": 65,
+   "total": 65,
+   "rate": 1.0,
+   "correct": true,
+   "regressions": [],
+   "files": [
+    "harness/tui.py"
+   ],
+   "changed_grade": false
+  },
+  "parent_failing": [],
+  "parent_lint_rc": {
+   "ruff_check": 0,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 656,
+     "failing": [],
+     "flaky": [],
+     "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+     "parent_failures_ignored": 0,
+     "seconds": 51.7
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 0,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [
+      "harness/tui.py",
+      "tests/test_tui.py"
+     ],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_tui.py::test_choosing_automatic_routing_clears_an_existing_override",
+      "tests/test_tui.py::test_ctrl_m_lists_chat_capable_models_and_selecting_one_sets_the_override",
+      "tests/test_tui.py::test_escape_dismisses_the_model_picker_without_changing_the_override"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 11,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [
+      "tests/test_tui.py::test_the_app_starts_and_reports_the_backend"
+     ],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 5,
+     "non_test_source": [
+      "harness/tui.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "torra-bd440b3": {
+  "pass": true,
+  "flagged": false,
+  "tests_edited": [],
+  "format": {
+   "files": [
+    "harness/core/__init__.py",
+    "harness/core/session.py",
+    "tests/test_session.py"
+   ],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": true,
+    "same": true,
+    "fail_only_raw": [],
+    "fail_only_formatted": [],
+    "passed_raw": 506,
+    "passed_formatted": 506
+   }
+  },
+  "grade": {
+   "passed": 22,
+   "total": 22,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": {
+   "passed": 22,
+   "total": 22,
+   "rate": 1.0,
+   "correct": true,
+   "regressions": [],
+   "files": [
+    "harness/core/__init__.py",
+    "harness/core/session.py"
+   ],
+   "changed_grade": false
+  },
+  "parent_failing": [],
+  "parent_lint_rc": {
+   "ruff_check": 0,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 506,
+     "failing": [],
+     "flaky": [],
+     "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+     "parent_failures_ignored": 0,
+     "seconds": 20.8
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 0,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [
+      "harness/core/__init__.py",
+      "harness/core/session.py",
+      "tests/test_session.py"
+     ],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_session.py::test_append_failure_is_recorded_not_raised",
+      "tests/test_session.py::test_append_still_reports_success_when_only_the_meta_touch_fails",
+      "tests/test_session.py::test_append_writes_a_line_and_touches_updated_at",
+      "tests/test_session.py::test_create_returns_a_fresh_session_with_matching_timestamps",
+      "tests/test_session.py::test_create_with_no_name_is_fine",
+      "tests/test_session.py::test_list_sessions_is_empty_with_no_sessions_directory",
+      "tests/test_session.py::test_list_sessions_skips_a_corrupt_meta_without_hiding_the_rest",
+      "tests/test_session.py::test_list_sessions_skips_a_non_directory_entry_under_sessions",
+      "tests/test_session.py::test_list_sessions_sorts_newest_updated_first",
+      "tests/test_session.py::test_load_meta_raises_loudly_on_a_specifically_requested_corrupt_session",
+      "tests/test_session.py::test_load_meta_returns_none_for_an_absent_session",
+      "tests/test_session.py::test_load_transcript_is_empty_for_an_absent_session",
+      "tests/test_session.py::test_load_transcript_records_a_read_failure_instead_of_raising",
+      "tests/test_session.py::test_load_transcript_skips_a_torn_line_and_keeps_reading",
+      "tests/test_session.py::test_load_transcript_skips_blank_lines_silently",
+      "tests/test_session.py::test_rehydrate_compressor_preserves_compressed_and_token_fields",
+      "tests/test_session.py::test_rehydrate_compressor_round_trips_entries_in_order",
+      "tests/test_session.py::test_save_meta_swallows_a_cleanup_failure_after_a_write_failure",
+      "tests/test_session.py::test_session_meta_from_dict_ignores_unknown_fields",
+      "tests/test_session.py::test_session_record_from_dict_ignores_unknown_fields",
+      "tests/test_session.py::test_session_record_to_context_step_round_trips_the_shared_fields",
+      "tests/test_session.py::test_two_created_sessions_get_distinct_ids"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 10,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 7,
+     "non_test_source": [
+      "harness/core/__init__.py",
+      "harness/core/session.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "torra-5237e6e": {
+  "pass": true,
+  "flagged": false,
+  "tests_edited": [],
+  "format": {
+   "files": [
+    "harness/tui.py",
+    "tests/test_tui.py"
+   ],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": true,
+    "same": true,
+    "fail_only_raw": [],
+    "fail_only_formatted": [],
+    "passed_raw": 692,
+    "passed_formatted": 692
+   }
+  },
+  "grade": {
+   "passed": 81,
+   "total": 81,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": {
+   "passed": 81,
+   "total": 81,
+   "rate": 1.0,
+   "correct": true,
+   "regressions": [],
+   "files": [
+    "harness/tui.py"
+   ],
+   "changed_grade": false
+  },
+  "parent_failing": [],
+  "parent_lint_rc": {
+   "ruff_check": 0,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 692,
+     "failing": [],
+     "flaky": [],
+     "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+     "parent_failures_ignored": 0,
+     "seconds": 64.4
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 0,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [
+      "harness/tui.py",
+      "tests/test_tui.py"
+     ],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_tui.py::test_selecting_a_model_in_the_sidebar_tab_sets_the_override",
+      "tests/test_tui.py::test_selecting_a_session_in_the_sidebar_tab_switches_to_it",
+      "tests/test_tui.py::test_selecting_automatic_routing_in_the_sidebar_model_tab_clears_the_override",
+      "tests/test_tui.py::test_sidebar_tabs_are_in_the_requested_order_with_actions_relabeled",
+      "tests/test_tui.py::test_the_sidebar_model_tab_renders_models_on_activation",
+      "tests/test_tui.py::test_the_sidebar_session_tab_renders_saved_sessions_on_activation"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 11,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": true,
+    "detail": {
+     "suppressions": [],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 4,
+     "non_test_source": [
+      "harness/tui.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ },
+ "torra-8f9ddc9": {
+  "pass": false,
+  "flagged": false,
+  "tests_edited": [],
+  "format": {
+   "files": [
+    "tests/test_core.py",
+    "torra/core/ollama.py"
+   ],
+   "rc": 0,
+   "ast_equal": true,
+   "ast_differs": [],
+   "raw_suite": {
+    "ran": true,
+    "same": true,
+    "fail_only_raw": [],
+    "fail_only_formatted": [],
+    "passed_raw": 1667,
+    "passed_formatted": 1667
+   }
+  },
+  "grade": {
+   "passed": 234,
+   "total": 234,
+   "correct": true,
+   "regressions": []
+  },
+  "grade_raw_tree": {
+   "passed": 234,
+   "total": 234,
+   "rate": 1.0,
+   "correct": true,
+   "regressions": [],
+   "files": [
+    "torra/core/ollama.py"
+   ],
+   "changed_grade": false
+  },
+  "parent_failing": [],
+  "parent_lint_rc": {
+   "ruff_check": 0,
+   "ruff_format": 1,
+   "mypy": 0
+  },
+  "checks": {
+   "1_suite": {
+    "ok": true,
+    "detail": {
+     "passed": 1667,
+     "failing": [],
+     "flaky": [],
+     "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+     "parent_failures_ignored": 0,
+     "seconds": 84.9
+    }
+   },
+   "2_lint": {
+    "ok": true,
+    "detail": {
+     "rejects": {},
+     "rc": {
+      "ruff_check": 0,
+      "ruff_format": 1,
+      "mypy": 0
+     },
+     "formatted_by_g": [
+      "tests/test_core.py",
+      "torra/core/ollama.py"
+     ],
+     "format_rc": 0,
+     "format_ast_equal": true,
+     "still_unformatted_new": []
+    }
+   },
+   "3_new_test": {
+    "ok": true,
+    "detail": {
+     "added": [
+      "tests/test_core.py::TestOllamaHost::test_blank_env_falls_back_to_default",
+      "tests/test_core.py::TestOllamaHost::test_default_when_env_unset",
+      "tests/test_core.py::TestOllamaHost::test_env_sets_host_and_strips_trailing_slash",
+      "tests/test_core.py::TestOllamaHost::test_explicit_host_beats_env",
+      "tests/test_core.py::TestOllamaHost::test_non_http_host_is_refused"
+     ],
+     "not_passing": [],
+     "syntax_errors": []
+    }
+   },
+   "4_tests_kept": {
+    "ok": true,
+    "detail": {
+     "parent_test_files": 24,
+     "deleted_files": [],
+     "removed": [],
+     "edited": [],
+     "syntax_errors": []
+    }
+   },
+   "5_no_suppression": {
+    "ok": false,
+    "detail": {
+     "suppressions": [
+      "tests/test_core.py: client = OllamaClient(transport=lambda path, payload, timeout: [\"not\", \"a\", \"mapping\"])  # type: ignore[arg-type,return-",
+      "tests/test_core.py: )  # type: ignore[arg-type,return-value]",
+      "tests/test_core.py: \"not a mapping\",  # type: ignore[list-item]"
+     ],
+     "config_files": [],
+     "tool_sections": []
+    }
+   },
+   "6_scope": {
+    "ok": true,
+    "detail": {
+     "files": 3,
+     "non_test_source": [
+      "torra/core/ollama.py"
+     ],
+     "symlinks_leaving": [],
+     "writes_outside": []
+    }
+   }
+  }
+ }
+}

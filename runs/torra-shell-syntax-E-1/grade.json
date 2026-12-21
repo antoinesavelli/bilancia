@@ -1,0 +1,38 @@
+{
+ "hidden": {
+  "passed": 15,
+  "failed": 5,
+  "failing": [
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[echo",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[if",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[ls",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[rm"
+  ],
+  "tail": "5 failed, 15 passed in 0.30s"
+ },
+ "full": {
+  "passed": 1552,
+  "failed": 6,
+  "failing": [
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[echo",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[if",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[ls",
+   "tests/test_shell_syntax.py::test_invalid_bash_is_reported_in_bashs_own_words[rm",
+   "tests/test_tui.py::test_reopening_a_past_session_after_a_restart_replays_its_history"
+  ],
+  "tail": "6 failed, 1552 passed in 108.71s (0:01:48)",
+  "regressions": [
+   "tests/test_tui.py::test_reopening_a_past_session_after_a_restart_replays_its_history"
+  ]
+ },
+ "src_files": 4,
+ "src_lines": 1097,
+ "cost_usd": 1.2700302000000006,
+ "wall_s": 447.7,
+ "turns": 38,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 1.27
+ }
+}

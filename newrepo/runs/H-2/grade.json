@@ -1,0 +1,121 @@
+{
+ "hidden": {
+  "passed": 100,
+  "total": 100,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "tail": "100 passed in 2.69s",
+  "seconds": 2.9,
+  "load": [
+   16.61,
+   19.97,
+   19.06
+  ]
+ },
+ "own_suite": {
+  "pytest": {
+   "rc": 0,
+   "tail": "391 passed in 3.03s"
+  },
+  "ruff": {
+   "rc": 0,
+   "tail": "All checks passed!"
+  }
+ },
+ "status": [],
+ "commits": [
+  "f96183bb45cf8984cbaace222a1c918a5a9e4d8a\tlogq developer\tAdd the command line",
+  "7cd512850637a23ccf8189dc24aa2db76b0f6c3b\tlogq developer\tAdd settings from flags, environment and config file",
+  "136e7165f69624b629b348f96ccf7b3602a9cda3\tlogq developer\tAdd table, CSV and JSON rendering",
+  "b6623a6cebd758432fe41979d621c6818daafff2\tlogq developer\tAdd aggregates, percentiles and grouping",
+  "d54416244313e9c1e3bf4861a2019438849e2674\tlogq developer\tAdd input line parsing for JSON lines and CLF",
+  "7d4b1517643821020ce7da1150dc5c850a72d70d\tlogq developer\tAdd the filter expression compiler",
+  "3e1da501c85f6f2cde404594774e63ef51aa2392\tlogq developer\tIgnore caches and the virtual environment",
+  "5b5d6d0782b5a264e12200e9510f1e4417c99927\tlogq developer\tAdd field paths and value kinds"
+ ],
+ "cost_usd": 2.3341836,
+ "wall_s": 5177.2,
+ "turns": 31,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "6cc25cf4-36cd-46e9-8efe-cf44b1d59dba",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 3420,
+   "outputTokens": 48164,
+   "cacheReadInputTokens": 2210278,
+   "cacheCreationInputTokens": 114396,
+   "webSearchRequests": 0,
+   "costUSD": 2.3341836,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10953,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 114396,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 323,
+  "run_h": 1.072,
+  "wait_h": 0.043,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 20,
+    "run_s": 162.459,
+    "wait_s": 0.06400000000000002
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 137,
+    "run_s": 3163.23,
+    "wait_s": 52.818000000000026
+   },
+   "gemma4:12b": {
+    "requests": 36,
+    "run_s": 142.763,
+    "wait_s": 82.30999999999997
+   },
+   "granite4.1:8b": {
+    "requests": 4,
+    "run_s": 19.157000000000004,
+    "wait_s": 10.47
+   },
+   "laguna-xs-2.1:q4_K_M-64k": {
+    "requests": 126,
+    "run_s": 370.726,
+    "wait_s": 9.426000000000052
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "3723958",
+   "3730803",
+   "3733036",
+   "3734167",
+   "3735871",
+   "3768926",
+   "3805273",
+   "3808237",
+   "3821957",
+   "3824975",
+   "3843700",
+   "3845385",
+   "3895432",
+   "3919036",
+   "3920856",
+   "3931563",
+   "3933296",
+   "3936744",
+   "3966889",
+   "3992325"
+  ]
+ }
+}

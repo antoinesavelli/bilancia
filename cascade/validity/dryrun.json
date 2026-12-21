@@ -1,0 +1,29 @@
+{
+ "task": "torra-f974a03",
+ "empty": {
+  "passed": 84,
+  "total": 96,
+  "rate": 0.875,
+  "all_pass": false,
+  "correct": false,
+  "regressions": [],
+  "flaky": []
+ },
+ "reference_files": [
+  "GRADE_TO_A_PLAN.md",
+  "HANDOFF.md",
+  "README.md",
+  "torra/cli.py",
+  "torra/iterate.py"
+ ],
+ "reference": {
+  "passed": 96,
+  "total": 96,
+  "rate": 1.0,
+  "all_pass": true,
+  "correct": true,
+  "regressions": [],
+  "flaky": []
+ },
+ "ok": true
+}

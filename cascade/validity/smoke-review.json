@@ -1,0 +1,42 @@
+{
+ "t": "2026-12-20T03:46:47-0500",
+ "mask_probe": [
+  "cascade",
+  "---",
+  ".smoke",
+  "home",
+  "---",
+  ".claude",
+  ".config",
+  "home.json",
+  "---",
+  "repo",
+  "---",
+  "pastore: 0",
+  "torra: 0",
+  "pruvera: 0",
+  "ascolta: 0",
+  "claude: 0",
+  "tmp: 0"
+ ],
+ "mask_rc": 0,
+ "mask_stderr": "",
+ "review": {
+  "verdict": "ACCEPT",
+  "reason": null,
+  "malformed": false,
+  "first_line": "ACCEPT",
+  "cost_usd": 0.0412956,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "rc": 0,
+  "is_error": false,
+  "session_id": "5cbecb7e-a1c3-4a85-b6d7-8754e196bb5e",
+  "wall_s": 1.9,
+  "tool_uses": 0,
+  "transcript": "<repos>/bilancia/cascade/home/CS/.claude/projects/-tmp/5cbecb7e-a1c3-4a85-b6d7-8754e196bb5e.jsonl",
+  "num_turns": 1
+ },
+ "ok": true
+}

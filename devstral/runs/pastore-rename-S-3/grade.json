@@ -1,0 +1,57 @@
+{
+ "checks": [
+  true,
+  true
+ ],
+ "hidden": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.13s",
+  "new_failing": []
+ },
+ "full": {
+  "passed": 183,
+  "failed": 1,
+  "failing": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "1 failed, 183 passed in 20.14s",
+  "regressions": []
+ },
+ "ref_match": [
+  24,
+  26
+ ],
+ "files": 29,
+ "lines": 266,
+ "cost_usd": 0.4541592,
+ "wall_s": 68.0,
+ "turns": 13,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 4801,
+   "cacheReadInputTokens": 471176,
+   "cacheCreationInputTokens": 32975,
+   "costUSD": 0.4541592
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 12,
+  "opencode": 0,
+  "agent": 0,
+  "other": 0
+ },
+ "local_tokens": {},
+ "gpu": {
+  "requests": 0,
+  "run_s": 0,
+  "wait_s": 0
+ }
+}

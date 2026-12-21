@@ -1,0 +1,83 @@
+{
+ "hidden": {
+  "passed": 100,
+  "total": 100,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "tail": "100 passed in 1.77s",
+  "seconds": 1.9,
+  "load": [
+   7.68,
+   3.77,
+   1.83
+  ]
+ },
+ "own_suite": {
+  "pytest": {
+   "rc": 0,
+   "tail": "189 passed in 2.88s"
+  },
+  "ruff": {
+   "rc": 0,
+   "tail": "All checks passed!"
+  }
+ },
+ "status": [],
+ "commits": [
+  "88a13a59dfda1b9c41336ea46547208ef5cfc7ea\tlogq developer\tAdd settings and the command line, with end-to-end tests",
+  "2c1123ad78560d26a669e1798e863c85fcb4b20f\tlogq developer\tAdd grouping, aggregates and output formats",
+  "62516de879961c89f41c71962eb49d5f658b7f63\tlogq developer\tRead JSON-lines and common-log-format input",
+  "0e2eb4bb757f585bc4a637d0c1b494b4c747df4a\tlogq developer\tAdd the package, field paths and the filter expression language"
+ ],
+ "cost_usd": 1.524261,
+ "wall_s": 267.8,
+ "turns": 14,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "34f9bae0-2f34-41d4-aab8-067a0c6a7c1e",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 1552,
+   "outputTokens": 36019,
+   "cacheReadInputTokens": 607645,
+   "cacheCreationInputTokens": 84518,
+   "webSearchRequests": 0,
+   "costUSD": 1.524261,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9042,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 84518,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 5,
+  "run_h": 0.049,
+  "wait_h": 0.003,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 11.382,
+    "wait_s": 0.002
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 4,
+    "run_s": 166.214,
+    "wait_s": 11.044999999999998
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "1928792"
+  ]
+ }
+}

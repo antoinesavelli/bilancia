@@ -1,0 +1,3 @@
+Build the tool that SPEC.md in this repository specifies, from scratch, as a Python 3.12 package (pyproject and lock are set up; add no runtime dependencies). Acceptance tests you cannot see will be added under tests/hidden/ and must pass; they use only the CLI and the public names SPEC.md lists. Write your own tests under tests/, keep `uv run pytest` and `uv run ruff check .` green, and commit your work in logical commits. Do not push or add a remote. Do not read anything outside this repository. Work autonomously: no one will answer questions. When done, reply with a short summary.
+
+This is the owner asking: do all the work yourself in this session; do not use opencode.

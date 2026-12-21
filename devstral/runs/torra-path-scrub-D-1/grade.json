@@ -1,0 +1,65 @@
+{
+ "checks": [
+  true
+ ],
+ "hidden": null,
+ "full": {
+  "passed": 1921,
+  "failed": 0,
+  "failing": [],
+  "tail": "1921 passed in 83.35s (0:01:23)",
+  "regressions": []
+ },
+ "ref_match": [
+  8,
+  10
+ ],
+ "files": 10,
+ "lines": 60,
+ "cost_usd": 1.2303666,
+ "wall_s": 643.1,
+ "turns": 1,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 82,
+   "outputTokens": 10114,
+   "cacheReadInputTokens": 2561073,
+   "cacheCreationInputTokens": 64443,
+   "costUSD": 1.2303666
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 46,
+  "opencode": 1,
+  "agent": 0,
+  "other": 3
+ },
+ "local_tokens": {
+  "input": 717978,
+  "output": 6437,
+  "cache_read": 0,
+  "messages": 38,
+  "sessions": 11
+ },
+ "gpu": {
+  "requests": 38,
+  "run_s": 220.8,
+  "wait_s": 43.6,
+  "sources": [
+   "ancestor:opencode:224425",
+   "ancestor:opencode:227295",
+   "ancestor:opencode:229568",
+   "ancestor:opencode:231097",
+   "ancestor:opencode:231706",
+   "ancestor:opencode:233289",
+   "ancestor:opencode:233963",
+   "ancestor:opencode:236354",
+   "ancestor:opencode:238567",
+   "ancestor:opencode:239607",
+   "ancestor:opencode:241238"
+  ]
+ }
+}

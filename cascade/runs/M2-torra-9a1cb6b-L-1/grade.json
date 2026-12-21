@@ -1,0 +1,76 @@
+{
+ "hidden": {
+  "passed": 63,
+  "total": 65,
+  "rate": 0.9692,
+  "all_pass": false,
+  "failing": [
+   "tests.test_tui::test_ctrl_m_lists_chat_capable_models_and_selecting_one_sets_the_override",
+   "tests.test_tui::test_the_app_starts_and_reports_the_backend"
+  ],
+  "regressions": [],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 65.0,
+  "load": [
+   18.66,
+   22.63,
+   28.64
+  ]
+ },
+ "correct": false,
+ "raw_tree": {
+  "passed": 63,
+  "total": 65,
+  "rate": 0.9692,
+  "correct": false,
+  "regressions": [],
+  "files": [
+   "harness/tui.py",
+   "tests/test_model_picker.py"
+  ],
+  "changed_grade": false
+ },
+ "status": [
+  " M harness/tui.py",
+  "?? tests/test_model_picker.py"
+ ],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 1109.6,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 60,
+  "run_h": 0.286,
+  "wait_h": 0.001,
+  "by_model": {
+   "granite4.1:8b": {
+    "requests": 1,
+    "run_s": 2.478,
+    "wait_s": 0.006
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 59,
+    "run_s": 1026.395,
+    "wait_s": 2.0949999999999918
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "2231311"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

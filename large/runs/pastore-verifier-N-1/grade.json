@@ -1,0 +1,52 @@
+{
+ "hidden": {
+  "passed": 135,
+  "failed": 9,
+  "failing": [
+   "tests/test_checks.py::test_multiarch_package_lines_must_all_match_the_module",
+   "tests/test_cli.py::test_add_keeps_the_policy_file_mode",
+   "tests/test_cli.py::test_contract_refuses_while_the_dispatcher_holds_the_lock",
+   "tests/test_cli.py::test_run_now_needs_a_contract_pass_and_a_pending_job",
+   "tests/test_contract.py::test_contract_fails_a_job_that_never_reaches_the_fake",
+   "tests/test_dispatcher.py::test_a_job_that_cannot_start_is_a_counted_failure",
+   "tests/test_dispatcher.py::test_guarded_tick_records_an_error_and_keeps_the_loop_alive",
+   "tests/test_dispatcher.py::test_run_now_never_restarts_a_done_job_and_a_blocked_one_is_recorded",
+   "tests/test_dispatcher.py::test_serve_recovers_drops_stale_requests_and_stops_on_request"
+  ],
+  "tail": "9 failed, 135 passed in 18.42s"
+ },
+ "full": {
+  "passed": 172,
+  "failed": 10,
+  "failing": [
+   "tests/test_checks.py::test_multiarch_package_lines_must_all_match_the_module",
+   "tests/test_cli.py::test_add_keeps_the_policy_file_mode",
+   "tests/test_cli.py::test_contract_refuses_while_the_dispatcher_holds_the_lock",
+   "tests/test_cli.py::test_run_now_needs_a_contract_pass_and_a_pending_job",
+   "tests/test_contract.py::test_contract_fails_a_job_that_never_reaches_the_fake",
+   "tests/test_dispatcher.py::test_a_job_that_cannot_start_is_a_counted_failure",
+   "tests/test_dispatcher.py::test_guarded_tick_records_an_error_and_keeps_the_loop_alive",
+   "tests/test_dispatcher.py::test_run_now_never_restarts_a_done_job_and_a_blocked_one_is_recorded",
+   "tests/test_dispatcher.py::test_serve_recovers_drops_stale_requests_and_stops_on_request",
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "10 failed, 172 passed in 20.02s",
+  "regressions": []
+ },
+ "src_files": 8,
+ "src_lines": 318,
+ "cost_usd": 2.179277800000001,
+ "wall_s": 378.9,
+ "turns": 30,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 2.179
+ },
+ "target_passed": 17,
+ "target_total": 26,
+ "hidden_cc": [
+  126,
+  135
+ ]
+}

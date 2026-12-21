@@ -1,0 +1,99 @@
+{
+ "task": "pastore-7beeb9b",
+ "t": "2026-12-18T11:30:58-0500",
+ "hidden_files": [
+  "tests/test_dispatcher_gateway_outage.py",
+  "tests/test_dispatcher_tick_bound.py"
+ ],
+ "reference": [
+  {
+   "passed": 33,
+   "failing": [],
+   "tail": "33 passed in 6.66s",
+   "seconds": 7.4,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 14.05,
+   "load": [
+    33.92,
+    37.07,
+    34.0
+   ]
+  },
+  {
+   "passed": 33,
+   "failing": [],
+   "tail": "33 passed in 6.10s",
+   "seconds": 6.6,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 14.39,
+   "load": [
+    33.72,
+    36.89,
+    33.99
+   ]
+  },
+  {
+   "passed": 33,
+   "failing": [],
+   "tail": "33 passed in 6.16s",
+   "seconds": 6.5,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 14.99,
+   "load": [
+    33.68,
+    36.76,
+    33.98
+   ]
+  }
+ ],
+ "full_suite": {
+  "seconds": 102.3,
+  "passed": 1292,
+  "failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_dispatcher::test_a_run_stays_active_when_finishing_it_raises",
+   "tests.test_dispatcher::test_a_run_whose_host_left_the_policy_ends_as_a_normal_charged_failure",
+   "tests.test_dispatcher::test_check_9_a_failing_workstation_run_is_charged_whatever_a_version_probe_would_say",
+   "tests.test_dispatcher::test_check_9_the_same_end_with_the_executor_up_is_charged[False]",
+   "tests.test_dispatcher::test_check_9_the_same_end_with_the_executor_up_is_charged[True]",
+   "tests.test_dispatcher::test_pair_specific_events_name_the_pairs_own_model",
+   "tests.test_dispatcher::test_three_counted_failures_mark_the_job_failed",
+   "tests.test_dispatcher::test_timeout_is_counted_and_stops_the_scope",
+   "tests.test_interrupt_dispatcher_kill::test_the_harness_exits_by_itself_after_its_life_cap",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[global]",
+   "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[memcg-limit-on-the-scope]",
+   "tests.test_interrupt_oom::test_r34_a_job_the_oom_killer_took_is_failed_oom_and_charged[memcg-limit-on-the-slice]",
+   "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[124]",
+   "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[127]",
+   "tests.test_interrupt_oom::test_r34_a_kernel_log_that_cannot_be_read_is_a_plain_failure[1]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[another-scope]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[empty]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[leading-trap]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[not-at-line-start]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[only-noise]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[prefix-trap]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[scope-only-in-oom_memcg]",
+   "tests.test_interrupt_oom::test_r34_a_sigkill_without_an_oom_line_for_its_scope_is_a_plain_failure[trailing-trap]",
+   "tests.test_interrupt_oom::test_r34_a_timeout_never_reads_the_kernel_log",
+   "tests.test_interrupt_oom::test_r34_each_run_is_matched_to_its_own_scope",
+   "tests.test_interrupt_oom::test_r34_the_third_oom_kill_marks_the_job_failed",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "tail": "27 failed, 1292 passed, 4 errors in 101.07s (0:01:41)"
+ },
+ "parent": {
+  "passed": 0,
+  "of": 33,
+  "tail": "2 errors in 0.15s"
+ },
+ "checks": {
+  "reference_passes_3x": true,
+  "one_rep_under_other_workload_load": true,
+  "parent_fails_one": true,
+  "full_suite_under_5_min": true
+ },
+ "valid": true
+}

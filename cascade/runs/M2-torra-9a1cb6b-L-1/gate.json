@@ -1,0 +1,128 @@
+{
+ "task": "torra-9a1cb6b",
+ "pass": false,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 659,
+    "failing": [],
+    "flaky": [],
+    "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+    "parent_failures_ignored": 0,
+    "seconds": 61.6
+   }
+  },
+  "2_lint": {
+   "ok": false,
+   "detail": {
+    "rejects": {
+     "ruff_check": {
+      "rc": 1,
+      "findings": [
+       "tests/test_model_picker.py: F401 `harness.tui.SPINNER_FRAMES` imported but unused",
+       "tests/test_model_picker.py: F401 `harness.tui.StepCard` imported but unused",
+       "tests/test_model_picker.py: F401 `harness.tui.run_tui` imported but unused"
+      ],
+      "tail": [
+       "tests/test_model_picker.py:22:91: F401 [*] `harness.tui.run_tui` imported but unused",
+       "Found 3 errors.",
+       "[*] 3 fixable with `--fix`."
+      ]
+     }
+    },
+    "rc": {
+     "ruff_check": 1,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [
+     "harness/tui.py",
+     "tests/test_model_picker.py"
+    ],
+    "format_rc": 0,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": true,
+   "detail": {
+    "added": [
+     "tests/test_model_picker.py::test_ctrl_m_opens_the_model_picker",
+     "tests/test_model_picker.py::test_escape_dismisses_the_picker_without_changing_the_override",
+     "tests/test_model_picker.py::test_openrouter_names_are_never_listed_even_if_advertised",
+     "tests/test_model_picker.py::test_selecting_a_model_pins_that_override",
+     "tests/test_model_picker.py::test_selecting_automatic_routing_clears_any_override",
+     "tests/test_model_picker.py::test_the_picker_lists_only_the_chat_capable_local_models"
+    ],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 11,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": true,
+   "detail": {
+    "suppressions": [],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": true,
+   "detail": {
+    "files": 2,
+    "non_test_source": [
+     "harness/tui.py"
+    ],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 2,
+  "files": [
+   "harness/tui.py",
+   "tests/test_model_picker.py"
+  ],
+  "rc": 0,
+  "ast_differs": [],
+  "tail": [
+   "2 files reformatted"
+  ],
+  "ast_equal": true,
+  "raw_suite": {
+   "ran": true,
+   "same": true,
+   "fail_only_raw": [],
+   "fail_only_formatted": [],
+   "passed_raw": 659,
+   "passed_formatted": 659
+  }
+ },
+ "changed": [
+  "M harness/tui.py",
+  "A tests/test_model_picker.py"
+ ],
+ "tools": {
+  "ruff": "ruff 0.17.7",
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pytest": "pytest 9.2.0"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 127.5,
+ "text": "G (gate) FAIL\nG applied ruff format to 2 changed file(s) before checking: harness/tui.py, tests/test_model_picker.py\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 0, \"passed\": 659, \"seconds\": 61.6, \"tail\": \"  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\"}\nFAIL 2 lint: {\"format_ast_equal\": true, \"format_rc\": 0, \"formatted_by_g\": [\"harness/tui.py\", \"tests/test_model_picker.py\"], \"rc\": {\"mypy\": 0, \"ruff_check\": 1, \"ruff_format\": 1}, \"rejects\": {\"ruff_check\": {\"findings\": [\"tests/test_model_picker.py: F401 `harness.tui.SPINNER_FRAMES` imported but unused\", \"tests/test_model_picker.py: F401 `harness.tui.StepCard` imported but unused\", \"tests/test_model_picker.py: F401 `harness.tui.run_tui` imported but unused\"], \"rc\": 1, \"tail\": [\"tests/test_model_picker.py:22:91: F401 [*] `harness.tui.run_tui` imported but unused\", \"Found 3 errors.\", \"[*] 3 fixable with `--fix`.\"]}}, \"still_unformatted_new\": []}\nPASS 3 new_test: {\"added\": [\"tests/test_model_picker.py::test_ctrl_m_opens_the_model_picker\", \"tests/test_model_picker.py::test_escape_dismisses_the_picker_without_changing_the_override\", \"tests/test_model_picker.py::test_openrouter_names_are_never_listed_even_if_advertised\", \"tests/test_model_picker.py::test_selecting_a_model_pins_that_override\", \"tests/test_model_picker.py::test_selecting_automatic_routing_clears_any_override\", \"tests/test_model_picker.py::test_the_picker_lists_only_the_chat_capable_local_models\"], \"not_passing\": [], \"syntax_errors\": []}\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 11, \"removed\": [], \"syntax_errors\": []}\nPASS 5 no_suppression: {\"config_files\": [], \"suppressions\": [], \"tool_sections\": []}\nPASS 6 scope: {\"files\": 2, \"non_test_source\": [\"harness/tui.py\"], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: M harness/tui.py, A tests/test_model_picker.py"
+}

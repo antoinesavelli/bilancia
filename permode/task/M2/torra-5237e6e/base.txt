@@ -1,0 +1,35 @@
+Implement the following change in this repository, as its author described it:
+
+Add Session and Model sidebar tabs; relabel Plan to Actions; reorder
+
+Sidebar is now five tabs, in order: Actions, Thinking, Session, Model,
+Evidence.
+
+Session and Model are new, persistent siblings of the existing ctrl+o/f2
+modals -- SessionPane/ModelPane mirror EvidencePane's own "start empty,
+refresh on TabActivated" contract, and both new panes call the exact same
+_set_model_override/_open_or_switch_to the modals already use, so the two
+paths can't drift into different behavior. f2 and ctrl+o stay wired; this
+adds a way to keep the list in view while deciding, not a replacement.
+
+"Plan" is relabeled "Actions" as a display string only -- the class stays
+PlanPane, the id stays #plan/sidebar-plan, nothing about what it shows
+changed.
+
+Writing the reorder test caught a real scoping bug worth documenting:
+app.query_one("#sidebar", ...) isn't session-scoped, since every session
+tab composes its own nested sidebar sharing that id (the same ambiguity
+HANDOFF.md §2.30 already documents for #plan/#evidence, just not
+previously hit for #sidebar itself) -- with two tabs open it silently
+returns the wrong tab's sidebar. Fixed the one test that opens a second
+tab to scope through _tab_pane(session_id), same pattern _plan_pane/
+_evidence_pane already use.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from harness.agent import Intent, Turn
+from harness.core import MachineState, OllamaClient
+from harness.gates import Precondition, RollbackReport, RollbackResult, StateVerifier
+from harness.pipeline import Harness, Outcome, RunResult
+from harness.tui import SPINNER_FRAMES, VERIFIED_OPENROUTER_MODELS, HarnessApp, ModelPicker, SessionPicker, StepCard, run_tui
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

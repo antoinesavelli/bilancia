@@ -1,0 +1,133 @@
+{
+ "hidden": {
+  "passed": 100,
+  "total": 100,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "tail": "100 passed in 1.74s",
+  "seconds": 1.9,
+  "load": [
+   5.57,
+   7.48,
+   8.06
+  ]
+ },
+ "own_suite": {
+  "pytest": {
+   "rc": 0,
+   "tail": "377 passed in 1.86s"
+  },
+  "ruff": {
+   "rc": 0,
+   "tail": "All checks passed!"
+  }
+ },
+ "status": [],
+ "commits": [
+  "87bb901ffa241bdab930f522a9ebd88bc88f8a55\tlogq developer\tHandle very long integer sums and deeply nested filters",
+  "fe8069408d299942173c7c4015e5498780003ee6\tlogq developer\tAdd the command line",
+  "9ff608668e2fe2491709558b2275b0edd5bbf2d8\tlogq developer\tSort the imports of the parser tests",
+  "8eeb4b21d6c1ce02912937728c3bb880caaec655\tlogq developer\tLoad settings from flags, environment and config file",
+  "d36dbc798cf7c86e556e3e60d640bc17dfcdfd62\tlogq developer\tRender rows as table, CSV or JSON lines",
+  "b0c91b2eaec416204ae93c4e696debcbc58cb7ea\tlogq developer\tGroup records and compute aggregates",
+  "edbecb71d98328b849dbb395f9ec879e72f5bce1\tlogq developer\tCompile --where expressions into predicates",
+  "220cde1d61c3e30e0d78409f74b9c8304053e23e\tlogq developer\tParse JSON-lines and common-log-format input",
+  "34ba5c638b71a74854a9e4dfc70512a60b1a3920\tlogq developer\tIgnore caches and tidy the sort-key test",
+  "d8a9a42e0a6acb7ef8ef817ef931faf08c737c1c\tlogq developer\tAdd package skeleton and JSON value helpers"
+ ],
+ "cost_usd": 2.6723136,
+ "wall_s": 4838.5,
+ "turns": 36,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "cdb193aa-463e-4edf-b525-01ffc244a5e0",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 3112,
+   "outputTokens": 53663,
+   "cacheReadInputTokens": 2412508,
+   "cacheCreationInputTokens": 138013,
+   "webSearchRequests": 0,
+   "costUSD": 2.6723136,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 12336,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 138013,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 265,
+  "run_h": 1.19,
+  "wait_h": 0.049,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 26,
+    "run_s": 161.26799999999997,
+    "wait_s": 14.369000000000007
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 141,
+    "run_s": 3816.5440000000017,
+    "wait_s": 45.37199999999993
+   },
+   "granite4.1:8b": {
+    "requests": 13,
+    "run_s": 33.168,
+    "wait_s": 29.201000000000008
+   },
+   "gemma4:12b": {
+    "requests": 45,
+    "run_s": 165.50400000000002,
+    "wait_s": 53.853999999999964
+   },
+   "laguna-xs-2.1:q4_K_M-64k": {
+    "requests": 39,
+    "run_s": 92.615,
+    "wait_s": 26.54200000000003
+   },
+   "gpt-oss:20b-64k": {
+    "requests": 1,
+    "run_s": 13.664,
+    "wait_s": 8.634
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "1928792",
+   "1946480",
+   "1947855",
+   "1952058",
+   "1953283",
+   "1954752",
+   "1986648",
+   "1988667",
+   "2039384",
+   "2067932",
+   "2122292",
+   "2232768",
+   "2235882",
+   "2238736",
+   "2240606",
+   "2242798",
+   "2244451",
+   "2246131",
+   "2247979",
+   "2249269",
+   "2284833",
+   "2286766",
+   "2289155",
+   "2291369",
+   "2294762"
+  ]
+ }
+}

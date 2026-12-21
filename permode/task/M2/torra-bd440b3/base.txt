@@ -1,0 +1,39 @@
+Implement the following change in this repository, as its author described it:
+
+Add SessionStore: persisted per-conversation chat history (phase 1/4)
+
+First step toward multi-tab sessions in the TUI (plan approved this
+session): a new harness/core/session.py providing durable storage for
+one conversation's transcript, independent of Agent/tui.py so it's
+fully testable in isolation before either gets touched.
+
+SessionMeta (identity, timestamps) uses ResumePoint's atomic
+temp-file-then-rename pattern. SessionRecord (one persisted ContextStep
+per JSONL line) uses TaskLogger's append-only pattern -- open "a",
+write, flush, tolerate a torn line on read without losing the rest of
+the transcript. Both *.from_dict() filter to known dataclass fields,
+the same forward-compatible pattern TaskRecord.from_dict already uses,
+so a schema_version field is a diagnostic breadcrumb, not the actual
+compatibility mechanism.
+
+Two deliberate error-handling asymmetries, worth noting since they're
+easy to get backwards: list_sessions() skips a corrupt session rather
+than failing the whole listing (one bad session must not hide every
+other one), but load_meta() on a specifically-requested session_id
+raises loudly (opening one conversation with silently-wrong metadata
+is worse than saying so) -- list_sessions() catches that raise itself.
+append()'s return value reports only whether the transcript write
+succeeded; a failure refreshing meta.json's updated_at afterward is
+logged but doesn't flip an already-durable append to a reported
+failure.
+
+100% coverage on the new module, 22 new tests, full suite at 506.
+Nothing in harness/agent.py or harness/tui.py changed yet -- next
+phase wires Agent.on_context_change into this.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from harness.core import HarnessError
+from harness.core.context import ContextCompressor
+from harness.core.session import SessionMeta, SessionRecord, SessionStore
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

@@ -1,0 +1,64 @@
+{
+ "hidden": {
+  "passed": 105,
+  "failed": 19,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_huge_tree_stops_counting_at_the_limit",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_redirect_target_is_listed",
+   "tests/test_preview.py::test_a_remote_step_has_no_local_preview",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_a_symlink_inside_a_directory_is_not_followed_so_a_loop_ends",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_declared_touches_are_listed_too_and_not_twice",
+   "tests/test_preview.py::test_every_path_the_step_names_is_listed_with_its_description",
+   "tests/test_preview.py::test_the_destination_of_a_copy_is_listed_so_an_overwrite_shows",
+   "tests/test_preview.py::test_the_plan_card_shows_the_preview",
+   "tests/test_preview.py::test_the_preview_is_looked_up_once_when_first_asked",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks",
+   "tests/test_preview.py::test_what_cannot_be_known_is_left_out",
+   "tests/test_tui.py::test_step_output_streams_live_and_survives_after_completion"
+  ],
+  "tail": "19 failed, 105 passed in 120.59s (0:02:00)"
+ },
+ "full": {
+  "passed": 1612,
+  "failed": 18,
+  "failing": [
+   "tests/test_preview.py::test_a_directory_is_described_by_what_is_in_it",
+   "tests/test_preview.py::test_a_failing_lookup_does_not_break_the_prompt",
+   "tests/test_preview.py::test_a_huge_tree_stops_counting_at_the_limit",
+   "tests/test_preview.py::test_a_long_list_is_cut_and_says_how_many_are_missing",
+   "tests/test_preview.py::test_a_redirect_target_is_listed",
+   "tests/test_preview.py::test_a_remote_step_has_no_local_preview",
+   "tests/test_preview.py::test_a_slow_walk_stops_at_the_time_limit",
+   "tests/test_preview.py::test_a_step_that_needs_a_tick_carries_a_preview",
+   "tests/test_preview.py::test_a_symlink_inside_a_directory_is_not_followed_so_a_loop_ends",
+   "tests/test_preview.py::test_an_empty_directory",
+   "tests/test_preview.py::test_an_unreadable_folder_is_reported_not_raised",
+   "tests/test_preview.py::test_declared_touches_are_listed_too_and_not_twice",
+   "tests/test_preview.py::test_every_path_the_step_names_is_listed_with_its_description",
+   "tests/test_preview.py::test_the_destination_of_a_copy_is_listed_so_an_overwrite_shows",
+   "tests/test_preview.py::test_the_plan_card_shows_the_preview",
+   "tests/test_preview.py::test_the_preview_is_looked_up_once_when_first_asked",
+   "tests/test_preview.py::test_the_tick_prompt_shows_what_the_step_will_act_on_before_it_asks",
+   "tests/test_preview.py::test_what_cannot_be_known_is_left_out"
+  ],
+  "tail": "18 failed, 1612 passed in 126.07s (0:02:06)",
+  "regressions": []
+ },
+ "src_files": 11,
+ "src_lines": 1263,
+ "cost_usd": 3.0913954500000003,
+ "wall_s": 903.0,
+ "turns": 23,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 3.091
+ }
+}

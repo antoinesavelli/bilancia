@@ -1,0 +1,29 @@
+{
+ "run": "M2-torra-9a1cb6b-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode agents other than tested-edit: ['compaction']"
+ ],
+ "review": [
+  "hidden test name seen before grading: ['test_escape_dismisses_the_model_picker_without_changing_the_override in opencode_db']"
+ ],
+ "sessions": {
+  "ses_d67e976f2ffeZwxUJ8rFj5l1z3": [
+   "compaction",
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [],
+ "leaks": [
+  "test_escape_dismisses_the_model_picker_without_changing_the_override in opencode_db"
+ ],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

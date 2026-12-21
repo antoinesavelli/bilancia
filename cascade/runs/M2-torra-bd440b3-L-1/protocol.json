@@ -1,0 +1,25 @@
+{
+ "run": "M2-torra-bd440b3-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode agents other than tested-edit: ['compaction']"
+ ],
+ "review": [],
+ "sessions": {
+  "ses_d67ccd237ffeqrPHbdMrx3ri1i": [
+   "compaction",
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

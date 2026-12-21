@@ -1,0 +1,51 @@
+{
+ "hidden": {
+  "passed": 323,
+  "failed": 12,
+  "failing": [
+   "tests/test_agent.py::test_reset_clears_read_memory_too",
+   "tests/test_core.py::TestContextCompressor::test_remove_drops_the_named_entry_and_no_other",
+   "tests/test_core.py::TestContextCompressor::test_remove_of_an_id_that_is_not_there_is_a_harmless_no_op",
+   "tests/test_read_memory.py::test_remember_adds_content_tagged_by_path",
+   "tests/test_read_memory.py::test_remember_calls_on_change_like_context_add_already_does",
+   "tests/test_read_memory.py::test_remember_caps_long_content",
+   "tests/test_read_memory.py::test_remember_step_reads_is_a_noop_with_no_plan_at_all",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_failed_steps_output",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_step_that_never_ran",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_step_with_no_reads_declared",
+   "tests/test_read_memory.py::test_remember_swallows_a_context_budget_error_instead_of_raising",
+   "tests/test_read_memory.py::test_reset_clears_tracked_paths"
+  ],
+  "tail": "12 failed, 323 passed in 3.47s"
+ },
+ "full": {
+  "passed": 705,
+  "failed": 12,
+  "failing": [
+   "tests/test_agent.py::test_reset_clears_read_memory_too",
+   "tests/test_core.py::TestContextCompressor::test_remove_drops_the_named_entry_and_no_other",
+   "tests/test_core.py::TestContextCompressor::test_remove_of_an_id_that_is_not_there_is_a_harmless_no_op",
+   "tests/test_read_memory.py::test_remember_adds_content_tagged_by_path",
+   "tests/test_read_memory.py::test_remember_calls_on_change_like_context_add_already_does",
+   "tests/test_read_memory.py::test_remember_caps_long_content",
+   "tests/test_read_memory.py::test_remember_step_reads_is_a_noop_with_no_plan_at_all",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_failed_steps_output",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_step_that_never_ran",
+   "tests/test_read_memory.py::test_remember_step_reads_skips_a_step_with_no_reads_declared",
+   "tests/test_read_memory.py::test_remember_swallows_a_context_budget_error_instead_of_raising",
+   "tests/test_read_memory.py::test_reset_clears_tracked_paths"
+  ],
+  "tail": "12 failed, 705 passed in 65.83s (0:01:05)",
+  "regressions": []
+ },
+ "src_files": 8,
+ "src_lines": 1219,
+ "cost_usd": 1.4818121999999998,
+ "wall_s": 359.9,
+ "turns": 31,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 1.482
+ }
+}

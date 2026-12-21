@@ -1,0 +1,37 @@
+{
+ "hidden": {
+  "passed": 0,
+  "failed": 2,
+  "failing": [
+   "tests/test_hosts.py",
+   "tests/test_placement.py"
+  ],
+  "tail": "2 errors in 0.32s"
+ },
+ "full": {
+  "passed": 0,
+  "failed": 2,
+  "failing": [
+   "tests/test_hosts.py",
+   "tests/test_placement.py"
+  ],
+  "tail": "2 errors in 0.31s",
+  "regressions": []
+ },
+ "src_files": 11,
+ "src_lines": 693,
+ "cost_usd": 3.306641599999999,
+ "wall_s": 606.8,
+ "turns": 44,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 3.307
+ },
+ "target_passed": 48,
+ "target_total": 514,
+ "hidden_cc": [
+  230,
+  757
+ ]
+}

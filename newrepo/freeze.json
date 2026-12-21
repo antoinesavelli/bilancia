@@ -1,0 +1,16 @@
+{
+ "t": "2026-12-17T02:04:20-0500",
+ "sha256": {
+  "SPEC.md": "f1dc8e98f67c1bff557a41c5ded1e1eb2485b020b7d8e194c0118e0523ab33ce",
+  "task/hidden/": "dd8647d06f387d711b955ce7109ea2d65f5c61a2a1a44e05712a6d87dd1ec68f",
+  "task/ref/": "1d53706cd209955135f7b1bd2315d8d689b9fa603b741d460d0dc8c5ce95dfe3",
+  "prompts/C.txt": "596980729a09bafdba28d114fed6a7e0c0bebb6b4c80b190e1ae7bf996f2b781",
+  "prompts/H.txt": "8e5ec56ff728a4a830f3f0c436230e0d431a48e2d9e877e80bc45c5e356be433",
+  "home/NR/.claude/CLAUDE.md": "c267a35164d59cf36132f9cd2964b2376733e21fa23218e7892faf1b50466253",
+  "task/starter/": "5ea6bf12d51a8924fe511d0635d580ef9a4b45f1c7046e13c29976684faa9849",
+  "task/stub/": "4ae7db0548418d97355534ad30ef64e8d1a78ea73bcf4b15e5927b91e6078285",
+  "task/mutants/": "f10192d717f2650da1e19dfffd389c436fac51fd5ec42028b54c2516e826fda9",
+  "validity/reference-ids.json": "14b07322b6d9ced02eb6648b94992f4cd837d1459aeaa135e5f3d8b645687f3c"
+ },
+ "tree_hash": "sha256 over sorted (relative path, NUL, bytes, NUL), __pycache__ excluded"
+}

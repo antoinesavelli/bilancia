@@ -1,0 +1,22 @@
+{
+ "run": "M2-pastore-7318865-L-1",
+ "arm": "L",
+ "status": "PASS",
+ "reasons": [],
+ "review": [],
+ "sessions": {
+  "ses_d6a8347d6ffes6KZcFoqEer72b": [
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

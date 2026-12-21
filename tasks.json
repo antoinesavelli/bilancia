@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pastore-retention",
+    "repo": "<storage>/corsu/pastore",
+    "commit": "9da0beb",
+    "hidden_tests": [
+      "tests/test_retention.py"
+    ],
+    "drop_paragraphs": [],
+    "setup": "awk '/^watch:/{s=1;next} /^[a-z_]+:/{s=0} !s' <storage>/corsu/pastore/policy.yaml > policy.yaml",
+    "known_failures": [
+      "tests/test_gateway_attribution.py::test_executor_peer_is_excluded_from_reins",
+      "tests/test_gateway_attribution.py::test_corsu_by_cwd_under_the_corsu_tree",
+      "tests/test_gateway_attribution.py::test_corsu_by_exe_under_the_corsu_tree",
+      "tests/test_gateway_attribution.py::test_a_deleted_suffix_is_stripped_from_exe_and_cwd",
+      "tests/test_policy.py::test_repo_policy_loads_and_round_trips_byte_for_byte"
+    ]
+  },
+  {
+    "id": "torra-path-warnings",
+    "repo": "<storage>/corsu/torra",
+    "commit": "467defc",
+    "hidden_tests": [
+      "tests/test_path_warnings.py"
+    ],
+    "drop_paragraphs": [
+      "Tests were written first"
+    ],
+    "known_failures": []
+  },
+  {
+    "id": "torra-shell-syntax",
+    "repo": "<storage>/corsu/torra",
+    "commit": "954edf6",
+    "hidden_tests": [
+      "tests/test_shell_syntax.py"
+    ],
+    "drop_paragraphs": [
+      "Tests were written first",
+      "Suite:",
+      "Tests:"
+    ],
+    "known_failures": []
+  },
+  {
+    "id": "torra-preview",
+    "repo": "<storage>/corsu/torra",
+    "commit": "7097548",
+    "hidden_tests": [
+      "tests/test_preview.py",
+      "tests/test_tui.py"
+    ],
+    "drop_paragraphs": [
+      "Tests were written first",
+      "Suite:",
+      "Tests:"
+    ],
+    "known_failures": []
+  },
+  {
+    "id": "torra-read-memory",
+    "repo": "<storage>/corsu/torra",
+    "commit": "a55c404",
+    "hidden_tests": [
+      "tests/test_agent.py",
+      "tests/test_core.py",
+      "tests/test_pipeline.py",
+      "tests/test_read_memory.py"
+    ],
+    "drop_paragraphs": [
+      "Tests were written first",
+      "Suite:",
+      "Tests:"
+    ],
+    "known_failures": []
+  },
+  {
+    "id": "pruvera-retention",
+    "repo": "<storage>/corsu/pruvera",
+    "commit": "63012d7",
+    "hidden_tests": [
+      "tests/test_decisions.py",
+      "tests/test_doctor.py",
+      "tests/test_retention.py",
+      "tests/test_runner.py",
+      "tests/test_scratch_guard.py"
+    ],
+    "drop_paragraphs": [
+      "Tests were written first",
+      "Suite:",
+      "Tests:"
+    ],
+    "known_failures": []
+  }
+]

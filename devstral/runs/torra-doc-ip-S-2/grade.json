@@ -1,0 +1,47 @@
+{
+ "checks": [
+  true,
+  true
+ ],
+ "hidden": null,
+ "full": {
+  "passed": 1915,
+  "failed": 0,
+  "failing": [],
+  "tail": "1915 passed in 84.18s (0:01:24)",
+  "regressions": []
+ },
+ "ref_match": [
+  3,
+  5
+ ],
+ "files": 6,
+ "lines": 1061,
+ "cost_usd": 0.3607886,
+ "wall_s": 113.5,
+ "turns": 7,
+ "is_error": false,
+ "rc": 0,
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2598,
+   "cacheReadInputTokens": 243103,
+   "cacheCreationInputTokens": 32519,
+   "costUSD": 0.3607886
+  }
+ },
+ "tools": {
+  "edit": 0,
+  "bash": 12,
+  "opencode": 0,
+  "agent": 0,
+  "other": 0
+ },
+ "local_tokens": {},
+ "gpu": {
+  "requests": 0,
+  "run_s": 0,
+  "wait_s": 0
+ }
+}

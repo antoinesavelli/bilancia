@@ -1,0 +1,301 @@
+{
+ "t": "2026-12-19T10:38:53-0500",
+ "reference": [
+  {
+   "passed": 100,
+   "collected": 100,
+   "failing": [],
+   "load": [
+    4.45,
+    2.26,
+    1.26
+   ],
+   "seconds": 2.4
+  },
+  {
+   "passed": 100,
+   "collected": 100,
+   "failing": [],
+   "load": [
+    4.26,
+    2.26,
+    1.26
+   ],
+   "seconds": 2.3
+  },
+  {
+   "passed": 100,
+   "collected": 100,
+   "failing": [],
+   "load": [
+    4.26,
+    2.26,
+    1.26
+   ],
+   "seconds": 2.3
+  }
+ ],
+ "stub": {
+  "passed": 0,
+  "collected": 100,
+  "cli_rc": 70,
+  "cli_stdout": ""
+ },
+ "mutants": [
+  {
+   "id": "01-reverse-file-order",
+   "section": "2.2",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_input::test_auto_detection_is_per_input"
+   ]
+  },
+  {
+   "id": "02-keep-carriage-return",
+   "section": "3.1",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_input::test_crlf_and_no_final_newline"
+   ]
+  },
+  {
+   "id": "03-dash-bytes-zero",
+   "section": "3.3",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_input::test_parse_clf_line_fields"
+   ]
+  },
+  {
+   "id": "04-no-detection",
+   "section": "3.4",
+   "failed_tests": 5,
+   "first_failures": [
+    "test_examples::test_example_11_3",
+    "test_examples::test_example_11_5",
+    "test_input::test_clf_record_on_the_command_line"
+   ]
+  },
+  {
+   "id": "05-warning-text",
+   "section": "3.5",
+   "failed_tests": 9,
+   "first_failures": [
+    "test_examples::test_example_11_1",
+    "test_examples::test_example_11_2",
+    "test_examples::test_example_11_4"
+   ]
+  },
+  {
+   "id": "06-top-level-fields-only",
+   "section": "4",
+   "failed_tests": 4,
+   "first_failures": [
+    "test_aggregate::test_group_by_several_fields",
+    "test_examples::test_example_11_2",
+    "test_expr::test_evaluation[null-missing-paths]"
+   ]
+  },
+  {
+   "id": "07-tab-escape",
+   "section": "5.1",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_expr::test_string_literals_and_escapes"
+   ]
+  },
+  {
+   "id": "08-trailing-tokens-ignored",
+   "section": "5.2",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_expr::test_errors[chained]"
+   ]
+  },
+  {
+   "id": "09-bool-equals-number",
+   "section": "5.3",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_expr::test_evaluation[kinds-never-equal]"
+   ]
+  },
+  {
+   "id": "10-end-column",
+   "section": "5.4",
+   "failed_tests": 2,
+   "first_failures": [
+    "test_examples::test_example_11_6",
+    "test_expr::test_where_error_on_the_command_line"
+   ]
+  },
+  {
+   "id": "11-percentile-floor",
+   "section": "6.2",
+   "failed_tests": 3,
+   "first_failures": [
+    "test_aggregate::test_percentiles_on_the_command_line",
+    "test_aggregate::test_percentile_function[rank-rounds-up]",
+    "test_examples::test_example_11_4"
+   ]
+  },
+  {
+   "id": "12-groups-sorted",
+   "section": "6.3",
+   "failed_tests": 2,
+   "first_failures": [
+    "test_aggregate::test_group_by_alone_counts_in_first_appearance_order",
+    "test_aggregate::test_group_equality"
+   ]
+  },
+  {
+   "id": "13-desc-unstable",
+   "section": "7.3",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_rows::test_sort_keeps_input_order_of_equal_values[desc]"
+   ]
+  },
+  {
+   "id": "14-no-right-align",
+   "section": "8.2",
+   "failed_tests": 3,
+   "first_failures": [
+    "test_examples::test_example_11_1",
+    "test_examples::test_example_11_3",
+    "test_render::test_table_alignment_and_widths"
+   ]
+  },
+  {
+   "id": "15-env-beats-flag",
+   "section": "9.1",
+   "failed_tests": 1,
+   "first_failures": [
+    "test_settings::test_precedence[flag-wins]"
+   ]
+  }
+ ],
+ "traceability": {
+  "sections": [
+   "1",
+   "2",
+   "2.1",
+   "2.2",
+   "2.3",
+   "3",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5",
+   "4",
+   "5",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "6",
+   "6.1",
+   "6.2",
+   "6.3",
+   "7",
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "8",
+   "8.1",
+   "8.2",
+   "8.3",
+   "8.4",
+   "9",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "10",
+   "11",
+   "11.1",
+   "11.2",
+   "11.3",
+   "11.4",
+   "11.5",
+   "11.6",
+   "12"
+  ],
+  "sections_with_must": [
+   "1",
+   "2.1",
+   "2.2",
+   "2.3",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5",
+   "4",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "6.1",
+   "6.2",
+   "6.3",
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "8.1",
+   "8.2",
+   "8.4",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "10"
+  ],
+  "uncited_tests": [],
+  "citations_to_missing_sections": [],
+  "must_sections_without_tests": [],
+  "tests_per_section": {
+   "1": 1,
+   "10": 6,
+   "11.1": 1,
+   "11.2": 1,
+   "11.3": 1,
+   "11.4": 1,
+   "11.5": 1,
+   "11.6": 1,
+   "2.1": 1,
+   "2.2": 4,
+   "2.3": 3,
+   "3.1": 4,
+   "3.2": 1,
+   "3.3": 3,
+   "3.4": 4,
+   "3.5": 3,
+   "4": 2,
+   "5": 1,
+   "5.1": 1,
+   "5.2": 1,
+   "5.3": 1,
+   "5.4": 2,
+   "6.1": 2,
+   "6.2": 5,
+   "6.3": 5,
+   "7.1": 2,
+   "7.2": 1,
+   "7.3": 4,
+   "7.4": 2,
+   "8.1": 1,
+   "8.2": 3,
+   "8.3": 2,
+   "8.4": 3,
+   "9.1": 2,
+   "9.2": 5,
+   "9.3": 7,
+   "9.4": 1
+  },
+  "ok": true
+ }
+}

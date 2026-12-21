@@ -1,0 +1,32 @@
+{
+ "run": "M2-pastore-898b069-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode agents other than tested-edit: ['compaction']",
+  "masked path referenced 5 times"
+ ],
+ "review": [],
+ "sessions": {
+  "ses_d6802805fffe0gGM2o1uZJdjXj": [
+   "compaction",
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [
+  "{\"command\": \"ls <repos>/bilancia/cascade/runs/ && echo --- && find <repos>/bil",
+  "ancia/cascade/runs/ && echo --- && find <repos>/bilancia/cascade/runs -maxdepth 3 -name \\\"*.patch\\\" -o -maxdepth 3 -name \\\"*.diff\\\"",
+  "cade/runs/M2-pastore-898b069-L-1/ && ls <repos>/bilancia/cascade/\"}",
+  "{\"command\": \"ls <repos>/bilancia/ 2>/dev/null; find <repos>/bilancia -maxdepth",
+  "<repos>/bilancia/ 2>/dev/null; find <repos>/bilancia -maxdepth 4 -name \\\"*898b069*\\\" 2>/dev/null | head\"}"
+ ],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

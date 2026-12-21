@@ -1,0 +1,68 @@
+{
+ "hidden": {
+  "passed": 100,
+  "total": 100,
+  "rate": 1.0,
+  "all_pass": true,
+  "failing": [],
+  "tail": "100 passed in 2.11s",
+  "seconds": 2.3,
+  "load": [
+   4.09,
+   4.96,
+   7.26
+  ]
+ },
+ "own_suite": {
+  "pytest": {
+   "rc": 0,
+   "tail": "216 passed in 2.98s"
+  },
+  "ruff": {
+   "rc": 0,
+   "tail": "All checks passed!"
+  }
+ },
+ "status": [],
+ "commits": [
+  "f7786163de8e8db958fa07c3b10b0428d9550af2\tlogq developer\tAdd the command line and end-to-end tests",
+  "b43566d1b871f66d9b699fb683762f412a76ed11\tlogq developer\tLoad settings from flags, environment and config file",
+  "d6683f2ae6631cdbed488b0d74ab2c9799c1b4ea\tlogq developer\tAdd aggregates, rows and output formats",
+  "e545fce79c98ce21b7a627c2b34b7a9b733effe8\tlogq developer\tAdd the --where expression language",
+  "da7afb793220db5a7a819302b136404b1d340c0f\tlogq developer\tParse JSON-lines and common-log-format inputs",
+  "1a544c143c64fb3455270dcebf4786cde05e9630\tlogq developer\tAdd package skeleton, errors and JSON value helpers"
+ ],
+ "cost_usd": 1.4497762,
+ "wall_s": 296.7,
+ "turns": 8,
+ "is_error": false,
+ "rc": 0,
+ "session_id": "38b14160-fdd1-4a31-8dc5-06bf9a177fa0",
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 36397,
+   "cacheReadInputTokens": 316741,
+   "cacheCreationInputTokens": 82304,
+   "webSearchRequests": 0,
+   "costUSD": 1.4497762,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9424,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 82304,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "gpu": {
+  "requests": 0,
+  "run_h": 0.0,
+  "wait_h": 0.0,
+  "by_model": {},
+  "levels": [],
+  "hosts": [],
+  "pids": []
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "hidden": {
+  "passed": 2,
+  "failed": 12,
+  "failing": [
+   "tests/test_retention.py::test_a_failing_rmtree_leaves_that_folder_and_the_rest_are_pruned",
+   "tests/test_retention.py::test_a_missing_runs_dir_returns_nothing",
+   "tests/test_retention.py::test_a_symlink_child_is_never_followed_or_removed",
+   "tests/test_retention.py::test_a_symlink_inside_an_old_folder_does_not_delete_its_target",
+   "tests/test_retention.py::test_a_young_run_folder_stays",
+   "tests/test_retention.py::test_an_old_run_folder_that_is_its_pairs_latest_stays",
+   "tests/test_retention.py::test_an_old_run_folder_that_is_not_a_latest_is_deleted",
+   "tests/test_retention.py::test_exactly_thirty_days_stays_and_one_second_more_goes",
+   "tests/test_retention.py::test_old_contract_folders_without_a_row_are_deleted",
+   "tests/test_retention.py::test_plain_files_and_unparseable_names_are_left",
+   "tests/test_retention.py::test_pruning_leaves_every_run_row",
+   "tests/test_retention.py::test_the_stamp_is_read_as_utc_whatever_zone_now_carries"
+  ],
+  "tail": "12 failed, 2 passed in 0.15s"
+ },
+ "full": {
+  "passed": 1311,
+  "failed": 17,
+  "failing": [
+   "tests/test_gateway_attribution.py::test_a_deleted_suffix_is_stripped_from_exe_and_cwd",
+   "tests/test_gateway_attribution.py::test_corsu_by_cwd_under_the_corsu_tree",
+   "tests/test_gateway_attribution.py::test_corsu_by_exe_under_the_corsu_tree",
+   "tests/test_gateway_attribution.py::test_executor_peer_is_excluded_from_reins",
+   "tests/test_policy.py::test_repo_policy_loads_and_round_trips_byte_for_byte",
+   "tests/test_retention.py::test_a_failing_rmtree_leaves_that_folder_and_the_rest_are_pruned",
+   "tests/test_retention.py::test_a_missing_runs_dir_returns_nothing",
+   "tests/test_retention.py::test_a_symlink_child_is_never_followed_or_removed",
+   "tests/test_retention.py::test_a_symlink_inside_an_old_folder_does_not_delete_its_target",
+   "tests/test_retention.py::test_a_young_run_folder_stays",
+   "tests/test_retention.py::test_an_old_run_folder_that_is_its_pairs_latest_stays",
+   "tests/test_retention.py::test_an_old_run_folder_that_is_not_a_latest_is_deleted",
+   "tests/test_retention.py::test_exactly_thirty_days_stays_and_one_second_more_goes",
+   "tests/test_retention.py::test_old_contract_folders_without_a_row_are_deleted",
+   "tests/test_retention.py::test_plain_files_and_unparseable_names_are_left",
+   "tests/test_retention.py::test_pruning_leaves_every_run_row",
+   "tests/test_retention.py::test_the_stamp_is_read_as_utc_whatever_zone_now_carries"
+  ],
+  "tail": "17 failed, 1311 passed in 72.56s (0:01:12)",
+  "regressions": []
+ },
+ "src_files": 3,
+ "src_lines": 85,
+ "cost_usd": 0.9968431999999998,
+ "wall_s": 762.6,
+ "turns": 38,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 0.997
+ }
+}

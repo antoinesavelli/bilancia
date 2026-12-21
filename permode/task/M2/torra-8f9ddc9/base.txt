@@ -1,0 +1,15 @@
+Implement the following change in this repository, as its author described it:
+
+feat(ollama): TORRA_OLLAMA_HOST selects a remote Ollama
+
+OllamaClient host: explicit arg, else TORRA_OLLAMA_HOST, else localhost:11434.
+Non-http(s) values are refused. Only model calls follow it; the ollama ps /
+GPU probe and the restart-ollama suggestion still act on the local machine.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from torra.core import ConflictDetector, ConflictKind, ContextCompressor, MachineState, ModelBackend, OllamaClient, OllamaError, OllamaStatus, OpenRouterClient, build_ssh_runner, observe_executor, observe_machine, resolve_executor_config
+from torra.core.conflict import Conflict
+from torra.core.machine import OLLAMA_MAX_LOADED_MODELS_PROBE, OLLAMA_MODELS_DIR_PROBE, Accelerator, _parse_size_mb, _scan_knowledge_dir, detect_accelerator
+from torra.core.tasks import ContextBudgetError, TaskSpec, TaskSpecError, TorraError, shell, shell_output_sink
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

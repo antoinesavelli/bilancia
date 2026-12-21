@@ -1,0 +1,8 @@
+M2-pastore-7318865-D-1           REVIEW correct=True  pass 100% $1.28 15.8 min GPU 0.137 h (out 12047, cw 103626, cr 1041134, turns 3, oc calls 2)
+M2-pastore-7318865-N-1           PASS   correct=True  pass 100% $1.01 3.6 min GPU 0.000 h (out 10180, cw 90757, cr 388789, turns 15, oc calls 0)
+M2-torra-f974a03-D-1             PASS   correct=False pass 99% $1.01 15.5 min GPU 0.137 h (out 12005, cw 85020, cr 431448, turns 12, oc calls 1)
+M2-torra-f974a03-N-1             PASS   correct=False pass 99% $0.95 4.7 min GPU 0.000 h (out 11917, cw 83996, cr 205666, turns 9, oc calls 0)
+stop rule: not applicable, valid pairs only for ['torra-f974a03'] (of ['torra-f974a03', 'pastore-7318865'])
+pilot over 1 valid pairs: N $0.95 (0/1 correct), D $1.01 (0/1 correct); D/N cost 1.06
+  D summed cost >= 1.25x N: False; D 0/2 where N 2/2: False
+verdict: pilot incomplete

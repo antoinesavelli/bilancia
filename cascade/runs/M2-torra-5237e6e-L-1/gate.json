@@ -1,0 +1,118 @@
+{
+ "task": "torra-5237e6e",
+ "pass": true,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 694,
+    "failing": [],
+    "flaky": [],
+    "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+    "parent_failures_ignored": 0,
+    "seconds": 66.3
+   }
+  },
+  "2_lint": {
+   "ok": true,
+   "detail": {
+    "rejects": {},
+    "rc": {
+     "ruff_check": 0,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [
+     "harness/tui.py",
+     "tests/test_tui_sidebar_panes.py"
+    ],
+    "format_rc": 0,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": true,
+   "detail": {
+    "added": [
+     "tests/test_tui_sidebar_panes.py::test_model_tab_lists_routing_and_chat_capable_models",
+     "tests/test_tui_sidebar_panes.py::test_model_tab_marks_current_model",
+     "tests/test_tui_sidebar_panes.py::test_selecting_a_model_sets_the_override",
+     "tests/test_tui_sidebar_panes.py::test_selecting_a_saved_session_reopens_in_new_tab",
+     "tests/test_tui_sidebar_panes.py::test_selecting_an_already_open_session_switches_without_duplicating",
+     "tests/test_tui_sidebar_panes.py::test_selecting_automatic_routing_clears_the_override",
+     "tests/test_tui_sidebar_panes.py::test_session_tab_lists_saved_sessions",
+     "tests/test_tui_sidebar_panes.py::test_sidebar_shows_five_tabs_in_order"
+    ],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 11,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": true,
+   "detail": {
+    "suppressions": [],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": true,
+   "detail": {
+    "files": 4,
+    "non_test_source": [
+     "harness/tui.py"
+    ],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 2,
+  "files": [
+   "harness/tui.py",
+   "tests/test_tui_sidebar_panes.py"
+  ],
+  "rc": 0,
+  "ast_differs": [],
+  "tail": [
+   "2 files reformatted"
+  ],
+  "ast_equal": true,
+  "raw_suite": {
+   "ran": true,
+   "same": true,
+   "fail_only_raw": [],
+   "fail_only_formatted": [],
+   "passed_raw": 694,
+   "passed_formatted": 694
+  }
+ },
+ "changed": [
+  "M HANDOFF.md",
+  "M harness/tui.py",
+  "M tests/README.md",
+  "A tests/test_tui_sidebar_panes.py"
+ ],
+ "tools": {
+  "ruff": "ruff 0.17.7",
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pytest": "pytest 9.2.0"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 136.7,
+ "text": "G (gate) PASS\nG applied ruff format to 2 changed file(s) before checking: harness/tui.py, tests/test_tui_sidebar_panes.py\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 0, \"passed\": 694, \"seconds\": 66.3, \"tail\": \"  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\"}\nPASS 2 lint: {\"format_ast_equal\": true, \"format_rc\": 0, \"formatted_by_g\": [\"harness/tui.py\", \"tests/test_tui_sidebar_panes.py\"], \"rc\": {\"mypy\": 0, \"ruff_check\": 0, \"ruff_format\": 1}, \"rejects\": {}, \"still_unformatted_new\": []}\nPASS 3 new_test: {\"added\": [\"tests/test_tui_sidebar_panes.py::test_model_tab_lists_routing_and_chat_capable_models\", \"tests/test_tui_sidebar_panes.py::test_model_tab_marks_current_model\", \"tests/test_tui_sidebar_panes.py::test_selecting_a_model_sets_the_override\", \"tests/test_tui_sidebar_panes.py::test_selecting_a_saved_session_reopens_in_new_tab\", \"tests/test_tui_sidebar_panes.py::test_selecting_an_already_open_session_switches_without_duplicating\", \"tests/test_tui_sidebar_panes.py::test_selecting_automatic_routing_clears_the_override\", \"tests/test_tui_sidebar_panes.py::test_session_tab_lists_saved_sessions\", \"tests/test_tui_sidebar_panes.py::test_sidebar_shows_five_tabs_in_order\"], \"not_passing\": [], \"syntax_errors\": []}\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 11, \"removed\": [], \"syntax_errors\": []}\nPASS 5 no_suppression: {\"config_files\": [], \"suppressions\": [], \"tool_sections\": []}\nPASS 6 scope: {\"files\": 4, \"non_test_source\": [\"harness/tui.py\"], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: M HANDOFF.md, M harness/tui.py, M tests/README.md, A tests/test_tui_sidebar_panes.py"
+}

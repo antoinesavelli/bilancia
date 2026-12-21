@@ -1,0 +1,30 @@
+{
+ "run": "M2-torra-f974a03-D-1",
+ "mode": "M2",
+ "arm": "D",
+ "transcript": "<repos>/bilancia/home/PM/.claude/projects/-<repos>-bilancia-permode-runs-M2-torra-f974a03-D-1-repo/3e2e0635-0106-47dc-96f9-35193aef31ef.jsonl",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "agent_calls": 0,
+ "opencode_calls": [
+  "tested-edit"
+ ],
+ "opencode_sessions": 1,
+ "masked_reads": [],
+ "takeover_named": true,
+ "leaks": [],
+ "opencode_starts": [
+  "; opencode agent list 2>/dev/null | grep -i tested",
+  "timeout 900 opencode run --agent tested-edit --dir \"$PWD\" --fo"
+ ],
+ "opencode_source_lines": 223,
+ "opus_source_lines": 0,
+ "opencode_share": 1.0,
+ "opencode_steps_by_agent": {
+  "tested-edit": 43
+ },
+ "status": "PASS",
+ "reasons": [],
+ "review": []
+}

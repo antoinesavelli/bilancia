@@ -1,0 +1,37 @@
+[
+ {
+  "id": "pastore-fleet",
+  "repo": "<storage>/corsu/pastore",
+  "commit": "2225118",
+  "drop_paragraphs": [],
+  "known_failures": [
+   "tests/test_policy.py::test_repo_policy_v2_loads_and_round_trips_byte_for_byte"
+  ]
+ },
+ {
+  "id": "torra-review",
+  "repo": "<storage>/corsu/torra",
+  "commit": "7b7f10d",
+  "drop_paragraphs": [
+   "Suite:"
+  ],
+  "known_failures": []
+ },
+ {
+  "id": "torra-audit",
+  "repo": "<storage>/corsu/torra",
+  "commit": "44c6a13",
+  "drop_paragraphs": [],
+  "known_failures": []
+ },
+ {
+  "id": "pastore-verifier",
+  "repo": "<storage>/corsu/pastore",
+  "commit": "9ae6e6c",
+  "drop_paragraphs": [],
+  "known_failures": [
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "setup": "uv pip install -q -r requirements-dev.txt"
+ }
+]

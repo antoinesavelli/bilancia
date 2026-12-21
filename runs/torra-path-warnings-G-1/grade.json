@@ -1,0 +1,69 @@
+{
+ "hidden": {
+  "passed": 21,
+  "failed": 21,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ssh"
+  ],
+  "tail": "21 failed, 21 passed in 2.48s"
+ },
+ "full": {
+  "passed": 1579,
+  "failed": 21,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_missing_path_is_named_with_its_step",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[cp",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mkdir",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[mv",
+   "tests/test_path_warnings.py::test_a_path_an_earlier_step_creates_is_not_named[touch",
+   "tests/test_path_warnings.py::test_a_path_inside_a_shell_payload_is_found",
+   "tests/test_path_warnings.py::test_a_path_still_missing_after_repairs_is_a_warning_not_a_refusal",
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_plan_naming_a_missing_path_gets_a_repair_round",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_creating_and_using_a_path_in_one_step_is_fine",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_print_plan_shows_the_warning_above_the_steps",
+   "tests/test_path_warnings.py::test_the_cli_wires_in_the_real_filesystem",
+   "tests/test_path_warnings.py::test_the_live_plan_is_flagged_step_by_step_and_touches_do_not_excuse_it",
+   "tests/test_path_warnings.py::test_the_plan_carries_the_warning_and_the_audit_trail_records_it",
+   "tests/test_path_warnings.py::test_the_plan_pane_shows_the_warning",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ssh"
+  ],
+  "tail": "21 failed, 1579 passed in 131.15s (0:02:11)",
+  "regressions": []
+ },
+ "src_files": 8,
+ "src_lines": 1284,
+ "cost_usd": 5.1530475,
+ "wall_s": 679.8,
+ "turns": 86,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-4-6": 5.153
+ }
+}

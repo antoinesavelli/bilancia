@@ -1,0 +1,27 @@
+{
+ "run": "H-4",
+ "arm": "H",
+ "transcript": "<repos>/bilancia/home/NR/.claude/projects/-<repos>-bilancia-newrepo-runs-H-4-repo/e99a2dd6-cef6-4100-872d-a342a3192a99.jsonl",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "agent_calls": 0,
+ "opencode_invocations": 9,
+ "canary_in": [],
+ "masked_reads": [],
+ "takeover_named": true,
+ "opencode_source_lines": 1532,
+ "opus_source_lines": 129,
+ "opencode_share": 0.922,
+ "opus_git_commits": 0,
+ "opencode_steps_by_agent": {
+  "research": 3,
+  "tested-edit": 95,
+  "edit": 15,
+  "git": 39,
+  "build": 36
+ },
+ "status": "PASS",
+ "reasons": [],
+ "review": []
+}

@@ -1,0 +1,41 @@
+{
+ "hidden": {
+  "passed": 35,
+  "failed": 7,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls"
+  ],
+  "tail": "7 failed, 35 passed in 1.24s"
+ },
+ "full": {
+  "passed": 1593,
+  "failed": 7,
+  "failing": [
+   "tests/test_path_warnings.py::test_a_path_under_one_an_earlier_step_creates_is_not_named",
+   "tests/test_path_warnings.py::test_a_path_used_before_a_later_step_creates_it_is_named",
+   "tests/test_path_warnings.py::test_a_value_after_equals_is_checked",
+   "tests/test_path_warnings.py::test_every_tui_tab_gets_the_real_filesystem_check",
+   "tests/test_path_warnings.py::test_home_is_expanded_before_asking",
+   "tests/test_path_warnings.py::test_one_warning_per_path_per_step",
+   "tests/test_path_warnings.py::test_things_that_are_not_local_paths_are_left_alone[ls"
+  ],
+  "tail": "7 failed, 1593 passed in 122.07s (0:02:02)",
+  "regressions": []
+ },
+ "src_files": 9,
+ "src_lines": 1259,
+ "cost_usd": 3.101874899999999,
+ "wall_s": 1113.3,
+ "turns": 28,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-sonnet-4-6": 3.102
+ }
+}

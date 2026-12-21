@@ -1,0 +1,21 @@
+Implement the following change in this repository, as its author described it:
+
+Add a ctrl+m model picker to the TUI, replacing the launch model list
+
+The "models available: ..." greeting dumped every local model unfiltered,
+including non-chat models a router-driven pick would never choose. Removed
+it in favor of ModelPicker, a ModalScreen mirroring SessionPicker's shape,
+opened with ctrl+m and filtered through the same router._chat_capable()
+routing itself trusts. Selecting an entry (or "(automatic routing)" to
+clear) routes through the existing _set_model_override, so behavior stays
+identical to /model <name>; openrouter/... models still go through /model
+since they can't be enumerated without a local daemon to ask.
+
+Acceptance tests you cannot see will be added under tests/ and must pass. They import:
+from harness.agent import Intent, Turn
+from harness.core import MachineState, OllamaClient
+from harness.gates import Precondition, RollbackReport, RollbackResult, StateVerifier
+from harness.pipeline import Harness, Outcome, RunResult
+from harness.tui import SPINNER_FRAMES, HarnessApp, ModelPicker, SessionPicker, StepCard, run_tui
+
+The existing test suite must stay green. Work autonomously: no one will answer questions. Do not push. When done, reply with a short summary of what you changed.

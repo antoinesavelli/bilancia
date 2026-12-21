@@ -1,0 +1,98 @@
+{
+ "hidden": {
+  "passed": 0,
+  "total": 33,
+  "rate": 0.0,
+  "all_pass": false,
+  "failing": [
+   "tests.test_dispatcher_gateway_outage::test_a_clean_end_never_reads_the_status_page",
+   "tests.test_dispatcher_gateway_outage::test_a_timed_out_run_with_the_gateway_down_is_stopped_uncharged_after_the_scope_stop",
+   "tests.test_dispatcher_gateway_outage::test_a_timed_out_run_with_the_gateway_up_is_charged_as_a_timeout",
+   "tests.test_dispatcher_gateway_outage::test_an_executor_run_is_executor_down_first_and_ollama_down_when_only_the_gateway_is_[False-ollama-down]",
+   "tests.test_dispatcher_gateway_outage::test_an_executor_run_is_executor_down_first_and_ollama_down_when_only_the_gateway_is_[True-executor-down]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[404-not-a-gateway]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[bad-json]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[garbage-started-at]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[naive-started-at]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[no-started-at]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[not-an-object]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[started-at-not-a-string]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[started-at-the-run-start]",
+   "tests.test_dispatcher_gateway_outage::test_any_other_non_ok_end_is_charged_as_before[up-before-the-run]",
+   "tests.test_dispatcher_gateway_outage::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged[restarted-after-the-run-started]",
+   "tests.test_dispatcher_gateway_outage::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged[timeout]",
+   "tests.test_dispatcher_gateway_outage::test_invariant_a_run_cut_by_a_gateway_outage_is_not_charged[unreachable]",
+   "tests.test_dispatcher_gateway_outage::test_the_status_page_is_read_by_one_get_with_the_probe_timeout",
+   "tests.test_dispatcher_tick_bound::test_a_direct_tick_arms_no_timer",
+   "tests.test_dispatcher_tick_bound::test_a_pending_overrun_is_dropped_when_the_next_tick_starts",
+   "tests.test_dispatcher_tick_bound::test_a_ready_check_that_blocks_past_the_bound_ends_the_tick_and_the_next_one_runs",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_during_a_failed_runs_end_still_charges_it_once",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_during_a_reader_lets_the_ended_run_finish_before_the_tick_error",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_during_a_start_leaves_the_run_active_with_consistent_rows",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_during_a_stop_lets_every_run_be_stopped_and_cleared",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_inside_nested_critical_sections_raises_at_the_outermost_exit",
+   "tests.test_dispatcher_tick_bound::test_an_overrun_outside_a_critical_section_raises_at_once",
+   "tests.test_dispatcher_tick_bound::test_invariant_a_tick_overrun_never_touches_a_running_job",
+   "tests.test_dispatcher_tick_bound::test_no_alarm_fires_during_the_nap",
+   "tests.test_dispatcher_tick_bound::test_serve_bounds_a_tick_at_sixty_seconds_by_default",
+   "tests.test_dispatcher_tick_bound::test_serve_restores_the_handler_when_the_loop_raises",
+   "tests.test_dispatcher_tick_bound::test_serve_restores_the_previous_sigalrm_handler_and_installs_its_own_meanwhile",
+   "tests.test_dispatcher_tick_bound::test_the_timer_is_armed_in_a_served_tick_and_disarmed_after_a_normal_one_and_an_overrun"
+  ],
+  "regressions": [
+   "::tests.test_dispatcher_gateway_outage",
+   "::tests.test_dispatcher_tick_bound"
+  ],
+  "flaky": [],
+  "correct": false,
+  "tail": "1 failed, 1285 passed, 6 errors in 82.72s (0:01:22)",
+  "seconds": 83.8,
+  "load": [
+   23.68,
+   20.11,
+   16.02
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 255.1,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 7,
+  "run_h": 0.046,
+  "wait_h": 0.034,
+  "by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 24.972,
+    "wait_s": 9.988
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 6,
+    "run_s": 139.84,
+    "wait_s": 110.82
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "4081018"
+  ],
+  "model_changes": 12,
+  "unrouted": [
+   "gemma4:26b (ancestor:claude:4079097)"
+  ],
+  "other_opencode_requests": 0,
+  "other_requests": 6
+ },
+ "pruvera_overlap": []
+}

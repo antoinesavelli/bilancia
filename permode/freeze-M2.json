@@ -1,0 +1,27 @@
+{
+ "t": "2026-12-18T11:52:13-0500",
+ "sha256": {
+  "prompts/M2-N.txt": "053fe8ed0e65947333a80e5e2b2bb4547969051408c518afca9e1077a40d0398",
+  "prompts/M2-D.txt": "b874ebcd25aacbed55aaa72501a868ac02169c8643c1fac064e4151f616dd761",
+  "tasks.json": "a9351508a753507c3b18a442944dfdf7bc4b54fa1d61136a5797bd5d12a3cbff",
+  "task/M2/": "4178520f66c51d62be86add23761418edfdcbfdd086d36d34d0fcf1eb4b59aeb",
+  "home/PM/.claude/CLAUDE.md": "fb00fe3744efd7c1d79c9778d47b9899bee5b6aa7c01177bf87f0b351e089c01",
+  "home/PM/.claude/settings.json": "5768ab9ea15c75c21d34f9148f994b67cc753ec077e22810d5b2de17a5785ec9",
+  "home/PM/.claude/skills/": "bb20fdb116b649d32de50b7c5e1bd5d1f9ec0e19f9b3c93b80ce3afea31de187",
+  "pm.py": "6c6204d293f157e03c103620d4c16377ca0fac427134771182c113e928c57ea4",
+  "check.py": "bfbad4b0d41794e50332da9661de28b7bbc8a79d40e5fff8f697d89a85486343",
+  "analyze.py": "ef3424b362c2e6dab32fa6e0e422b45a20849090928d2ae30668c49a0fd6b080",
+  "decide.py": "05f4465b2c91cc3b949aca2b99df09a430ee7f34a3736e0eef3d1eb91f8c841c"
+ },
+ "tasks": [
+  "torra-f974a03",
+  "pastore-7318865",
+  "pastore-7beeb9b",
+  "pastore-898b069",
+  "torra-9a1cb6b",
+  "torra-bd440b3",
+  "torra-5237e6e",
+  "torra-8f9ddc9"
+ ],
+ "tree_hash": "sha256 over sorted (relative path, NUL, bytes, NUL), __pycache__ excluded"
+}

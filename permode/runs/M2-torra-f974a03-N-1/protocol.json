@@ -1,0 +1,19 @@
+{
+ "run": "M2-torra-f974a03-N-1",
+ "mode": "M2",
+ "arm": "N",
+ "transcript": "<repos>/bilancia/home/PM/.claude/projects/-<repos>-bilancia-permode-runs-M2-torra-f974a03-N-1-repo/6df8ccf4-41ef-4df9-8544-c55e1a535400.jsonl",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "agent_calls": 0,
+ "opencode_calls": [],
+ "opencode_sessions": 0,
+ "masked_reads": [],
+ "takeover_named": false,
+ "leaks": [],
+ "opencode_starts": [],
+ "status": "PASS",
+ "reasons": [],
+ "review": []
+}

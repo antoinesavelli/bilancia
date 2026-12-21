@@ -1,0 +1,212 @@
+[
+ {
+  "run": "M2-pastore-7318865-D-1",
+  "mode": "M2",
+  "task": "pastore-7318865",
+  "arm": "D",
+  "rep": "1",
+  "protocol": "REVIEW",
+  "correct": true,
+  "pass_rate": 1.0,
+  "passed": 180,
+  "total": 180,
+  "regressions": 0,
+  "cost_usd": 1.2843988,
+  "wall_min": 15.8,
+  "turns": 3,
+  "output_tokens": 12047,
+  "cache_write_tokens": 103626,
+  "cache_read_tokens": 1041134,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 1556,
+    "outputTokens": 12047,
+    "cacheReadInputTokens": 1041134,
+    "cacheCreationInputTokens": 103626,
+    "costUSD": 1.2843988
+   }
+  },
+  "gpu_h": 0.137,
+  "gpu_wait_h": 0.007,
+  "gpu_by_model": {
+   "gpt-oss:20b": {
+    "requests": 2,
+    "run_s": 26.330000000000002,
+    "wait_s": 0.02
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 38,
+    "run_s": 468.1499999999999,
+    "wait_s": 25.66700000000004
+   }
+  },
+  "model_changes": 3,
+  "opencode_calls": 2,
+  "opencode_call_failures": 0,
+  "takeover_named": true,
+  "opencode_share": 1.0,
+  "local": {
+   "by_agent": {
+    "tested-edit": {
+     "input": 1513693,
+     "output": 32076,
+     "cache_read": 0,
+     "messages": 38,
+     "errors": 0,
+     "sessions": 2
+    }
+   },
+   "sessions": 2
+  },
+  "ceiling": null
+ },
+ {
+  "run": "M2-pastore-7318865-N-1",
+  "mode": "M2",
+  "task": "pastore-7318865",
+  "arm": "N",
+  "rep": "1",
+  "protocol": "PASS",
+  "correct": true,
+  "pass_rate": 1.0,
+  "passed": 180,
+  "total": 180,
+  "regressions": 0,
+  "cost_usd": 1.0111417999999999,
+  "wall_min": 3.6,
+  "turns": 15,
+  "output_tokens": 10180,
+  "cache_write_tokens": 90757,
+  "cache_read_tokens": 388789,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 932,
+    "outputTokens": 10180,
+    "cacheReadInputTokens": 388789,
+    "cacheCreationInputTokens": 90757,
+    "costUSD": 1.0111417999999999
+   }
+  },
+  "gpu_h": 0.0,
+  "gpu_wait_h": 0.0,
+  "gpu_by_model": {},
+  "model_changes": 0,
+  "opencode_calls": 0,
+  "opencode_call_failures": 0,
+  "takeover_named": false,
+  "opencode_share": null,
+  "local": {},
+  "ceiling": {
+   "m23_ceiling": 0.12,
+   "src_share_out": 0.41,
+   "src_tok": 4153,
+   "cost": 1.0074138,
+   "turns": 7
+  }
+ },
+ {
+  "run": "M2-torra-f974a03-D-1",
+  "mode": "M2",
+  "task": "torra-f974a03",
+  "arm": "D",
+  "rep": "1",
+  "protocol": "PASS",
+  "correct": false,
+  "pass_rate": 0.9896,
+  "passed": 95,
+  "total": 96,
+  "regressions": 0,
+  "cost_usd": 1.0102856,
+  "wall_min": 15.5,
+  "turns": 12,
+  "output_tokens": 12005,
+  "cache_write_tokens": 85020,
+  "cache_read_tokens": 431448,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 934,
+    "outputTokens": 12005,
+    "cacheReadInputTokens": 431448,
+    "cacheCreationInputTokens": 85020,
+    "costUSD": 1.0102856
+   }
+  },
+  "gpu_h": 0.137,
+  "gpu_wait_h": 0.005,
+  "gpu_by_model": {
+   "gpt-oss:20b": {
+    "requests": 1,
+    "run_s": 19.534,
+    "wait_s": 0.013
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 43,
+    "run_s": 472.084,
+    "wait_s": 19.17500000000003
+   }
+  },
+  "model_changes": 1,
+  "opencode_calls": 1,
+  "opencode_call_failures": 0,
+  "takeover_named": true,
+  "opencode_share": 1.0,
+  "local": {
+   "by_agent": {
+    "tested-edit": {
+     "input": 2087939,
+     "output": 30420,
+     "cache_read": 0,
+     "messages": 43,
+     "errors": 0,
+     "sessions": 1
+    }
+   },
+   "sessions": 1
+  },
+  "ceiling": null
+ },
+ {
+  "run": "M2-torra-f974a03-N-1",
+  "mode": "M2",
+  "task": "torra-f974a03",
+  "arm": "N",
+  "rep": "1",
+  "protocol": "PASS",
+  "correct": false,
+  "pass_rate": 0.9896,
+  "passed": 95,
+  "total": 96,
+  "regressions": 0,
+  "cost_usd": 0.9539292000000001,
+  "wall_min": 4.7,
+  "turns": 9,
+  "output_tokens": 11917,
+  "cache_write_tokens": 83996,
+  "cache_read_tokens": 205666,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 622,
+    "outputTokens": 11917,
+    "cacheReadInputTokens": 205666,
+    "cacheCreationInputTokens": 83996,
+    "costUSD": 0.9539292000000001
+   }
+  },
+  "gpu_h": 0.0,
+  "gpu_wait_h": 0.0,
+  "gpu_by_model": {},
+  "model_changes": 1,
+  "opencode_calls": 0,
+  "opencode_call_failures": 0,
+  "takeover_named": false,
+  "opencode_share": null,
+  "local": {},
+  "ceiling": {
+   "m23_ceiling": 0.13,
+   "src_share_out": 0.37,
+   "src_tok": 4374,
+   "cost": 0.9514412000000001,
+   "turns": 5
+  }
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "hidden": {
+  "passed": 20,
+  "failed": 0,
+  "failing": [],
+  "tail": "20 passed in 0.06s"
+ },
+ "full": {
+  "passed": 1562,
+  "failed": 0,
+  "failing": [],
+  "tail": "1562 passed in 80.97s (0:01:20)",
+  "regressions": []
+ },
+ "src_files": 4,
+ "src_lines": 1064,
+ "cost_usd": 0.5830061999999999,
+ "wall_s": 222.1,
+ "turns": 12,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 0.583
+ }
+}

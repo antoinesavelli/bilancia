@@ -1,0 +1,72 @@
+{
+ "hidden": {
+  "passed": 84,
+  "total": 96,
+  "rate": 0.875,
+  "all_pass": false,
+  "failing": [
+   "tests.test_cli::test_ask_interactive_asks_once_and_a_no_rejects_the_plan",
+   "tests.test_cli::test_ask_interactive_eof_at_the_plan_question_runs_nothing",
+   "tests.test_cli::test_ask_verify_declining_a_fix_round_rejects_it_and_stops",
+   "tests.test_cli::test_ask_verify_shows_every_round_and_a_fix_round_asks_even_with_yes",
+   "tests.test_cli::test_ask_verify_without_yes_asks_before_every_round",
+   "tests.test_iterate::test_a_declined_round_goes_through_reject_and_stops",
+   "tests.test_iterate::test_iterate_fixes_after_one_failed_verification",
+   "tests.test_iterate::test_iterate_gives_up_after_max_iterations",
+   "tests.test_iterate::test_iterate_never_authors_a_step_itself",
+   "tests.test_iterate::test_iterate_respects_dry_run_and_never_touches_the_filesystem",
+   "tests.test_iterate::test_iterate_stops_when_the_initial_change_is_declined",
+   "tests.test_iterate::test_iterate_succeeds_without_a_fix_round"
+  ],
+  "regressions": [],
+  "flaky": [],
+  "correct": false,
+  "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+  "seconds": 111.3,
+  "load": [
+   73.46,
+   66.3,
+   52.45
+  ]
+ },
+ "correct": false,
+ "raw_tree": null,
+ "status": [],
+ "commits": [],
+ "cost_usd": 0.0,
+ "wall_s": 743.3,
+ "rc": 0,
+ "timed_out": false,
+ "gpu": {
+  "attributed_by": "pids",
+  "requests": 25,
+  "run_h": 0.173,
+  "wait_h": 0.002,
+  "by_model": {
+   "granite4.1:8b": {
+    "requests": 1,
+    "run_s": 5.817,
+    "wait_s": 0.007
+   },
+   "qwen3.8:27b-64k": {
+    "requests": 24,
+    "run_s": 618.366,
+    "wait_s": 5.4350000000000005
+   }
+  },
+  "levels": [
+   "coding"
+  ],
+  "hosts": [
+   "workstation"
+  ],
+  "pids": [
+   "1766721"
+  ],
+  "model_changes": 1,
+  "unrouted": [],
+  "other_opencode_requests": 0,
+  "other_requests": 0
+ },
+ "pruvera_overlap": []
+}

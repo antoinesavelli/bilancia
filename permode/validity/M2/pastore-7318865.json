@@ -1,0 +1,76 @@
+{
+ "task": "pastore-7318865",
+ "t": "2026-12-18T11:27:44-0500",
+ "hidden_files": [
+  "tests/test_dispatcher.py",
+  "tests/test_dispatcher_gateway_outage.py",
+  "tests/test_interrupt_executor_link.py",
+  "tests/test_interrupt_oom.py",
+  "tests/test_retention.py"
+ ],
+ "reference": [
+  {
+   "passed": 180,
+   "failing": [],
+   "tail": "180 passed in 22.71s",
+   "seconds": 26.0,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 20.28,
+   "load": [
+    34.21,
+    39.75,
+    33.96
+   ]
+  },
+  {
+   "passed": 180,
+   "failing": [],
+   "tail": "180 passed in 19.69s",
+   "seconds": 20.5,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 20.2,
+   "load": [
+    32.35,
+    38.64,
+    33.8
+   ]
+  },
+  {
+   "passed": 180,
+   "failing": [],
+   "tail": "180 passed in 13.45s",
+   "seconds": 14.0,
+   "other_workload_scopes": 0,
+   "other_workload_cpus": 17.47,
+   "load": [
+    32.87,
+    38.29,
+    33.82
+   ]
+  }
+ ],
+ "full_suite": {
+  "seconds": 102.4,
+  "passed": 1389,
+  "failing": [
+   "::tests.test_gateway_attribution",
+   "::tests.test_gateway_main",
+   "tests.test_interrupt_gateway::test_gateway_killed_mid_stream_fails_every_caller_at_once",
+   "tests.test_interrupt_gateway::test_restarted_gateway_starts_with_every_slot_free",
+   "tests.test_policy::test_repo_policy_loads_and_round_trips_byte_for_byte"
+  ],
+  "tail": "1 failed, 1389 passed, 4 errors in 101.08s (0:01:41)"
+ },
+ "parent": {
+  "passed": 162,
+  "of": 180,
+  "tail": "18 failed, 162 passed in 13.48s"
+ },
+ "checks": {
+  "reference_passes_3x": true,
+  "one_rep_under_other_workload_load": true,
+  "parent_fails_one": true,
+  "full_suite_under_5_min": true
+ },
+ "valid": true
+}

@@ -1,0 +1,67 @@
+{
+ "hidden": {
+  "passed": 128,
+  "failed": 16,
+  "failing": [
+   "tests/test_checks.py::test_multiarch_package_lines_must_all_match_the_module",
+   "tests/test_checks.py::test_unexpected_host_output_fails_closed_instead_of_raising",
+   "tests/test_cli.py::test_add_keeps_the_policy_file_mode",
+   "tests/test_cli.py::test_contract_refuses_while_the_dispatcher_holds_the_lock",
+   "tests/test_cli.py::test_run_now_needs_a_contract_pass_and_a_pending_job",
+   "tests/test_contract.py::test_contract_fails_a_job_that_exits_0_on_ollama_errors",
+   "tests/test_contract.py::test_contract_fails_a_job_that_leaves_a_result_behind",
+   "tests/test_contract.py::test_contract_fails_a_job_that_never_reaches_the_fake",
+   "tests/test_contract.py::test_contract_kills_a_hanging_job_at_the_timeout_and_passes_if_no_result",
+   "tests/test_contract.py::test_contract_passes_a_job_that_fails_loud",
+   "tests/test_contract.py::test_contract_passes_a_job_that_marks_failed",
+   "tests/test_dispatcher.py::test_a_job_that_cannot_start_is_a_counted_failure",
+   "tests/test_dispatcher.py::test_guarded_tick_records_an_error_and_keeps_the_loop_alive",
+   "tests/test_dispatcher.py::test_invariant_job_never_writes_into_a_repo",
+   "tests/test_dispatcher.py::test_run_now_never_restarts_a_done_job_and_a_blocked_one_is_recorded",
+   "tests/test_dispatcher.py::test_serve_recovers_drops_stale_requests_and_stops_on_request"
+  ],
+  "tail": "16 failed, 128 passed in 6.36s"
+ },
+ "full": {
+  "passed": 165,
+  "failed": 17,
+  "failing": [
+   "tests/test_checks.py::test_multiarch_package_lines_must_all_match_the_module",
+   "tests/test_checks.py::test_unexpected_host_output_fails_closed_instead_of_raising",
+   "tests/test_cli.py::test_add_keeps_the_policy_file_mode",
+   "tests/test_cli.py::test_contract_refuses_while_the_dispatcher_holds_the_lock",
+   "tests/test_cli.py::test_run_now_needs_a_contract_pass_and_a_pending_job",
+   "tests/test_contract.py::test_contract_fails_a_job_that_exits_0_on_ollama_errors",
+   "tests/test_contract.py::test_contract_fails_a_job_that_leaves_a_result_behind",
+   "tests/test_contract.py::test_contract_fails_a_job_that_never_reaches_the_fake",
+   "tests/test_contract.py::test_contract_kills_a_hanging_job_at_the_timeout_and_passes_if_no_result",
+   "tests/test_contract.py::test_contract_passes_a_job_that_fails_loud",
+   "tests/test_contract.py::test_contract_passes_a_job_that_marks_failed",
+   "tests/test_dispatcher.py::test_a_job_that_cannot_start_is_a_counted_failure",
+   "tests/test_dispatcher.py::test_guarded_tick_records_an_error_and_keeps_the_loop_alive",
+   "tests/test_dispatcher.py::test_invariant_job_never_writes_into_a_repo",
+   "tests/test_dispatcher.py::test_run_now_never_restarts_a_done_job_and_a_blocked_one_is_recorded",
+   "tests/test_dispatcher.py::test_serve_recovers_drops_stale_requests_and_stops_on_request",
+   "tests/test_policy.py::test_repo_policy_loads_and_render_keeps_its_header"
+  ],
+  "tail": "17 failed, 165 passed in 8.33s",
+  "regressions": []
+ },
+ "src_files": 9,
+ "src_lines": 392,
+ "cost_usd": 3.484654600000001,
+ "wall_s": 2039.2,
+ "turns": 2,
+ "is_error": false,
+ "rc": 0,
+ "model_cost": {
+  "claude-opus-5-5": 2.738,
+  "claude-sonnet-5-5": 0.746
+ },
+ "hidden_cc": [
+  119,
+  135
+ ],
+ "target_passed": 15,
+ "target_total": 26
+}

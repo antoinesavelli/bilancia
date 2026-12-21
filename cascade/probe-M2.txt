@@ -1,0 +1,12 @@
+M2-torra-f974a03-L-1           FAIL   G FAIL 3_new_test,6_scope correct=False pass 88% GPU 0.173 h L 12.39 min
+M2-pastore-7318865-L-1         FAIL   G FAIL 3_new_test,6_scope correct=False pass 90% GPU 0.058 h L 3.62 min
+M2-pastore-7beeb9b-L-1         FAIL   G FAIL 3_new_test,6_scope correct=False pass 0% GPU 0.028 h L 2.99 min
+M2-pastore-898b069-L-1         FAIL   G FAIL 3_new_test,6_scope correct=False pass 0% GPU 0.353 h L 21.28 min
+M2-torra-9a1cb6b-L-1           FAIL   G FAIL 2_lint correct=False pass 97% GPU 0.286 h L 18.49 min
+M2-torra-bd440b3-L-1           FAIL   G FAIL 3_new_test,6_scope correct=False pass 0% GPU 0.186 h L 11.62 min
+M2-torra-5237e6e-L-1           FAIL   G pass correct=True  pass 100% GPU 0.676 h L 48.86 min
+M2-torra-8f9ddc9-L-1           FAIL   G pass correct=False pass 100% GPU 0.133 h L 12.35 min
+valid L attempts: 0 of 8 (plan: 8)
+G pass and correct: 0 (0 flagged tests_edited); G pass and not correct: 0 (0 flagged); correct but G failed: 0; formatting changed the grade: 0
+  fewer than 2 accepted and correct: True; 2 or more accepted and wrong: False
+verdict: local can't carry M2 tasks (probe) - the study ends at the probe

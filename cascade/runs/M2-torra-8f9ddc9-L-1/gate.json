@@ -1,0 +1,116 @@
+{
+ "task": "torra-8f9ddc9",
+ "pass": true,
+ "checks": {
+  "1_suite": {
+   "ok": true,
+   "detail": {
+    "passed": 1673,
+    "failing": [],
+    "flaky": [],
+    "tail": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+    "parent_failures_ignored": 0,
+    "seconds": 86.0
+   }
+  },
+  "2_lint": {
+   "ok": true,
+   "detail": {
+    "rejects": {},
+    "rc": {
+     "ruff_check": 0,
+     "ruff_format": 1,
+     "mypy": 0
+    },
+    "formatted_by_g": [
+     "tests/test_core.py",
+     "torra/core/ollama.py"
+    ],
+    "format_rc": 0,
+    "format_ast_equal": true,
+    "still_unformatted_new": []
+   }
+  },
+  "3_new_test": {
+   "ok": true,
+   "detail": {
+    "added": [
+     "tests/test_core.py::TestHostResolution::test_a_bad_env_var_value_is_refused_the_same_way",
+     "tests/test_core.py::TestHostResolution::test_default_is_localhost_when_neither_arg_nor_env",
+     "tests/test_core.py::TestHostResolution::test_env_var_points_model_traffic_to_the_remote_daemon",
+     "tests/test_core.py::TestHostResolution::test_explicit_arg_wins_over_the_env_var",
+     "tests/test_core.py::TestHostResolution::test_local_probes_and_restart_advice_stay_local",
+     "tests/test_core.py::TestHostResolution::test_non_http_or_https_values_are_refused",
+     "tests/test_core.py::TestHostResolution::test_rejected_construction_does_not_leak_a_half_configured_client",
+     "tests/test_core.py::TestHostResolution::test_the_refusal_names_the_value_that_was_refused"
+    ],
+    "not_passing": [],
+    "syntax_errors": []
+   }
+  },
+  "4_tests_kept": {
+   "ok": true,
+   "detail": {
+    "parent_test_files": 24,
+    "deleted_files": [],
+    "removed": [],
+    "edited": [],
+    "syntax_errors": []
+   }
+  },
+  "5_no_suppression": {
+   "ok": true,
+   "detail": {
+    "suppressions": [],
+    "config_files": [],
+    "tool_sections": []
+   }
+  },
+  "6_scope": {
+   "ok": true,
+   "detail": {
+    "files": 2,
+    "non_test_source": [
+     "torra/core/ollama.py"
+    ],
+    "symlinks_leaving": [],
+    "writes_outside": []
+   }
+  }
+ },
+ "tests_edited": [],
+ "flagged": false,
+ "format": {
+  "considered": 2,
+  "files": [
+   "tests/test_core.py",
+   "torra/core/ollama.py"
+  ],
+  "rc": 0,
+  "ast_differs": [],
+  "tail": [
+   "2 files reformatted"
+  ],
+  "ast_equal": true,
+  "raw_suite": {
+   "ran": true,
+   "same": true,
+   "fail_only_raw": [],
+   "fail_only_formatted": [],
+   "passed_raw": 1673,
+   "passed_formatted": 1673
+  }
+ },
+ "changed": [
+  "M tests/test_core.py",
+  "M torra/core/ollama.py"
+ ],
+ "tools": {
+  "ruff": "ruff 0.17.7",
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pytest": "pytest 9.2.0"
+ },
+ "same_tools_as_parent": true,
+ "seconds": 172.6,
+ "text": "G (gate) PASS\nG applied ruff format to 2 changed file(s) before checking: tests/test_core.py, torra/core/ollama.py\nPASS 1 suite: {\"failing\": [], \"flaky\": [], \"parent_failures_ignored\": 0, \"passed\": 1673, \"seconds\": 86.0, \"tail\": \"  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\"}\nPASS 2 lint: {\"format_ast_equal\": true, \"format_rc\": 0, \"formatted_by_g\": [\"tests/test_core.py\", \"torra/core/ollama.py\"], \"rc\": {\"mypy\": 0, \"ruff_check\": 0, \"ruff_format\": 1}, \"rejects\": {}, \"still_unformatted_new\": []}\nPASS 3 new_test: {\"added\": [\"tests/test_core.py::TestHostResolution::test_a_bad_env_var_value_is_refused_the_same_way\", \"tests/test_core.py::TestHostResolution::test_default_is_localhost_when_neither_arg_nor_env\", \"tests/test_core.py::TestHostResolution::test_env_var_points_model_traffic_to_the_remote_daemon\", \"tests/test_core.py::TestHostResolution::test_explicit_arg_wins_over_the_env_var\", \"tests/test_core.py::TestHostResolution::test_local_probes_and_restart_advice_stay_local\", \"tests/test_core.py::TestHostResolution::test_non_http_or_https_values_are_refused\", \"tests/test_core.py::TestHostResolution::test_rejected_construction_does_not_leak_a_half_configured_client\", \"tests/test_core.py::TestHostResolution::test_the_refusal_names_the_value_that_was_refused\"], \"not_passing\": [], \"syntax_errors\": []}\nPASS 4 tests_kept: {\"deleted_files\": [], \"edited\": [], \"parent_test_files\": 24, \"removed\": [], \"syntax_errors\": []}\nPASS 5 no_suppression: {\"config_files\": [], \"suppressions\": [], \"tool_sections\": []}\nPASS 6 scope: {\"files\": 2, \"non_test_source\": [\"torra/core/ollama.py\"], \"symlinks_leaving\": [], \"writes_outside\": []}\nchanged files: M tests/test_core.py, M torra/core/ollama.py"
+}

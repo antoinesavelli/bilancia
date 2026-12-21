@@ -1,0 +1,28 @@
+{
+ "run": "M2-torra-5237e6e-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode rc=1"
+ ],
+ "review": [
+  "model errors recorded: ['APIError']"
+ ],
+ "sessions": {
+  "ses_d69d577a1ffeYbyIqrNi9B7aNF": [
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [
+  "APIError"
+ ],
+ "masked_reads": [],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}

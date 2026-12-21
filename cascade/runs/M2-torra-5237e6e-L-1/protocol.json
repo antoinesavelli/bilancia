@@ -1,0 +1,29 @@
+{
+ "run": "M2-torra-5237e6e-L-1",
+ "arm": "L",
+ "status": "FAIL",
+ "reasons": [
+  "opencode agents other than tested-edit: ['compaction', 'explore']",
+  "overlaps a pruvera unit: ['Starting pruvera-watch.service - pruvera production watch of the routed local modes (collect, then report)...']"
+ ],
+ "review": [],
+ "sessions": {
+  "ses_d67a77a89ffeIWXqvvz1Jflznl": [
+   "explore"
+  ],
+  "ses_d67be7bc0ffej7mmJJZ1GFzAJo": [
+   "compaction",
+   "tested-edit"
+  ]
+ },
+ "models": [
+  "ollama/qwen3.8:27b-64k"
+ ],
+ "errors": [],
+ "masked_reads": [],
+ "leaks": [],
+ "timed_out": false,
+ "gpu_attributed_by": "pids",
+ "review_status": null,
+ "review_reasons": []
+}
