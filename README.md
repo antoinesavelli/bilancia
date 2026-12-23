@@ -5,9 +5,9 @@ models) did not beat one model working alone, usually Opus 5.5, in any study tha
 Where quality tied, the split cost more paid spend and more wall time.**
 
 Six of the eight replay real commits; one is a lookup benchmark and one builds a tool from a spec. Two more
-studies, Arm C and Effort, test a rule and a setting, not a split. Two stopped early: permode at a two-task
-pilot, and cascade at a probe of the local model alone, before any comparison with Opus. The samples are small
-(see Limits).
+studies, Arm C and Effort, test a rule and a setting, not a split. Of the eight, two stopped early: permode at
+a two-task pilot, and cascade at a probe of the local model alone, before any comparison with Opus. The samples
+are small (see Limits).
 
 Studies run 2026-11-19 to 2026-12-21. Paths are relative to the repository root.
 
@@ -33,10 +33,11 @@ Most results are null or negative. They are the point: each one is a setup that 
   (the headless default) unless stated. Arms differ by a rule file, an added owner instruction in the prompt,
   or both.
 - **Pre-registration.** The four later studies (Sonnet 4.6, newrepo, permode, cascade) wrote the question,
-  metrics, decision rule and stop rule before any run. Every later change is a dated amendment that says
-  whether results had been seen. The six earlier studies fixed tasks, arms and grading before their runs, but
-  had no written decision rule: read them as measurements, not tests. This repository was first published on
-  2026-12-21 as one commit, after the studies ended, so its history cannot confirm those dates.
+  metrics, decision rule and stop rule before any run. Later changes are dated amendments that say whether
+  results had been seen; one gap is noted under cascade. The six earlier studies fixed tasks, arms and grading
+  before their runs, but had no written decision rule: read them as measurements, not tests. This repository
+  was first published on 2026-12-21 as one commit, after the studies ended, so its history cannot confirm those
+  dates.
 - **Frozen inputs.** In newrepo, permode and cascade, prompts, tasks, hidden tests and arm rule files are
   frozen by sha256 at an owner gate; permode and cascade also freeze their harness scripts. newrepo's scripts
   were not frozen, and two were changed after its pilot (its plan records this). A directory hash is sha256
@@ -270,8 +271,9 @@ the answer.
 - **Probe 2.** The owner approved adding the context limit to the live config (amendment 32, made after probe
   1's result was seen, and recorded as such). Tasks, prompt, gate and stop rule are unchanged; the frozen
   hashes stand. The small model that writes session titles also differed (gpt-oss:20b in probe 1, granite4.1:8b
-  in probe 2). The plan says the routing gate stops for a change of the small model; no amendment records this
-  one. Probe 2's verdict replaces probe 1's for the gate decision; both are reported.
+  in probe 2). The plan says the routing gate stops for a change of the small model; it compares only with
+  earlier runs in the same folder, and probe 1's had been moved out, so probe 2 ran with this change and no
+  amendment records it. Probe 2's verdict replaces probe 1's for the gate decision; both are reported.
 
 - **Probe 2 (2026-12-21).** With compaction working, runs went further: up to 49 minutes where probe 1's
   longest was 21. Two of 8 passed G. torra-5237e6e was correct. torra-8f9ddc9 passed G and every check the
@@ -338,11 +340,11 @@ the answer.
 python3 reproduce.py
 ```
 
-This needs Python 3.11 or later and nothing else. It reruns the published analyses from the files here and
-prints the A/B, Arm C, effort, large, devstral, Sonnet 4.6 and newrepo results, with newrepo and the permode
-pilot shown both with and without the runs under review. The hash-frozen permode and cascade scripts run
-unchanged in a temporary copy, and their output is compared with the published text; compare the rest with the
-tables above.
+This needs Python 3.11 or later (tested on 3.11, 3.12 and 3.13) and nothing else. It reruns the published
+analyses from the files here and prints the A/B, Arm C, effort, large, devstral, Sonnet 4.6 and newrepo
+results, with newrepo and the permode pilot shown both with and without the runs under review. The hash-frozen
+permode and cascade scripts run unchanged in a temporary copy, and their output is compared with the published
+text; compare the rest with the tables above.
 
 - **Not published.** `result.json`, `diff.patch`, transcripts, ledgers, voided runs and the lookup study's
   grades are kept privately. These numbers therefore cannot be recomputed from here: lookup, session mining,
@@ -352,9 +354,14 @@ tables above.
   result.
 - **Re-grading a reference commit** needs git, uv and network access for the packages. Clone torra, pastore and
   pruvera into one folder, copy `pastore/policy.example.yaml` to `pastore/policy.yaml` (the real one is
-  private), and in your copy of `tasks.json` replace `<storage>/corsu` with that folder's path. Then `python3
-  bench.py ref torra-shell-syntax` should report 20 hidden tests passed, and `python3 bench.py ref
-  pastore-retention` 14.
+  private), and in your copy of `tasks.json` replace `<storage>/corsu` with that folder's path. Then the first
+  command should report 20 hidden tests passed and the second 14:
+
+  ```bash
+  python3 bench.py ref torra-shell-syntax
+  python3 bench.py ref pastore-retention
+  ```
+
 - **Replaying a run** also needs Claude Code, git, uv, bwrap and systemd and, for local arms, opencode and
   Ollama. Words in angle brackets such as `<repos>` and `<storage>` replace private paths: set them to your own
   clones. 11 tests in `cascade/test_gate.py` need a clone of torra under `<repos>`.

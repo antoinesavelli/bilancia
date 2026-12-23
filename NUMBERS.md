@@ -94,7 +94,7 @@ Not published: `lookup/grades.jsonl`, `*/ledger.jsonl`, `runs-void/`, `result.js
 | $3.27 vs $1.99; 1.6x; 15.9 vs 10.7 min; no all-pass run | `sonnet46/PREREG.md:155-157` | |
 | Mean gap -1.0 without E-3 (10 of 14) | computed from `runs/*-[DE]-*/grade.json` | |
 | Second re-run; voided -13.6 output | `sonnet46/PREREG.md:90-93` | |
-| Three runs with too few subagent calls | `sonnet46/PREREG.md:152-153`; `sonnet46/PREREG.md:79-81,88-89` | |
+| Three runs with too few subagent calls | `sonnet46/PREREG.md:79-81,88-89` | |
 | pastore-retention D over 2 reps | `sonnet46/PREREG.md:88-89,143` | |
 | Side pilot +7 at 1.0x, -2 at 1.2x, 0 at 3.3x | `sonnet46/PREREG.md:129-131` | n = 1 per cell |
 | The pre-registration's 26 tasks | `sonnet46/PREREG.md:43-44,161` | |
