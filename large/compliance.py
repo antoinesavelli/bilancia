@@ -56,5 +56,7 @@ def report(run: Path) -> dict:
 
 if __name__ == "__main__":
     runs = [Path(p) for p in sys.argv[1:]] or sorted(p.parent for p in (ROOT / "runs").glob("*/result.json"))
+    if not runs:
+        sys.exit("no runs/*/result.json: this check needs unpublished files and cannot run on a published clone")
     for r in runs:
         print(json.dumps(report(r.resolve()), indent=1))

@@ -41,7 +41,7 @@ Secondary: all-hidden-pass count, regressions, cost per run, wall time.
 - **"Orchestration hurt"** if the mean difference is < -7 points and D <= E on at least 4 of 6 tasks.
 - Anything else: **"no detectable difference at n = 6"**. Never "no effect".
 - Either way, n = 6 tasks is directional; a significance claim needs ~26 tasks (estimate from the A-B
-  per-task spread, sd 20.8 points).
+  per-task spread, sd 20.8 points). [Correction 2026-12-23: that spread predates the leak correction; the corrected sd is 7.4 points, so the 26 no longer holds.]
 
 ## Cost and time estimate (pilot replaces these with measured numbers)
 
@@ -158,4 +158,4 @@ shipped with.
 
 Reading with arms A/B (Opus 5.5, orchestration -12 points at 3.2x cost [pre-audit; -2.3 points after the 2026-12-18 leak audit]) and pilot 3 (one run each:
 Opus 4.6 -2, Sonnet 5.5 0): no model tested gained from orchestration. The hypothesis that it helped
-older models is not supported here; n = 6 cannot rule out a small effect either way (~26 tasks needed).
+older models is not supported here; n = 6 cannot rule out a small effect either way (~26 tasks needed) [correction 2026-12-23: that estimate no longer holds, see the decision rule].

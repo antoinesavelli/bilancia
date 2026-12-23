@@ -44,7 +44,7 @@ Averages over the 4 tasks run at every level:
 | Level | Hidden pass | All hidden pass | Regressions | Cost/run | Min/run | Cost vs medium |
 |---|---|---|---|---|---|---|
 | medium | 67.5% | 0/4 | 0 | $0.90 | 6.8 | 1.0x |
-| high | 67.0% | 0/4 | 0 | $1.16 | 7.3 | 1.3x |
+| high | 67.1% [corrected 2026-12-23: was 67.0%, from rounded cells] | 0/4 | 0 | $1.16 | 7.2 [was 7.3] | 1.3x |
 | xhigh | 70.3% | 0/4 | 0 | $2.63 | 11.3 | 2.9x |
 
 There were no Agent calls in any run and no regressions in any existing suite. Notional spend was about $25:

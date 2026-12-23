@@ -99,6 +99,11 @@ runs 0 and fails their all-pass.
 | D | 71.7% | 71.7% | 71.7% | 70.8% | 0/17 |
 | E | 72.2% | 72.2% | 72.2% | 72.2% | 0/18 |
 
+[Corrected 2026-12-23: the "Excl. used + looked" column and D's row are plain run means, not means of per-task
+means. As task means that column is A 74.9%, B 71.7%, C 70.8%, D 68.0%, E 72.2%, and D's "Excl. used" is 68.5%.
+After that exclusion A and B no longer cover the same tasks; on the 4 they share, A minus B is -3.3 points. No
+verdict below rests on the column.]
+
 pastore-retention per arm (README → clean runs): A 19% → 19% (all 3 clean); B 71% → 14% (B-1 only); C 74% → 21%
 (C-2 only); D 14%; E 38%. Every clean pastore-retention run in every arm and at every effort level failed the same
 `prune_run_dirs` interface tests. The only exception is E-3, at 10/14. The arms that "got it right" did so only by

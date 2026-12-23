@@ -29,6 +29,8 @@ def agent_calls(proj: Path) -> list[str]:
     return out
 
 
+if not any((ROOT / "home" / a / ".claude" / "projects").exists() for a in "DEFGHI"):
+    sys.exit("no transcripts under home/: this check needs the private session files and cannot run on a published clone")
 bad = 0
 for g in sorted((ROOT / "runs").glob("*-[D-I]-*/grade.json")):
     run = g.parent.name

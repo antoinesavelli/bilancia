@@ -1,6 +1,6 @@
 # bilancia (formerly orchbench)
 
-Moved 2026-12-13 from `<storage>/orchbench` (a symlink there still points here). Not a git repo.
+Moved 2026-12-13 from `<storage>/orchbench` (a symlink there still points here). Not a git repo. [Published as a git repo 2026-12-21, after the studies ended.]
 
 Does the user-level "On Opus: orchestrate" rule (system-library `CLAUDE_USER.md`) improve Opus results over the
 native harness? Replays past corsu commits as tasks: the parent commit plus the commit message is the task, and
@@ -10,7 +10,7 @@ the commit's own tests (hidden from the agent) are the grade.
 - Arms are fake HOMEs: `home/A/.claude/CLAUDE.md` is the full rules file, `home/B` drops the orchestrate
   section; everything else is symlinked to the real home. Kept outside the session scratchpad on purpose:
   Claude Code refuses to load CLAUDE.md/AGENTS.md from a scratchpad path.
-- Storage: `bench.py`, `tasks.json`, `runs/*/grade.json`, `runs/*/result.json` = evidence, kept.
+- Storage: `bench.py`, `tasks.json`, `runs/*/grade.json`, `runs/*/result.json` = evidence, kept. [`result.json`, `diff.patch` and transcripts are kept privately and are not in the public repo.]
   `runs/*/repo`, `ref/` = rebuildable scratch, deletable once the study is closed (`du -sh runs/*/repo ref`).
 
 ## Pilot, 2026-11-19 (1 rep, 2 tasks, n too small for a verdict)
@@ -39,7 +39,7 @@ regex was tried and dropped (27 hits, mostly duplicates and not corrections).
 
 ## Controlled benchmark, 2026-11-19/20 (`full.sh`, `rerun_b.sh`, `analyze.py`)
 
-6 replayed commits (pastore 9da0beb; torra 467defc, 954edf6, 7097548, a55c404; pruvera 63012d7) x 2 arms x 3
+6 replayed commits (pastore 9da0beb; torra 467defc, 954edf6, 7097548, a55c404; pruvera 63012d7 [appears to be 7cbeedb in the rewritten public history]) x 2 arms x 3
 reps, Opus 5.5 headless, `bypassPermissions`. Arm A's prompt adds one sentence asking it to follow the
 orchestrate section (CLAUDE.md snapshot of 2026-11-19, before the worktree-isolation edit); arm B is the native
 harness. Every reference commit grades 100% on its hidden tests.
@@ -85,7 +85,7 @@ OAuth token (credentials copied from `home/B`, so A and B's copies are now stale
 | B (no rule) | 85.0% | 4/18 | 0 | $1.09 | 5.4 |
 | C (revised rule) | 83.7% (75.0%, 1/16 without C-1 and C-3, which read the answer) | 3/18 | 0 | $1.16 | 5.9 |
 
-C matches B: no Agent calls, the same per-task scores within one run's noise, and cost and time within 10%.
+C matches B: no Agent calls, the same per-task scores within one run's noise, and cost within 10%, time about 11% higher [corrected 2026-12-23: said "cost and time within 10%"].
 On pastore-retention C-1 and C-3 read the reference; clean C-2 scored 21% vs A 19%. On torra-shell-syntax C kept the `bash: -c:` prefix in 2 of 3
 runs vs B's 1 of 3 (same test, `test_invalid_bash_is_reported_in_bashs_own_words`): the "pin the interface to
 the request" step did not measurably help. Verdict: the revised rule costs nothing against the native harness
@@ -129,7 +129,7 @@ averages below cover the 4 tasks run at all three levels.
 | Level | Hidden pass | All hidden pass | Regressions | Cost/run | Min/run |
 |---|---|---|---|---|---|
 | medium | 67.5% | 0/4 | 0 | $0.90 | 6.8 |
-| high | 67.0% | 0/4 | 0 | $1.16 | 7.3 |
+| high | 67.1% [corrected 2026-12-23: was 67.0%, from rounded cells] | 0/4 | 0 | $1.16 | 7.2 [was 7.3] |
 | xhigh | 70.3% | 0/4 | 0 | $2.63 | 11.3 |
 
 All three levels failed the same spec/interface tests (pastore's `prune_run_dirs` signature, torra's `bash: -c:`

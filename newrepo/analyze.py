@@ -136,6 +136,9 @@ def analyze(run: Path) -> dict[str, Any]:
 
 
 def main() -> None:
+    if not any(RUNS.glob("*/result.json")):
+        sys.exit("result.json and transcripts are not published, so the flags cannot be recomputed; "
+                 "decide.py reads the published analysis.json")
     rows = []
     for pj in sorted(RUNS.glob("*/protocol.json")):
         res = analyze(pj.parent)

@@ -331,7 +331,7 @@ None of these changes the question, metrics, decision rule or thresholds.
     the pilot's results were seen. Reason: a split of each run's Opus cost by what each turn did
     (`../cascade/phase_split.py`) put D's cost before its first handoff at 57% and 60% of D's total, about 60-76% of
     N's whole run, and the verify phase at $0.21-0.22 per D run. Without the verify phase D would still be about
-    0.90x N, above rule 2's 0.85x, so the full set is not expected to reach the bar as arm D is packaged. The
+    0.95x N [corrected 2026-12-23: said 0.90x], above rule 2's 0.85x, so the full set is not expected to reach the bar as arm D is packaged. The
     pastore D-1 REVIEW run was not ruled on; with M2 stopped it changes nothing. **Label: "stopped by the owner
     at the pilot (D/N 1.17)"; no verdict on M2 under the decision rule.** M3 and M4 are not started. The owner's
     follow-up is a cascade (local first, scripted checks, Opus only on failure): `../cascade/PLAN.md`.

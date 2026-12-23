@@ -1,9 +1,12 @@
 # bilancia: does splitting coding work across models pay?
 
-**In eight finished studies on real commits from three public repositories, splitting coding work across
-models (Claude subagents, local models) never beat one model working alone, usually Opus 5.5. Where quality
-tied, the split cost more paid spend and more wall time; given whole tasks alone, the local model could not
-carry them.**
+**In eight studies on three public repositories, splitting coding work across models (Claude subagents, local
+models) did not beat one model working alone, usually Opus 5.5, in any study that finished the comparison.
+Where quality tied, the split cost more paid spend and more wall time.**
+
+Six of the eight replay real commits; one is a lookup benchmark and one builds a tool from a spec. Two stopped
+early: permode at a two-task pilot, and cascade at a probe of the local model alone, before any comparison with
+Opus. The samples are small (see Limits).
 
 Studies run 2026-11-19 to 2026-12-21. Paths are relative to the repository root.
 
@@ -30,16 +33,21 @@ Most results are null or negative. They are the point: each one is a setup that 
 - **Pre-registration.** The four later studies (Sonnet 4.6, newrepo, permode, cascade) wrote the question,
   metrics, decision rule and stop rule before any run. Every later change is a dated amendment that says
   whether results had been seen. The six earlier studies fixed tasks, arms and grading before their runs, but
-  had no written decision rule: read them as measurements, not tests.
-- **Frozen inputs.** In the later studies, prompts, task lists, hidden tests, harness scripts and arm rule
-  files are frozen by sha256 at an owner gate. A directory hash is sha256 over each file's sorted relative
-  path and bytes. A change to the local-model routing pauses the driver.
+  had no written decision rule: read them as measurements, not tests. This repository was published as one
+  commit after the studies ended, so its history cannot confirm those dates.
+- **Frozen inputs.** In newrepo, permode and cascade, prompts, task lists, hidden tests, harness scripts and
+  arm rule files are frozen by sha256 at an owner gate. A directory hash is sha256 over each file's sorted
+  relative path and bytes. A change to the local-model routing pauses the driver. In this public copy 19 of the
+  39 frozen entries match, 10 differ and 10 are not published. Of the differing ones, most hold placeholders
+  for private paths or lack a file left out here (hidden tests, a lock file); `permode/analyze.py` was edited
+  after the freeze (permode amendment 13, which records no new hash). `permode/task/M2` matches once each
+  task's hidden tests are restored from its commit.
 - **Gates.** Phases are separated by owner decisions: approve the plan; approve the freeze and the pilot;
   apply the stop rule; read the verdict.
-- **Void and re-run once.** A protocol check runs before any analysis. A run is void if it billed an
-  unexpected model, made a forbidden call (subagents, or the local agent in the solo arm), read a masked path,
-  errored, or hit the usage limit. A void run is moved aside with its reason and re-run once. A second failure
-  is reported and excluded, never re-run without limit.
+- **Void and re-run once.** In newrepo, permode and cascade, a protocol check runs before any analysis. A run
+  is void if it billed an unexpected model, made a forbidden call (subagents, or the local agent in the solo
+  arm), read a masked path, errored, or hit the usage limit. A void run is moved aside with its reason and
+  re-run once. A second failure is reported and excluded, never re-run without limit.
 - **Isolation.** The later replay studies build each task repo with `git archive <parent>` into a fresh one-commit
   repo, so the answer is unreachable, and run the agent inside bwrap with the source repos, the agent's home
   config and `/tmp` masked.
@@ -58,23 +66,25 @@ Most results are null or negative. They are the point: each one is a setup that 
 Found 2026-12-18. The task repos kept the real repo's `main` branch, so the reference commit was reachable;
 nothing stopped a run from reading the real repos; and concurrent runs shared one pytest temp folder whose
 names showed hidden tests. Of 141 graded replay runs, 6 used the answer, 17 looked at history but saw nothing
-useful, and 118 were clean. All 6 fall on two tasks. Correcting for them turned the first study's quality
-gap into a tie; every cost and time finding held. The later studies use the `git archive` build and masks.
+useful, and 118 were clean. All 6 fall on two tasks. Correcting for them removed most of the first study's
+quality gap; every cost and time finding held. newrepo, permode and cascade use the clean build, masks and hash
+freeze. Sonnet 4.6 used the earlier harness without a hash freeze; the audit found no run of it that used the
+answer.
 
 ## Results at a glance
 
 | Study | Question | n | Result |
 |---|---|---|---|
 | Controlled A/B | Opus plus Sonnet subagents and Opus verifiers vs Opus alone | 6 tasks x 3 reps x 2 arms | 73.2% vs 75.5% hidden pass (corrected); 3.2x cost, 3.9x time |
-| Arm C | A revised rule ("do the work yourself") vs no rule | 6 x 3 | 75.0% vs 75.5%; cost and time within 10% |
+| Arm C | A revised rule ("do the work yourself") vs no rule | 6 x 3 | 75.0% vs 75.5%; cost within 10%, time about 11% higher |
 | Lookup | Delegate a lookup (local, Sonnet or Haiku) vs search yourself | 33 questions x 4 arms | 32-33 of 33 in every arm; delegation never lowered Opus spend |
-| Effort | `medium` vs `high` vs `xhigh` | 4 tasks x 1 | 67.5%, 67.0%, 70.3%; cost 1.0x, 1.3x, 2.9x |
-| Large | Split an 8-23 file change into Sonnet worktree units vs one context | 3 tasks x 1 | 63.9% vs 64.5%; 1.3x cost, 2.4x time |
+| Effort | `medium` vs `high` vs `xhigh` | 4 tasks x 1 | 67.5%, 67.1%, 70.3%; cost 1.0x, 1.3x, 2.9x |
+| Large | Split an 8-23 file change into Sonnet worktree units vs one context | 3 tasks x 1 | 63.9% vs 64.5% of all tests, pooled; 1.3x cost, 2.4x time |
 | Devstral | Hand mechanical edits to a local 24B model vs scripted replace | 4 tasks x 3 | 11/12 vs 12/12 correct; 2.6x Opus cost, 6.2x time |
 | Sonnet 4.6 | Does orchestration help an older model? | 6 x 3 | -3.7 points, no detectable difference; 1.6x cost |
-| newrepo | Opus plans and checks, local agents write a new repo | 1 task; 5 C, 4 H valid runs | 100% in both; 1.97x cost, about 19x time; keep on Opus alone |
-| permode | Hand only test-proven feature work to a local agent | pilot, 2 tasks x 1 | D/N cost 1.17; stopped by the owner at the pilot |
-| cascade | Local agent first, scripted gate, Opus only on failure | probe, 8 tasks x 1, run twice | 1 of 8 passed the gate and was correct (2 needed); ended at the probe |
+| newrepo | Opus plans and checks, local agents write a new repo | 1 task; 5 C, 4 H graded runs (3 H under review) | 100% in both; 1.97x cost (2.58x on the one H run not under review), about 19x time; keep on Opus alone |
+| permode | Hand only test-proven feature work to a local agent | pilot, 2 tasks x 1 | D/N cost 1.17 (1.06 without the run under review); stopped by the owner at the pilot |
+| cascade | Local agent first, scripted gate, Opus only on failure | probe, 8 tasks x 1, run twice | 1 of 8 passed the gate and was correct (2 needed), and no run of the second probe passed the protocol check; ended at the probe, never compared with Opus |
 
 ## The studies
 
@@ -87,11 +97,16 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   commit passes 100% of its hidden tests.
 - **Result.** Hidden-test pass rate: A 73.2%, B 75.5% with the runs that read the answer removed (73.1% vs
   85.0% as first reported). Runs passing every hidden test: A 0/17, B 2/16. Regressions: 0 in both. Cost per
-  run $3.54 vs $1.09; minutes per run 21.3 vs 5.4. Sonnet was $0.67 of A's $3.54.
-- **Verdict.** Roughly a tie on quality at 3.2x the cost and 3.9x the time.
+  run $3.54 vs $1.09; minutes per run 21.3 vs 5.4. Sonnet was $0.67 of A's $3.54. Cost and time cover all 18
+  runs per arm; with the runs that read the answer removed they are 3.2x and 4.2x as per-task means.
+- **Verdict.** No detectable difference in quality (A minus B -2.3 points, 95% Bayesian bootstrap [-8.5, +1.4],
+  6 tasks) at 3.2x the cost and 3.9x the time. One task, torra-shell-syntax, carries the gap: without it A is
+  0.6 points ahead.
 - **Where A lost.** Interface choices made once in the plan and inherited by every unit. On torra-shell-syntax
-  every clean A run kept a prefix the spec drops; B got it right in 2 of 3. On pastore-retention no clean run
-  of any arm got the interface right.
+  every clean A run kept a prefix (`bash: -c:`) that only the hidden tests reject; the task text does not
+  mention it. B dropped it in 2 of 3, but solo Opus kept it in 6 of 9 runs across the A/B, Arm C and effort
+  studies, so this task does not show that splitting caused the loss. On pastore-retention no clean run of any
+  arm got the interface right.
 - **Limits.** n = 3 per cell; no written decision rule; leaky harness, corrected after the fact.
 
 ### Arm C: the revised rule, 2026-11-20
@@ -125,7 +140,7 @@ gap into a tie; every cost and time finding held. The later studies use the `git
 - **Question.** Does a higher effort level pay on these tasks?
 - **Arms and n.** `medium`, `high`, `xhigh`, native harness. Planned 6 tasks x 3 levels x 3 reps; stopped at
   a quarter by the owner: 14 graded runs, n = 1 per cell. Averages cover the 4 tasks run at all 3 levels.
-- **Result.** Hidden pass 67.5%, 67.0%, 70.3%; cost per run $0.90, $1.16, $2.63 (1.0x, 1.3x, 2.9x); minutes
+- **Result.** Hidden pass 67.5%, 67.1%, 70.3%; cost per run $0.90, $1.16, $2.63 (1.0x, 1.3x, 2.9x); minutes
   11.3 at `xhigh` vs 6.8 at `medium`. Every level failed the same interface tests.
 - **Verdict.** Keep headless runs at `medium`. Thinking longer did not change a spec reading.
 - **Limits.** n = 1 per cell: a gain under about 10 points is invisible. Long, ambiguous or debugging-heavy
@@ -138,8 +153,9 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   own git worktree, one fresh Opus check of the integrated diff).
 - **Tasks and n.** 3 commits: torra 7b7f10d (23 source files, about 10 areas), pastore 2225118 (11 files, 2
   new modules), pastore 9ae6e6c (8 files, 13 fixes). 1 rep per arm.
-- **Result.** Hidden pass 64.5% vs 63.9%; target tests 20.6% vs 19.8%; 0 regressions; $13.76 vs $17.75 in
-  total; 41 vs 98 minutes. S scored at or below N on every task, by 1-7 tests.
+- **Result.** Pooled over all tests: hidden pass 64.5% vs 63.9%, target tests 20.6% vs 19.8%. As per-task
+  means: 72.6% vs 70.7% and 45.2% vs 42.0%. 0 regressions; $13.76 vs $17.75 in total; 41 vs 98 minutes. S
+  scored at or below N on every task, by 1-7 tests.
 - **Verdict.** Keep one context for anything that fits, however many files or areas. S's one traceable loss
   (7 tests) was a callback signature its plan fixed, every unit inherited, and the single verifier missed.
 - **Limits.** n = 1 per cell, 3 tasks. No change came near outgrowing one context, the other half of the
@@ -156,7 +172,8 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   D also used about 4 GPU minutes per run. D was never cheaper, faster or more correct on any task.
 - **Verdict.** Opus's cheapest path for a mechanical edit is one scripted replace; delegating turns one
   command into N prompts to write, wait on, read and check.
-- **Limits.** Untested: hundreds of files, edits that cannot be scripted, long sessions.
+- **Limits.** D was told to make one local call per file, which sets part of its cost. Untested: hundreds of
+  files, edits that cannot be scripted, long sessions.
 
 ### Sonnet 4.6: does orchestration help an older model? 2026-12-10/11 (pre-registered)
 
@@ -172,9 +189,10 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   twice chose not to orchestrate.
 - **Side pilot (one task, one run per cell, directional only).** Orchestrated minus single: Sonnet 4.6 +7
   points at 1.0x cost, Opus 4.6 -2 at 1.2x, Sonnet 5.5 0 at 3.3x.
-- **Limits.** About 26 tasks would be needed for a significance claim. Today's Claude Code, not the harness
-  Sonnet 4.6 shipped with. D runs voided for the usage limit or for skipping orchestration were re-run, per the
-  rule; pastore-retention's D mean covers 2 reps.
+- **Limits.** Six tasks are too few for a significance claim. (The pre-registration's estimate of about 26
+  tasks used the A-B spread from before the leak correction and no longer holds.) Today's Claude Code, not the
+  harness Sonnet 4.6 shipped with. D runs voided for the usage limit or for skipping orchestration were re-run,
+  per the rule; pastore-retention's D mean covers 2 reps.
 
 ### newrepo: a new repo from a spec, 2026-12-16/19 (pre-registered)
 
@@ -190,15 +208,20 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   runs, median $2.85 (1.97x) and 84 min (about 19x), 1.07-1.26 GPU hours per run. H produced the study's only
   protocol failures: local agents tried to read or write outside the repo, and one run was killed by runaway
   local-agent code. Rules 2-5 failed; rule 1 failed formally because H had fewer valid all-pass runs (4 vs 5).
+  Three of the 4 H runs are flagged REVIEW and were not ruled on; on the one PASS run alone the cost ratio is
+  2.58x. The verdict is the same.
 - **Verdict.** Keep on C. Study spend about $26 notional and 6.9 GPU hours.
-- **Limits.** One task, at the ceiling, so quality cannot separate the arms.
+- **Limits.** One task, at the ceiling, so quality cannot separate the arms. H also had to work test-first and
+  ended with about 1.8 times as many tests, so 1.97x is the price of the whole H workflow, not of delegation
+  alone.
 
 ### permode: one delegated mode at a time, 2026-12-18/19 (pre-registered)
 
 - **Question.** When Opus hands only test-proven feature work (mode M2) to the routed local agent and does the
   rest itself (D), does Opus's cost per correct task fall against Opus alone (N)?
-- **What was known first.** In 22 native runs, non-test source code was a median 25% of Opus output tokens,
-  so removing all of it at zero overhead would cut at most a median 10% of a run's cost.
+- **What was known first.** In 22 native runs, non-test source code was a median 25% of Opus output tokens, so
+  removing all of it at zero overhead would cut a median of about 10% of a run's cost (about 15% at the 2.35
+  characters per token measured in one newrepo run).
 - **Tasks and n.** 8 frozen M2 tasks from pastore and torra, none used before; pilot = 2 tasks x 1 rep.
 - **Decision rule.** Route only if D's cost per correct task is at most 0.85x N's, correctness holds, and wall
   and GPU limits hold. Stop at the pilot if D's summed cost is at least 1.25x N's, or D is 0/2 where N is 2/2.
@@ -207,7 +230,7 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   evidence points to coincidence); without it, D/N is 1.06 over one pair.
 - **Verdict.** None under the rule. The stop rule did not fire (1.17 is under 1.25). The owner stopped M2 at
   the pilot anyway, after the results, and recorded that departure: splitting each run's cost by phase put
-  57-60% of D's cost before its first handoff, so D would sit near 0.90x N even with free verification.
+  57-60% of D's cost before its first handoff, so D would sit near 0.95x N even with free verification.
 - **Limits.** 2 pairs. The stop is the owner's decision, not the pre-registered rule.
 
 ### cascade: local first, Opus only on failure, 2026-12-19/21 (pre-registered)
@@ -223,9 +246,10 @@ gap into a tie; every cost and time finding held. The later studies use the `git
 - **Tasks and n.** permode's 8 M2 tasks. The probe runs the local agent once per task, with no Opus spend.
 - **Stop rule.** End at the probe with "local can't carry M2 tasks" if fewer than 2 of 8 attempts pass G and
   are correct; with "gate unsafe" if 2 or more pass G and are wrong.
-- **Probe 1 (2026-12-20).** 0 of 8 attempts passed G; 7 of 8 failed the "new test" and "scope"
-  checks (`3_new_test`, `6_scope`). Only 3 of 8 runs were protocol-valid: 3 ended with an opencode error, 2 referenced a masked path.
-  The stop rule printed "local can't carry M2 tasks (probe)". Local GPU: 0.456 h in total.
+- **Probe 1 (2026-12-20).** 0 of 8 attempts passed G; 7 of 8 failed the "new test" and "scope" checks
+  (`3_new_test`, `6_scope`). Only 3 of 8 runs were protocol-valid: 3 ended with an opencode error, 2 referenced
+  a masked path. The stop rule printed "local can't carry M2 tasks (probe)". Local GPU: 0.613 h over the 8
+  final runs (0.456 h over the 3 valid ones), 0.79 h with voided attempts.
 - **The confound.** Found after probe 1 and recorded in amendment 32. No Ollama model in the opencode config had a context
   `limit`, so opencode's limit was 0 and its compaction never fired. Past 65,536 tokens Ollama dropped the
   oldest messages, the task prompt first, and the model server then returned "no user query found in
@@ -234,22 +258,28 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   the local model.
 - **Probe 2.** The owner approved adding the context limit to the live config (amendment 32, made after probe
   1's result was seen, and recorded as such). Tasks, prompt, gate and stop rule are unchanged; the frozen
-  hashes stand. Probe 2's verdict replaces probe 1's for the gate decision; both will be reported.
+  hashes stand. The small model that writes session titles also differed (gpt-oss:20b in probe 1, granite4.1:8b
+  in probe 2). Probe 2's verdict replaces probe 1's for the gate decision; both will be reported.
 
 - **Probe 2 (2026-12-21).** With compaction working, runs went further: up to 49 minutes where probe 1's
   longest was 21. Two of 8 passed G. torra-5237e6e was correct. torra-8f9ddc9 passed G and every check the
-  agent could see, and failed 1 of 234 hidden tests: a wrong answer the gate would have shipped. The other 6
-  failed G, mostly with no new test and no source change. The stop rule printed "local can't carry M2 tasks
-  (probe)" again. Local GPU: 2.95 h, including re-runs.
+  agent could see, and failed 1 of 234 hidden tests (a blank `TORRA_OLLAMA_HOST` must fall back to the default,
+  which the task text does not state): a wrong answer the gate would have shipped. The other 6 failed G, mostly
+  with no new test and no source change. The stop rule printed "local can't carry M2 tasks (probe)" again.
+  Local GPU: 1.89 h over the 8 final runs; 2.95 h with re-runs (from the unpublished ledger).
 - **Probe 2's protocol check, read after the result (amendment 33).** Every run failed the protocol check,
-  mostly on a false positive the fix introduced: the check counted opencode's own compaction agent as an
-  agent other than the one under test. Other failures were real: a masked path read (2 runs), an opencode
-  error (1), and scheduled pruvera jobs overlapping 2 runs. The verdict does not depend on how these are
-  read. Counting every final run as valid, 1 of 8 passed G and was correct, below the 2 the rule needs, and 1
-  passed G and was wrong, below the 2 that would have flagged the gate as unsafe. Counting only runs whose
-  sole fault was the compaction flag, it is 0 of 4.
-- **Verdict.** Ended at the probe: the local agent cannot carry these tasks alone. The K and KR arms, which
-  would have spent Opus, never ran. Total spend: $0.04 Opus (one review smoke test), 3.74 GPU h over both probes.
+  mostly on a false positive the fix introduced: the check counted opencode's own compaction agent as an agent
+  other than the one under test. Other failures were real: a masked path read (2 runs), an opencode error (1),
+  and scheduled pruvera jobs overlapping 1 final run and 1 voided attempt. torra-5237e6e, the one correct run,
+  also used opencode's `explore` agent, which the check forbids. Under the plan's item 17 (a run voided twice
+  is excluded; fewer than 8 rows reads "incomplete") this probe is incomplete; the frozen script counts failed
+  runs as rows and printed the stop label. No count of the runs as graded reaches the 2 that the rule needs.
+  Counting every final run as valid, 1 of 8 passed G and was correct, below the 2 the rule needs, and 1 passed
+  G and was wrong, below the 2 that would have flagged the gate as unsafe. Counting only runs whose sole fault
+  was the compaction flag, it is 0 of 4.
+- **Verdict.** Ended at the probe: the local agent did not carry these tasks in this setup, and no
+  protocol-valid run of the working setup exists to measure it with. The K and KR arms, which would have spent
+  Opus, never ran. Total spend: $0.04 Opus (one review smoke test), 3.74 GPU h over both probes.
 
 - **Limits.** The gate rejects 3 of 8 correct reference commits, which caps how often a local result can be
   accepted. One local model (qwen3.8 27B, 64k context) at one quantization, one run per task. The protocol
@@ -265,9 +295,10 @@ gap into a tie; every cost and time finding held. The later studies use the `git
 
 ## Limits
 
-- **One developer's repos.** Three Python repositories by one author, with strong test suites and precise
-  commit messages. Other codebases may differ.
-- **Small n.** 1-3 reps per cell and 1-8 tasks per study. Most results are directional; only large, consistent
+- **One developer's repos.** Three Python repositories by one owner, with strong test suites and precise commit
+  messages. They were written with Claude (the task commits carry Claude co-author lines), so the reference
+  answers may suit Claude models. Other codebases may differ.
+- **Small n.** 1-5 reps per cell and 1-8 tasks per study. Most results are directional; only large, consistent
   gaps (cost and time here) carry weight.
 - **Prices and models date fast.** Costs are notional Opus 5.5 list prices in late 2026. A price change, a new
   model or a new local model can move every ratio.
@@ -288,6 +319,30 @@ gap into a tie; every cost and time finding held. The later studies use the `git
   spend, not whether the local model can code.
 - Statistical significance. No study here has the n for it.
 - Anything about other agents, other harnesses or other providers.
+
+## Rerunning the analysis
+
+```bash
+python3 reproduce.py
+```
+
+This needs Python 3.12 or 3.13 and nothing else. It reruns the published analyses from the files here and
+prints the A/B, Arm C, effort, large, devstral, Sonnet 4.6 and newrepo results, with newrepo and the permode
+pilot shown both with and without the runs under review. The hash-frozen permode and cascade scripts run
+unchanged in a temporary copy, and their output is compared with the published text.
+
+- **Not published.** `result.json`, `diff.patch`, transcripts, ledgers, voided runs and the lookup study's
+  grades are kept privately. The lookup and session-mining numbers therefore cannot be recomputed from here,
+  and the `compliance.py` and `check.py` scripts cannot run.
+- **Re-grading a reference commit** needs git, uv and network access for the packages. Clone torra, pastore and
+  pruvera into one folder, and in your copy of `tasks.json` replace `<storage>/corsu` with that folder's path.
+  Then `python3 bench.py ref torra-shell-syntax` should report 20 hidden tests passed, and
+  `python3 bench.py ref pastore-retention` 14.
+- **Replaying a run** also needs Claude Code, git, uv, bwrap and systemd and, for local arms, opencode and
+  Ollama. Words in angle brackets such as `<repos>` and `<storage>` replace private paths: set them to your own
+  clones. 11 tests in `cascade/test_gate.py` need a clone of torra under `<repos>`.
+- **Lost commits.** pruvera's history was rewritten after the studies. Task commit 63012d7 appears to be
+  7cbeedb in the public repository (same subject, same five hidden test files).
 
 ## Files
 

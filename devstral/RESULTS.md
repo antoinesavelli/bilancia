@@ -104,5 +104,6 @@ Notional $15.50 for the 24 graded runs, plus about $0.21 of auth smoke tests; GP
 and `runs/*/xdg` are rebuildable scratch. `tasks.json`, `dbench.py`, `analyze.py`, `run_all.sh`,
 `runs/*/{grade,result}.json`, `diff.patch` and `ref.*.log` are the evidence.
 
-Publication note: the executor address, SSH user and key name in `tasks.json` and above are placeholders
-(`<executor>`, `<user>`, `<key>`); the checks ran against the real values.
+Publication note: the executor address, SSH user, key name and private paths in `tasks.json` and above are
+placeholders (`<executor>`, `<user>`, `<key>`, `<storage>`, `<home>`); the checks ran against the real values. As
+published, the torra-path-scrub check passes on an unchanged repo, so it cannot grade a new run.

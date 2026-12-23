@@ -55,7 +55,7 @@ def passed_ids(repo: Path, tests: list[str]) -> list[str]:
     out = bench.sh(["uv", "run", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rA",
                     "--continue-on-collection-errors", *tests],
                    cwd=repo, timeout=1800)
-    return sorted({l.split()[1] for l in out.stdout.splitlines() if l.startswith("PASSED ")})
+    return sorted({l[7:].strip() for l in out.stdout.splitlines() if l.startswith("PASSED ")})
 
 
 def test_defs(src: str) -> dict[str, str]:

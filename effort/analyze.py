@@ -10,6 +10,8 @@ cells = defaultdict(list)
 
 def src_lines(run: Path) -> int:
     """Changed lines outside tests/ and uv.lock, from the run's saved diff (the repo copies are deleted)."""
+    if not (run / "diff.patch").exists():  # not published: use the count bench.py stored (it includes uv.lock)
+        return json.loads((run / "grade.json").read_text())["src_lines"]
     n, skip = 0, False
     for line in (run / "diff.patch").read_text(errors="replace").splitlines():
         if line.startswith("diff --git "):
@@ -46,3 +48,10 @@ for a in ARMS:
     m = lambda k: st.mean(r[k] for r in rs)
     print(f"ALL {a}: n={len(rs)} hidden_pass={m('pass'):.1%} all_pass={sum(r['full_pass'] for r in rs)}/{len(rs)} regr={sum(r['regr'] for r in rs)} "
           f"cost/run=${m('cost'):.2f} (sonnet ${m('sonnet'):.2f}) wall={m('wall')/60:.1f}min total=${sum(r['cost'] for r in rs):.2f}")
+levels = ["medium", "high", "xhigh"]
+common = [t for t in tasks if all((t, a) in cells for a in levels)]
+print(f"\nThe {len(common)} tasks run at every level: {', '.join(common)}")
+for a in levels:
+    rs = [r for t in common for r in cells[(t, a)]]
+    m = lambda k: st.mean(r[k] for r in rs)
+    print(f"  {a}: hidden_pass={m('pass'):.1%} all_pass={sum(r['full_pass'] for r in rs)}/{len(rs)} cost/run=${m('cost'):.2f} wall={m('wall')/60:.1f}min")

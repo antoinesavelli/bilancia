@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -67,9 +68,14 @@ def prepare(task: dict, run: Path) -> Path:
     git(repo, "checkout", "-q", "-B", "bench", parent)
     git(repo, "remote", "remove", "origin")
     sync = sh(["uv", "sync", "--all-groups", "--all-extras", "-q"], cwd=repo)
-    if task.get("setup"):
+    log = sync.stdout + sync.stderr
+    if task.get("setup") and not sync.returncode:
         sync = sh(["bash", "-c", task["setup"]], cwd=repo)
-    (run / "setup.log").write_text(sync.stdout + sync.stderr)
+        log += sync.stdout + sync.stderr
+    (run / "setup.log").write_text(log)
+    if sync.returncode:
+        shutil.rmtree(repo)
+        sys.exit(f"setup failed (exit {sync.returncode}), nothing graded: see {run / 'setup.log'}")
     (run / "parent").write_text(parent)
     (run / "prompt.txt").write_text(task_prompt(task))
     return repo

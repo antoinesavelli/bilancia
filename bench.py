@@ -3,6 +3,7 @@
 "On Opus: orchestrate" section) or arm B (same file without it), grade with the commit's own tests.
 
   bench.py run TASK_ID ARM REP     prepare, run the agent, grade (skips steps already done)
+  bench.py ref TASK_ID             grade the task's own commit (all hidden tests should pass)
   bench.py summary                 one row per run from runs/*/grade.json
 """
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -78,9 +80,14 @@ def prepare(task: dict, run: Path) -> Path:
     git(repo, "checkout", "-q", "-B", "bench", parent)
     git(repo, "remote", "remove", "origin")
     sync = sh(["uv", "sync", "--all-groups", "--all-extras", "-q"], cwd=repo)
-    if task.get("setup"):
+    log = sync.stdout + sync.stderr
+    if task.get("setup") and not sync.returncode:
         sync = sh(["bash", "-c", task["setup"]], cwd=repo)
-    (run / "setup.log").write_text(sync.stdout + sync.stderr)
+        log += sync.stdout + sync.stderr
+    (run / "setup.log").write_text(log)
+    if sync.returncode:
+        shutil.rmtree(repo)
+        sys.exit(f"setup failed (exit {sync.returncode}), nothing graded: see {run / 'setup.log'}")
     (run / "parent").write_text(parent)
     (run / "prompt.txt").write_text(task_prompt(task))
     return repo

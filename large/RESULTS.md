@@ -26,10 +26,10 @@ Opus doing a large change itself? The 2026-11-19/20 benchmark covered only 2-6 f
 |---|---|---|---|---|---|---|
 | torra-review | torra 7b7f10d | 23 files, 461 lines, ~10 independent areas | 7 files, 764 | 115 | 29 | 764/764, full 1494/1494 |
 | pastore-fleet | pastore 2225118 | 11 files, 811 lines, 2 new modules | 9 files, 780 | 514 | 0 | 779/780 |
-| pastore-verifier | pastore 9ae6e6c | 8 files, 13 fixes | 8 files, 144 | 26 | 0 | 144/144 |
+| pastore-verifier | pastore 9ae6e6c | 8 files, 13 fixes | 8 files, 144 | 26 | 3 [corrected 2026-12-23: was 0] | 144/144 |
 
 The one pastore-fleet failure at the commit, and one pastore-verifier suite test, need a repo `policy.yaml`
-the clone lacks: known failures, excluded. Dropped: pruvera 4f3e2ad (its tests then ran from the untracked
+the clone lacks: known failures, excluded. Dropped: pruvera 4f3e2ad [a hash from before a history rewrite, no longer public] (its tests then ran from the untracked
 Paramo fixture venv); torra 44c6a13 kept as a spare (15 target tests).
 
 ## Results
@@ -44,6 +44,10 @@ Paramo fixture venv); torra 44c6a13 kept as a spare (15 target tests).
 | pastore-verifier | S | 119/135 | 15/26 | 0 | $3.48 | 2.74 / 0.75 | 34 |
 | **All** | **N** | **1057/1638 (64.5%)** | **135/655 (20.6%)** | **0** | **$13.76** | | **41** |
 | **All** | **S** | **1047/1638 (63.9%)** | **130/655 (19.8%)** | **0** | **$17.75** | | **98** |
+
+[Added 2026-12-23: the counts in this table cut test ids at the first space, so some parametrised tests are
+merged. With full ids torra-review is N 714/764, S 708/764. `large.py` now keeps full ids, so a new grading
+gives slightly different totals.]
 
 S scored at or below N on every task (by 1-7 tests), cost 1.3x and took 2.4x the wall time. Notional total
 $31.51 (plus about $3.64 on a pastore-fleet S run voided by the 2026-11-23 usage limit, kept in `void/`).
