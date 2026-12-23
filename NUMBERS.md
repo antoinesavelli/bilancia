@@ -1,6 +1,6 @@
 # Numbers and their sources
 
-Every number in `README.md`, mapped to the file and line it came from. Paths are relative to the
+The numbers in `README.md`, mapped to the file and line they came from. Paths are relative to the
 repository root; `RESULTS.md` is bilancia's original README, cited by line. "Computed" marks a ratio the
 draft derives from sourced numbers. Line numbers are as of 2026-12-23. `reproduce.py` reruns the published analyses.
 
@@ -31,7 +31,7 @@ Not published: `lookup/grades.jsonl`, `*/ledger.jsonl`, `runs-void/`, `result.js
 | All-pass A 0/17, B 2/16 | `RESULTS.md:57`; `AUDIT-leak-2026-12-18.md:96-97` | |
 | Regressions 0 | `RESULTS.md:57` | |
 | $3.54 vs $1.09; 21.3 vs 5.4 min | `RESULTS.md:55` | |
-| 3.2x cost, 3.9x time | computed: 3.54 / 1.09 = 3.25; 21.3 / 5.4 = 3.94 | `RESULTS.md:62` and `CLAUDE_USER.md` say "3x" and "4x" |
+| 3.3x cost, 4.0x time | computed from `runs/*-{A,B}-*/grade.json`: 3.544 / 1.087 = 3.26; 21.33 / 5.35 = 3.99 | `AUDIT-leak-2026-12-18.md:117` and `CLAUDE_USER.md` say "3x" and "4x". Older texts say 3.2x |
 | 3.2x and 4.2x with the used runs removed; -2.3 [-8.5, +1.4]; +0.6 without torra-shell-syntax | computed: `analyze.py`, last block | Per-task means. As plain run means the ratios are 3.0x and 4.2x |
 | Solo Opus kept the prefix in 6 of 9 | computed from `hidden.failing` in `runs/torra-shell-syntax-{B,C}-*/grade.json` and `effort/runs/torra-shell-syntax-*/grade.json` | B 1, C 2, effort 3 |
 | Sonnet $0.67 of $3.54 | `RESULTS.md:58` | |
@@ -70,7 +70,7 @@ Not published: `lookup/grades.jsonl`, `*/ledger.jsonl`, `runs-void/`, `result.js
 | torra 7b7f10d 23 files ~10 areas; pastore 2225118 11 files 2 modules; pastore 9ae6e6c 8 files 13 fixes | `large/RESULTS.md:27-29`; `RESULTS.md:147-148` | |
 | 8-23 files | `large/RESULTS.md:27-29` | |
 | 3-5 Sonnet units | `RESULTS.md:156`; `large/RESULTS.md:56` | |
-| 64.5% vs 63.9%; 20.6% vs 19.8%; 0 regressions; $13.76 vs $17.75; 41 vs 98 min | `large/RESULTS.md:45-46` | |
+| 64.5% vs 63.9%; 20.6% vs 19.8%; 0 regressions; $13.75 vs $17.75; 42 vs 98 min | `large/RESULTS.md:45-50`; `large/large.py summary` | |
 | 72.6% vs 70.7%; 45.2% vs 42.0% as per-task means | computed from the table at `large/RESULTS.md:39-44` | |
 | 1-7 tests; 1.3x; 2.4x | `large/RESULTS.md:52` | |
 | 7 tests lost to the plan's signature | `large/RESULTS.md:61` | |
@@ -82,7 +82,7 @@ Not published: `lookup/grades.jsonl`, `*/ledger.jsonl`, `runs-void/`, `result.js
 | devstral-small-2:24b | `devstral/RESULTS.md:26` | |
 | 4 commits; 5-29 files; 3 reps | `devstral/RESULTS.md:12-17,33` | |
 | 12/12 vs 11/12; $0.36 vs $0.94; 1.9 vs 11.7 min | `devstral/RESULTS.md:47-48` | |
-| 2.6x; 6.2x; about 4 GPU minutes per run | `devstral/RESULTS.md:50` | |
+| 2.6x; 6.1x; about 4 GPU minutes per run | `devstral/RESULTS.md:50` | |
 
 ## Sonnet 4.6
 
@@ -92,7 +92,9 @@ Not published: `lookup/grades.jsonl`, `*/ledger.jsonl`, `runs-void/`, `result.js
 | 18 E, 17 D valid | `sonnet46/PREREG.md:139` | |
 | -3.7; [-12.2, +0.4]; D >= E on 3 of 6 | `sonnet46/PREREG.md:150-151` | |
 | $3.27 vs $1.99; 1.6x; 15.9 vs 10.7 min; no all-pass run | `sonnet46/PREREG.md:155-157` | |
-| Twice chose not to orchestrate | `sonnet46/PREREG.md:152-153`; `sonnet46/PREREG.md:79-81,88-89` | |
+| Mean gap -1.0 without E-3 (10 of 14) | computed from `runs/*-[DE]-*/grade.json` | |
+| Second re-run; voided -13.6 output | `sonnet46/PREREG.md:90-93` | |
+| Three runs with too few subagent calls | `sonnet46/PREREG.md:152-153`; `sonnet46/PREREG.md:79-81,88-89` | |
 | pastore-retention D over 2 reps | `sonnet46/PREREG.md:88-89,143` | |
 | Side pilot +7 at 1.0x, -2 at 1.2x, 0 at 3.3x | `sonnet46/PREREG.md:129-131` | n = 1 per cell |
 | The pre-registration's 26 tasks | `sonnet46/PREREG.md:43-44,161` | |
@@ -163,13 +165,13 @@ The draft follows the later or more specific source in each case and says so her
 Conflicts 1-4 were corrected in their source files on 2026-12-21, each with a dated note; the original
 wording is kept where the file is a pre-registration. Conflict 6 needed no change.
 
-1. **newrepo, rule 1.** `RESULTS.md:206-207` says H "failed every rule except quality, which tied at the
-   ceiling". `newrepo/PLAN.md:470` says rule 1 fails both ways: means tie at 100%, but the all-hidden-pass
+1. **newrepo, rule 1.** `RESULTS.md:206-207` first said H "failed every rule except quality, which tied at the
+   ceiling" (since corrected). `newrepo/PLAN.md:470` says rule 1 fails both ways: means tie at 100%, but the all-hidden-pass
    count is H 4 vs C 5 (H had fewer valid runs). The draft follows the PLAN: quality tied, rule 1 failed
    formally on the count.
-2. **Effort, pastore-retention drift.** `effort/RESULTS.md:63-65` says the task "fell from 71-74%" because of
+2. **Effort, pastore-retention drift.** `effort/RESULTS.md:63-65` first said the task "fell from 71-74%" because of
    the harness. The audit (`AUDIT-leak-2026-12-18.md:123`) and `RESULTS.md:139-140` say there was no drop: the
-   71-74% came from runs that read the answer. `effort/RESULTS.md` predates the audit and was not corrected.
+   71-74% came from runs that read the answer. `effort/RESULTS.md` predates the audit and was corrected on 2026-12-21.
    The draft follows the audit.
 3. **Pre-audit A/B figures in later plans.** `sonnet46/PREREG.md:9` ("73% vs 85% ... 3.2x"),
    `sonnet46/PREREG.md:159` ("orchestration -12 points") and `newrepo/PLAN.md:13-14` ("73% vs 85%") quote the

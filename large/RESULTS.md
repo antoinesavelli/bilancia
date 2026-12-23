@@ -47,7 +47,7 @@ Paramo fixture venv); torra 44c6a13 kept as a spare (15 target tests).
 
 [Added 2026-12-23: the counts in this table cut test ids at the first space, so some parametrised tests are
 merged. With full ids torra-review is N 714/764, S 708/764. `large.py` now keeps full ids, so a new grading
-gives slightly different totals.]
+gives slightly different totals. From unrounded values N's totals are $13.75 and 42 minutes.]
 
 S scored at or below N on every task (by 1-7 tests), cost 1.3x and took 2.4x the wall time. Notional total
 $31.51 (plus about $3.64 on a pastore-fleet S run voided by the 2026-11-23 usage limit, kept in `void/`).

@@ -147,6 +147,13 @@ def summary() -> None:
         print(f"{p.parent.name}\t{h['passed']}/{h['passed'] + h['failed']}\t{d['hidden_cc'][0]}/{d['hidden_cc'][1]}\t{d['target_passed']}/{d['target_total']}\t"
               f"{len(d['full']['regressions'])}\t{d['src_files']}/{d['src_lines']}\t{d['cost_usd']:.2f}\t"
               f"{d['wall_s'] / 60:.0f}\t{d['model_cost']}")
+    for arm in "NS":
+        ds = [json.loads(p.read_text()) for p in sorted(RUNS.glob(f"*-{arm}-*/grade.json"))]
+        rates = [[(d["hidden_cc"][0], d["hidden_cc"][1]) for d in ds], [(d["target_passed"], d["target_total"]) for d in ds]]
+        pooled = [sum(a for a, _ in r) / sum(b for _, b in r) for r in rates]
+        means = [sum(a / b for a, b in r) / len(r) for r in rates]
+        print(f"ALL {arm}: pooled hidden_cc {pooled[0]:.1%} target {pooled[1]:.1%}; per-task means {means[0]:.1%} {means[1]:.1%}; "
+              f"${sum(d['cost_usd'] for d in ds):.2f} {sum(d['wall_s'] for d in ds) / 60:.0f} min")
 
 
 if __name__ == "__main__":

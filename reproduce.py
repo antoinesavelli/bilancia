@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Rerun every published analysis from this repository's own files and compare it with the published output.
+"""Rerun the published analyses from this repository's own files; permode and cascade are also compared with
+their published output.
 
-  python3 reproduce.py          Python 3.12 or 3.13, no packages, no network
+  python3 reproduce.py          Python 3.11 or later, no packages, no network
 
 permode and cascade scripts are hash-frozen and read `result.json`, which is not published. They run unchanged
 in a temporary copy, where the fields they need are filled in from the published `grade.json`.

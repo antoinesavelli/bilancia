@@ -47,7 +47,7 @@ the on-disk local model should make the edits instead of the paid API, driven by
 | **All S** | **12/12** | 105/141 | **$0.36** | 3.1k | 287k | **1.9** | 0 | 0 | 0 |
 | **All D** | **11/12** | 110/141 | **$0.94** | 8.9k | 1629k | **11.7** | 241 | 866k | 13.4 |
 
-D cost 2.6x the Opus spend and took 6.2x the wall time. On top of that it used 4 minutes of GPU per run, plus about 1 minute
+D cost 2.6x the Opus spend and took 6.2x the wall time [6.1x from unrounded values]. On top of that it used 4 minutes of GPU per run, plus about 1 minute
 queued at the gateway. It was never cheaper or faster on any task, and it was not more correct.
 
 **How S worked:** Opus never called Edit. It worked through Bash alone, in 4-32 calls (median 10): it grepped for the pattern, ran
@@ -106,4 +106,5 @@ and `runs/*/xdg` are rebuildable scratch. `tasks.json`, `dbench.py`, `analyze.py
 
 Publication note: the executor address, SSH user, key name and private paths in `tasks.json` and above are
 placeholders (`<executor>`, `<user>`, `<key>`, `<storage>`, `<home>`); the checks ran against the real values. As
-published, the torra-path-scrub check passes on an unchanged repo, so it cannot grade a new run.
+published, the torra-path-scrub check and the first torra-doc-ip check pass on an unchanged repo, so they cannot
+grade a new run.

@@ -1,6 +1,6 @@
 # Local first, Opus only on failure: does a scripted cascade lower Opus's spend on M2 tasks?
 
-**Status (2026-12-21): done at probe 2. Verdict: "local can't carry M2 tasks" (`probe-M2.txt`), and it holds under every reading of probe 2 (Amendment 33): at most 1 of 8 runs passed G and was correct, where 2 were needed. Probe 1 is in `probe1/`. Phase 3 is not run. Spent: $0.04 Opus, 3.74 GPU h over both probes. Freeze marker removed; pastore up.**
+**Status (2026-12-21): done at probe 2. Verdict: "local can't carry M2 tasks" (`probe-M2.txt`), and it holds under every reading of probe 2 (Amendment 33): at most 1 of 8 runs passed G and was correct, where 2 were needed. Probe 1 is in `probe1/`. Phase 3 is not run. Spent: $0.04 Opus, 3.74 GPU h over both probes. Freeze marker removed; pastore up.** [Corrected 2026-12-23: it does not hold under every reading. No reading of the runs as graded reaches the 2 needed, but under item 17 the probe is incomplete (Amendment 34).]
 Pre-registration: the question, arms, metrics, decision rule and stop rule below are fixed before any run. A change
 after a run result is seen voids the claim; record every change under Amendments with its date and reason.
 
